@@ -28,8 +28,8 @@ export enum ModalVariant {
 }
 
 export const VARIANT_COLORS: Record<ModalVariant, { iconBg: string; icon: string; button: string }> = {
-  [ModalVariant.DEFAULT]: { iconBg: "bg-blue-500/10", icon: "text-blue-500", button: "bg-blue-500 hover:bg-blue-400" },
-  [ModalVariant.WARNING]: { iconBg: "bg-yellow-500/10", icon: "text-yellow-500", button: "bg-yellow-600 hover:bg-yellow-500" },
-  [ModalVariant.ERROR]: { iconBg: "bg-red-500/10", icon: "text-red-500", button: "bg-red-600 hover:bg-red-500" },
-  [ModalVariant.SUCCESS]: { iconBg: "bg-green-500/10", icon: "text-green-500", button: "bg-green-600 hover:bg-green-500" },
+  [ModalVariant.DEFAULT]: { iconBg: "bg-primary/10", icon: "text-primary", button: "bg-primary hover:bg-primary-light" },
+  [ModalVariant.WARNING]: { iconBg: "bg-warning/10", icon: "text-warning", button: "bg-warning hover:bg-warning-light" },
+  [ModalVariant.ERROR]: { iconBg: "bg-error/10", icon: "text-error", button: "bg-error hover:bg-error-light" },
+  [ModalVariant.SUCCESS]: { iconBg: "bg-success/10", icon: "text-success", button: "bg-success hover:bg-success-light" },
 };
