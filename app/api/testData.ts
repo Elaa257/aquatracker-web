@@ -1,18 +1,18 @@
-import {TrainingGroup} from "@/types/dto/TrainingGroup";
-import {PerformanceData, Training} from "@/types/dto/PerformanceData";
-import {ChildProfile, ParentProfile, Role, TrainerProfile} from "@/types/dto/UserData";
-import {Club} from "@/types/dto/Club";
-import {TrainingGoal} from "@/types/dto/TrainingGoal";
+import {TrainingGroup} from "@/app/types/dto/TrainingGroup";
+import {PerformanceData, Training} from "@/app/types/dto/PerformanceData";
+import {ChildProfile, ParentProfile, TrainerProfile} from "@/app/types/dto/UserData";
+import {Club} from "@/app/types/dto/Club";
+import {TrainingGoal} from "@/app/types/dto/TrainingGoal";
 
 export const fakeTrainer: TrainerProfile = {
     userId: 1,
     trainerId: 1,
     clubId: 1,
-    role: Role.trainer,
+    role: "trainer",
     firstname: "Rolanda",
     lastname: "Hooch",
     email: "rolanda.hooch@gmail.com",
-    profileImg: "/patrick.png",
+    profileImg: "/avatar.jpg",
     password: "password"
 };
 
@@ -52,7 +52,7 @@ export const fakeTrainingGoals1: TrainingGoal[] = [
         childId: 1,
         text: "50m Kraul in unter 45 Sekunden schwimmen",
         endDate: "20.08.2026",
-        done: true
+        done: false
     },
     {
         id: 2,
@@ -83,7 +83,7 @@ export const fakeTrainingGoals2: TrainingGoal[] = [
         childId: 2,
         text: "25m Brust mit Beinschlag und Armzug ausführen",
         endDate: "20.08.2026",
-        done: true
+        done: false
     },
     {
         id: 6,
@@ -165,9 +165,9 @@ export const fakePerformances2: PerformanceData[] = [
         training: fakeTrainings2[0],
         competition: undefined,
         type: "Kraulschwimmen",
-        distance: "25m",
+        distance: "50m",
         duration: "30s",
-        feedback: "Sehr motiviert, Technik beim Kraulen noch ausbaufähig.",
+        feedback: "Sehr motiviert, Technik beim Kraulen verbessert.",
     },
     {
         id: 4,
@@ -175,7 +175,7 @@ export const fakePerformances2: PerformanceData[] = [
         training: fakeTrainings2[1],
         competition: undefined,
         type: "Brustschwimmen",
-        distance: "100m",
+        distance: "200m",
         duration: "15min",
         feedback: "Gut an Ausdauer gearbeitet, Brustschwimmen noch etwas langsam."
     }
@@ -184,12 +184,12 @@ export const fakePerformances2: PerformanceData[] = [
 export const fakeChild1: ChildProfile = {
     userId: 2,
     childId: 1,
-    role: Role.child,
+    role: "child",
     firstname: "Ron",
     lastname: "Weasley",
     email: "ron.weasley@gmail.com",
     password: "password",
-    profileImg: "/patrick.png",
+    profileImg: "/avatar.jpg",
     trainer: fakeTrainer,
     clubId: 1,
     group: fakeTrainingGroup1,
@@ -201,12 +201,12 @@ export const fakeChild1: ChildProfile = {
 export const fakeChild2: ChildProfile = {
     userId: 3,
     childId: 2,
-    role: Role.child,
+    role: "child",
     firstname: "Ginny",
     lastname: "Weasley",
     email: "ginny.weasley@gmail.com",
     password: "password",
-    profileImg: "/patrick.png",
+    profileImg: "/avatar.jpg",
     trainer: fakeTrainer,
     clubId: 1,
     group: fakeTrainingGroup2,
@@ -218,11 +218,11 @@ export const fakeChild2: ChildProfile = {
 export const fakeParentProfile: ParentProfile = {
     userId: 4,
     parentId: 1,
-    role: Role.parent,
+    role: "parent",
     firstname: "Arthur",
     lastname: "Weasley",
     email: "arthur.weasley@gmail.com",
     password: "password",
-    profileImg: "/patrick.png",
+    profileImg: "/avatar.jpg",
     children: [fakeChild1, fakeChild2]
 };

@@ -1,4 +1,4 @@
-import {ChildProfile, ParentProfile, Profile} from "@/types/dto/UserData";
+import {ChildProfile, ParentProfile, Profile} from "@/app/types/dto/UserData";
 import {fakeChild1, fakeChild2, fakeParentProfile, fakeTrainer} from "@/app/api/testData";
 
 // --- Alle Fake-Profile als Array ---
