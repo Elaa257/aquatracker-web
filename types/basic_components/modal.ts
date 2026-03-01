@@ -1,4 +1,5 @@
 import { ElementType, ReactNode } from "react";
+import { ColorVariant } from "../theme/color_variants";
 
 export interface ModalButton {
   label: string;
@@ -12,7 +13,7 @@ export interface ModalProps {
     title: string;
     children?: ReactNode;
     icon?: ElementType;
-    variant?: ModalVariant;
+    colorVariant?: ColorVariant;
     onCancel?: () => void;
     onSubmit?: () => void;
     cancelText?: string;
@@ -20,16 +21,9 @@ export interface ModalProps {
     customButtons?: ModalButton[];
 }
 
-export enum ModalVariant {
-  DEFAULT = "default",
-  WARNING = "warning",
-  ERROR = "error",
-  SUCCESS = "success",
-}
-
-export const VARIANT_COLORS: Record<ModalVariant, { iconBg: string; icon: string; button: string }> = {
-  [ModalVariant.DEFAULT]: { iconBg: "bg-primary/10", icon: "text-primary", button: "bg-primary hover:bg-primary-light" },
-  [ModalVariant.WARNING]: { iconBg: "bg-warning/10", icon: "text-warning", button: "bg-warning hover:bg-warning-light" },
-  [ModalVariant.ERROR]: { iconBg: "bg-error/10", icon: "text-error", button: "bg-error hover:bg-error-light" },
-  [ModalVariant.SUCCESS]: { iconBg: "bg-success/10", icon: "text-success", button: "bg-success hover:bg-success-light" },
+export const VARIANT_COLORS: Record<ColorVariant, { iconBg: string; icon: string; button: string }> = {
+  [ColorVariant.DEFAULT]: { iconBg: "bg-primary/10", icon: "text-primary", button: "bg-primary hover:bg-primary-light" },
+  [ColorVariant.WARNING]: { iconBg: "bg-warning/10", icon: "text-warning", button: "bg-warning hover:bg-warning-light" },
+  [ColorVariant.ERROR]: { iconBg: "bg-error/10", icon: "text-error", button: "bg-error hover:bg-error-light" },
+  [ColorVariant.SUCCESS]: { iconBg: "bg-success/10", icon: "text-success", button: "bg-success hover:bg-success-light" },
 };

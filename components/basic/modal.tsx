@@ -1,10 +1,12 @@
 'use client'
 
-import { ModalProps, ModalVariant, VARIANT_COLORS } from '@/types/basic_components/modal'
+import { ModalProps, VARIANT_COLORS } from '@/types/basic_components/modal'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
+import Button from './button';
+import { ColorVariant } from '@/types/theme/color_variants';
 
 export default function Modal(props: ModalProps) {
-    const color = VARIANT_COLORS[props.variant ?? ModalVariant.DEFAULT];
+    const color = VARIANT_COLORS[props.colorVariant ?? ColorVariant.DEFAULT];
 
     return (
         <div>
@@ -48,47 +50,47 @@ export default function Modal(props: ModalProps) {
                                 {props.customButtons ?
                                     (
                                         props.customButtons.map((btn, i) => (
-                                            <button
+                                            <Button
                                                 key={i}
-                                                type="button"
+
                                                 onClick={
                                                     () => {
                                                         props.setOpen(false);
                                                         btn.onClick();
                                                     }
                                                 }
-                                                className={`inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold sm:ml-3 sm:w-auto ${btn.hasVariantColor ? `${color.button} text-on-color-variant` : "inset-ring-white/5 bg-card hover:bg-card-light text-on-surface"}`}
+                                                className={`sm:ml-3 sm:w-auto w-full ${i > 0 && "mt-3 sm:mt-0"}`}
+                                                colorVariant={btn.hasVariantColor ? props.colorVariant : undefined}
                                             >
                                                 {btn.label}
-                                            </button>))
+                                            </Button>
+                                        ))
                                     )
                                     :
                                     <>
-                                        <button
-                                            type="button"
+                                        <Button
                                             onClick={
                                                 () => {
                                                     props.setOpen(false);
                                                     props.onSubmit?.();
                                                 }
                                             }
-                                            className={`inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-on-color-variant sm:ml-3 sm:w-auto ${color.button}`}
+                                            className="sm:ml-3 sm:w-auto w-full"
+                                            colorVariant={props.colorVariant}
                                         >
                                             {props.submitText ?? "Bestätigen"}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            data-autofocus
+                                        </Button>
+                                        <Button
                                             onClick={
                                                 () => {
                                                     props.setOpen(false);
                                                     props.onCancel?.();
                                                 }
                                             }
-                                            className="mt-3 inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-on-surface inset-ring inset-ring-white/5 bg-card hover:bg-card-alt sm:mt-0 sm:w-auto"
+                                            className="mt-3 sm:mt-0 sm:ml-3 sm:w-auto w-full"
                                         >
                                             {props.cancelText ?? "Abbrechen"}
-                                        </button>
+                                        </Button>
                                     </>}
                             </div>
                         </DialogPanel>
