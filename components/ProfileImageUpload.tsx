@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import {PlusIcon} from "@heroicons/react/16/solid";
 
 interface ProfileImageUploadProps {
     src: string;
