@@ -1,5 +1,5 @@
-import {TrainingGroup} from "@/app/types/dto/TrainingGroup";
-import {Club} from "@/app/types/dto/Club";
+import {TrainingGroup} from "@/types/dto/TrainingGroup";
+import {Club} from "@/types/dto/Club";
 
 export interface PerformanceData {
     id: number;
@@ -25,3 +25,5 @@ export interface Competition {
     startTime: string;
     endTime: string;
 }
+
+export enum PerformanceDataType { training = "training", competition = "competition" }

@@ -1,6 +1,8 @@
-import {TrainingGroup} from "@/app/types/dto/TrainingGroup";
-import {PerformanceData} from "@/app/types/dto/PerformanceData";
-import {TrainingGoal} from "@/app/types/dto/TrainingGoal";
+import {TrainingGroup} from "@/types/dto/TrainingGroup";
+import {PerformanceData} from "@/types/dto/PerformanceData";
+import {TrainingGoal} from "@/types/dto/TrainingGoal";
+
+export enum Role { trainer = "trainer", child = "child", parent = "parent" }
 
 export interface UserData {
     userId: number;
@@ -9,7 +11,7 @@ export interface UserData {
     email: string;
     password: string;
     profileImg: string;
-    role: "trainer" | "child" | "parent";
+    role: Role;
 }
 
 export type Profile =
@@ -20,12 +22,12 @@ export type Profile =
 export interface TrainerProfile extends UserData {
     trainerId: number;
     clubId: number;
-    role: "trainer";
+    role: Role.trainer;
 }
 
 export interface ChildProfile extends UserData {
     childId: number;
-    role: "child";
+    role: Role.child;
     trainer: TrainerProfile;
     clubId: number;
     group: TrainingGroup;
@@ -36,6 +38,6 @@ export interface ChildProfile extends UserData {
 
 export interface ParentProfile extends UserData {
     parentId: number;
-    role: "parent";
+    role: Role.parent;
     children: ChildProfile[];
 }

@@ -1,5 +1,5 @@
-import {Club} from "@/app/types/dto/Club";
-import {TrainerProfile} from "@/app/types/dto/UserData";
+import {Club} from "@/types/dto/Club";
+import {TrainerProfile} from "@/types/dto/UserData";
 
 export interface TrainingGroup {
     id: number;
