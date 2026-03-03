@@ -5,6 +5,7 @@ export interface PaginationProps {
     current: number;
     max: number;
     onChange: (p: number) => void;
+    colorVariant?: ColorVariant;
 }
 
 export interface PaginationElementProps {
