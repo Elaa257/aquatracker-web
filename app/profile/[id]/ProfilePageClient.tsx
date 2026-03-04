@@ -3,10 +3,16 @@
 import {ProfileCard} from "@/components/ProfileCard";
 import {TimeTable} from "@/components/TimeTable";
 import {ChildProfile, Profile, Role} from "@/types/dto/UserData";
-import {PerformanceDataType} from "@/types/dto/PerformanceData";
 import {useState} from "react";
 import {Goals} from "@/components/Goals";
 import {TrainingInfo} from "@/components/TrainingInfo";
+import {Card} from "@/components/Card";
+import {CardTabs} from "@/components/Tab";
+import {formatGenitive} from "@/app/util/formatGenitive";
+import {CogIcon} from "@heroicons/react/20/solid";
+import {ColorVariant} from "@/types/theme/color_variants";
+import Modal from "@/components/basic/modal";
+import {Input} from "@/components/Input";
 
 export default function ProfilePageClient ({ profile }: {profile: Profile}) {
     const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
@@ -15,43 +21,134 @@ export default function ProfilePageClient ({ profile }: {profile: Profile}) {
             : null
     );
 
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const openModal = () => {
+        setIsModalOpen(true);
+    };
+
     return (
-        <div className="min-h-screen bg-gray-50 p-10 flex justify-center">
-            <div className="bg-white rounded-xl shadow p-6 w-full max-w-6xl">
-                <div className="grid grid-cols-1 md:grid-cols-[350px_1fr] gap-8">
-                    <ProfileCard profile={profile} onChildSelect={setSelectedChild}/>
+        <div className="min-h-screen bg-gray-50 p-8 flex justify-center">
+
+            <Card className="grid grid-cols-1 md:grid-cols-[400px_minmax(0,1fr)] gap-8 w-full max-w-[1800px] mx-auto">
+
+                <div className="flex flex-col gap-4">
+                    <Card>
+                        <ProfileCard profile={profile} onChildSelect={setSelectedChild}/>
+                    </Card>
+
+                    <Card>
+                        {profile.role === Role.child ? (
+                            <div className="flex flex-col gap-3">
+                                <TrainingInfo group={profile.group}/>
+                            </div>
+                        ) : profile.role === Role.parent && selectedChild ? (
+                            <TrainingInfo group={selectedChild.group}/>
+                        ) : null
+                        }
+                    </Card>
+                </div>
+
+                <div>
+                    {profile.role !== Role.child &&
+                        <div className="flex justify-end mb-1">
+                            <button
+                                onClick={openModal}
+                                className="p-2 rounded hover:bg-gray-200"
+                                title="Einstellungen"
+                            >
+                                <CogIcon className="h-6 w-6 text-gray-600" />
+                            </button>
+                        </div>
+                    }
 
                     {profile.role === Role.child && (
                         <div className="flex flex-col gap-4">
-                            <TrainingInfo group={profile.group}/>
-
-                            <Goals goals={profile.trainingGoals}/>
-
-                            { profile.trainingData.length > 0 &&
-                                <TimeTable data={profile.trainingData} type={PerformanceDataType.training} />
+                            {profile.trainingGoals.length > 0 &&
+                                <Card>
+                                    <Goals goals={profile.trainingGoals}/>
+                                </Card>
                             }
 
-                            { profile.competitionData.length > 0 &&
-                                <TimeTable data={profile.competitionData} type={PerformanceDataType.competition}/>
-                            }
+                            <Card>
+                                <h2 className="text-lg font-semibold mb-4">
+                                    Deine Ergebnisse
+                                </h2>
+
+                                <CardTabs
+                                    tabs={[
+                                        {
+                                            id: "training",
+                                            label: "Training",
+                                            content: profile.trainingData.length > 0 ? (
+                                                <TimeTable data={profile.trainingData} />
+                                            ) : <p>Keine Trainingsdaten vorhanden</p>,
+                                        },
+                                        {
+                                            id: "competition",
+                                            label: "Wettkampf",
+                                            content: profile.competitionData.length > 0 ? (
+                                                <TimeTable data={profile.competitionData} />
+                                            ) : <p>Keine Wettkampfdaten vorhanden</p>,
+                                        },
+                                    ]}
+                                />
+                            </Card>
                         </div>
                     )}
 
                     {profile.role === Role.parent && selectedChild && (
                         <div className="flex flex-col gap-4">
-                            <Goals goals={selectedChild.trainingGoals}/>
 
-                            { selectedChild.trainingData.length > 0 &&
-                                <TimeTable data={selectedChild.trainingData} type={PerformanceDataType.training} />
+                            {selectedChild.trainingGoals.length > 0 &&
+                                <Card>
+                                    <Goals goals={selectedChild.trainingGoals} childName={selectedChild.firstname}/>
+                                </Card>
                             }
-                            { selectedChild.competitionData.length > 0 &&
-                                <TimeTable data={selectedChild.competitionData} type={PerformanceDataType.competition}/>
-                            }
+
+                            <Card>
+                                <h2 className="text-lg font-semibold mb-4">
+                                    {formatGenitive(selectedChild.firstname)} Ergebnisse
+                                </h2>
+
+                                <CardTabs
+                                    tabs={[
+                                        {
+                                            id: "training",
+                                            label: "Training",
+                                            content: selectedChild.trainingData.length > 0 ? (
+                                                <TimeTable data={selectedChild.trainingData} />
+                                            ) : <p>Keine Trainingsdaten vorhanden</p>,
+                                        },
+                                        {
+                                            id: "competition",
+                                            label: "Wettkampf",
+                                            content: selectedChild.competitionData.length > 0 ? (
+                                                <TimeTable data={selectedChild.competitionData} />
+                                            ) : <p>Keine Wettkampfdaten vorhanden</p>,
+                                        },
+                                    ]}
+                                />
+                            </Card>
                         </div>
                     )}
-
                 </div>
-            </div>
+            </Card>
+
+            {isModalOpen && (
+                <Modal
+                    open = {isModalOpen}
+                    setOpen = {setIsModalOpen}
+                    title = {`Profil bearbeiten`}
+                    colorVariant = {ColorVariant.DEFAULT}
+                    onSubmit={() => console.log("Bestätigt")}
+                    submitText="Speichern"
+                    cancelText="Abbrechen"
+                >
+                    <Input label="Vorname" value={profile.firstname} />
+                    <Input label="Nachname" value={profile.lastname} />
+                </Modal>
+            )}
         </div>
     );
 };
