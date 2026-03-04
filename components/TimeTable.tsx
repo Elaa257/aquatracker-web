@@ -1,17 +1,16 @@
 "use client";
 
 import {useState} from "react";
-import {PerformanceData, PerformanceDataType} from "@/types/dto/PerformanceData";
+import {PerformanceData} from "@/types/dto/PerformanceData";
 import Modal from "@/components/basic/modal";
 import {ColorVariant} from "@/types/theme/color_variants";
 
 interface TimeTableProps {
     data: PerformanceData[],
-    type: PerformanceDataType,
     childName?: string | undefined
 }
 
-export const TimeTable = ({data, type, childName}: TimeTableProps) => {
+export const TimeTable = ({data, childName}: TimeTableProps) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
 
@@ -22,10 +21,6 @@ export const TimeTable = ({data, type, childName}: TimeTableProps) => {
 
     return (
         <div>
-            <h2 className="text-lg font-semibold mb-4">
-                {type === PerformanceDataType.training ? <> Deine Trainingsergebnisse </> : <> Deine Wettkampfergebnisse </>}
-            </h2>
-
             <table className="w-full text-sm">
                 <thead className="border-b text-gray-500">
                 <tr>
