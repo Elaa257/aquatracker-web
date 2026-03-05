@@ -1,3 +1,5 @@
+'use client'
+
 import { TableProps } from "@/types/basic_components/table"
 import Pagination from "./pagination";
 import { useState } from "react";

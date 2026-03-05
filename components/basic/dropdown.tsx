@@ -1,3 +1,5 @@
+'use client'
+
 import { DropdownProps } from '@/types/basic_components/dropdown'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/20/solid'

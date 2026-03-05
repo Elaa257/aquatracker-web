@@ -1,3 +1,5 @@
+'use client'
+
 import { PaginationElementProps, PaginationProps, VARIANT_COLORS } from '@/types/basic_components/pagination'
 import { ColorVariant } from '@/types/theme/color_variants';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'

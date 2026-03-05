@@ -1,3 +1,5 @@
+'use client'
+
 import { CheckboxListProps, HIGHLIGHT_VARIANT_COLORS } from "@/types/basic_components/checkbox_list";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Checkbox from "./checkbox";

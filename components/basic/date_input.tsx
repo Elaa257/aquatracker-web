@@ -1,3 +1,5 @@
+'use client'
+
 import { DateInputProps } from "@/types/basic_components/date_input";
 import { HIGHLIGHT_VARIANT_COLORS, TextInputProps, TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";

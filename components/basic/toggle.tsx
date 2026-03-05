@@ -1,3 +1,5 @@
+'use client'
+
 import { VARIANT_COLORS } from "@/types/basic_components/toggle";
 import { ToggleProps } from "@/types/basic_components/toggle";
 import { ColorVariant } from "@/types/theme/color_variants";

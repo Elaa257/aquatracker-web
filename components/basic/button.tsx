@@ -1,3 +1,5 @@
+'use client'
+
 import { ButtonProps, VARIANT_COLORS } from "@/types/basic_components/button";
 import { ColorVariant } from "@/types/theme/color_variants";
 
