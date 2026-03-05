@@ -47,14 +47,14 @@ export default function DatePicker(props: DatePickerProps) {
 
                     <button
                         onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
-                        className="-my-1.5 flex flex-none items-center justify-center p-1.5 text-gray-400 hover:text-gray-500 dark:hover:text-white"
+                        className="-my-1.5 flex flex-none items-center justify-center p-1.5 text-gray-400 hover:text-gray-500 dark:hover:text-white cursor-pointer"
                     >
                         <ChevronLeftIcon className="size-5" />
                     </button>
 
                     <button
                         onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
-                        className="-my-1.5 ml-2 flex flex-none items-center justify-center p-1.5 text-gray-400 hover:text-gray-500 dark:hover:text-white"
+                        className="-my-1.5 ml-2 flex flex-none items-center justify-center p-1.5 text-gray-400 hover:text-gray-500 dark:hover:text-white cursor-pointer"
                     >
                         <ChevronRightIcon className="size-5" />
                     </button>
@@ -84,7 +84,7 @@ export default function DatePicker(props: DatePickerProps) {
                                 <button
                                     onClick={() => props.onSelect?.(day)}
                                     className={`
-                                        mx-auto flex size-8 items-center justify-center rounded-full
+                                        mx-auto flex size-8 items-center justify-center rounded-full cursor-pointer
                                         ${isSelected
                                             ? color.bg + " text-on-color-variant font-semibold"
                                             : isToday

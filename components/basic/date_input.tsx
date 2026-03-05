@@ -61,7 +61,7 @@ export default function DateInput({
                         onClick={(e) => e.preventDefault()}
                         onFocus={showDatePicker}
                         onChange={(e) => setSelectedDate(new Date(e.target.value))}
-                        className={`${highlight ? highlightColor.outline + " outline-2 -outline-offset-2" : "dark:outline-white/10 outline-gray-300  focus:outline-2 focus:-outline-offset-2 focus:outline-primary"} block w-full rounded-md bg-card px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 placeholder:text-gray-400 sm:text-sm/6 dark:text-white dark:placeholder:text-gray-500`}
+                        className={`${highlight ? highlightColor.outline + " outline-2 -outline-offset-2" : "dark:outline-white/10 outline-gray-300 cursor-pointer focus:outline-2 focus:-outline-offset-2 focus:outline-primary"} block w-full rounded-md bg-card px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 placeholder:text-gray-400 sm:text-sm/6 dark:text-white dark:placeholder:text-gray-500`}
                     />
                     {annotation && <small className={`text-xs ${highlight ? highlightColor.text : "text-gray-900 dark:text-gray-100"}`}>
                         {annotation}

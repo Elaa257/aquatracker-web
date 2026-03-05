@@ -5,7 +5,7 @@ import { ChevronDownIcon } from '@heroicons/react/20/solid'
 export default function Dropdown(props: DropdownProps) {
   return (
     <Menu as="div" className="relative inline-block">
-      <MenuButton className="inline-flex w-full justify-center gap-x-1.5 rounded-md bg-card px-3 py-2 text-sm font-semibold shadow-xs inset-ring-1 inset-ring-gray-300 hover:bg-card-alt dark:shadow-none dark:inset-ring-white/5">
+      <MenuButton className="cursor-pointer inline-flex w-full justify-center gap-x-1.5 rounded-md bg-card px-3 py-2 text-sm font-semibold shadow-xs inset-ring-1 inset-ring-gray-300 hover:bg-card-alt dark:shadow-none dark:inset-ring-white/5">
         {props.title}
         <ChevronDownIcon aria-hidden="true" className="-mr-1 size-5 text-gray-400" />
       </MenuButton>
@@ -20,7 +20,7 @@ export default function Dropdown(props: DropdownProps) {
               <MenuItem key={i}>
                 <span
                   onClick={() => props.onSelect(i)}
-                  className="block px-4 py-2 text-sm text-gray-700 data-focus:bg-card data-focus:text-gray-900 data-focus:outline-hidden dark:text-gray-300 dark:data-focus:text-white"
+                  className="cursor-pointer block px-4 py-2 text-sm text-gray-700 data-focus:bg-card data-focus:text-gray-900 data-focus:outline-hidden dark:text-gray-300 dark:data-focus:text-white"
                 >
                   {value}
                 </span>
