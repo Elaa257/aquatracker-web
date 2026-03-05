@@ -11,6 +11,7 @@ import {
     isSameMonth,
     isSameDay,
 } from "date-fns"
+import { de } from "date-fns/locale";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid"
 import { DatePickerProps, VARIANT_COLORS } from "@/types/basic_components/datepicker"
@@ -41,7 +42,7 @@ export default function DatePicker(props: DatePickerProps) {
             <div className="w-full">
                 <div className="flex items-center">
                     <h2 className="flex-auto text-sm font-semibold text-gray-900 dark:text-white">
-                        {format(currentMonth, "MMMM yyyy")}
+                        {format(currentMonth, "MMMM yyyy", { locale: de })}
                     </h2>
 
                     <button
