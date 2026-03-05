@@ -41,49 +41,6 @@ export default function Test() {
     }
   ];
 
-  /*return (
-    <>
-      <button
-        onClick={() => setOpen(true)}
-        className="rounded-md bg-card px-2.5 py-1.5 text-sm font-semibold text-on-surface inset-ring inset-ring-white/5 hover:bg-card-alt"
-      >
-        Open dialog
-      </button>
-      <Modal open={open} setOpen={setOpen} title="sdf" icon={ExclamationTriangleIcon} colorVariant={ColorVariant.WARNING} customButtons={customButtons}>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deserunt, non. Dignissimos alias nulla eius dolore doloribus. Incidunt sit inventore mollitia reprehenderit! Repellendus maxime reiciendis quasi beatae temporibus quisquam, cum quae?
-      </Modal>
-    </>
-  );*/
-
-  /*return (
-    <>
-      <input type="date"></input>
-      <div className="p-60">
-        <Button>Hallo</Button>
-        <br />
-        <br />
-        <Checkbox checked={checked} disabled={true} onChange={setChecked} colorVariant={ColorVariant.SUCCESS}></Checkbox>
-        <br />
-        <br />
-        <Dropdown title="Dropdown" values={["Apfel", "Banane", "Mango"]} onSelect={console.log}></Dropdown>
-        <br />
-        <br />
-        <button
-          onClick={() => setOpen(true)}
-          className="rounded-md bg-card px-2.5 py-1.5 text-sm font-semibold text-on-surface inset-ring inset-ring-white/5 hover:bg-card-alt"
-        >
-          Open dialog
-        </button>
-        <Modal open={open} setOpen={setOpen} title="Das ist ein Test" icon={ExclamationTriangleIcon} colorVariant={ColorVariant.DEFAULT} customButtons={customButtons}>
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deserunt, non. Dignissimos alias nulla eius dolore doloribus. Incidunt sit inventore mollitia reprehenderit! Repellendus maxime reiciendis quasi beatae temporibus quisquam, cum quae?
-        </Modal>
-        <br />
-        <br />
-        <Toggle toggled={checked} disabled={false} onChange={setChecked} colorVariant={ColorVariant.DEFAULT}></Toggle>
-      </div>
-    </>
-  )*/
-
   const tableColumns: TableColumn[] = [{ title: "Name" }, { title: "Dauer" }, { title: "Datum" }, { title: "Feedback", screenReaderOnly: true }];
 
   const tableData: string[][] = [
