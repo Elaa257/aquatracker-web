@@ -17,7 +17,7 @@ export default function Checkbox(props: CheckboxProps) {
                 disabled={disabled}
                 onChange={() => props.onChange?.(!checked)}
                 aria-describedby="offers-description"
-                className={`${color.checkedBg} ${color.checkedBorder} ${color.focusVisible} bg-card col-start-1 row-start-1 appearance-none rounded-sm border border-card-alt focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 dark:border-white/10 dark:disabled:border-white/5 dark:disabled:bg-white/10 dark:disabled:checked:bg-white/10 forced-colors:appearance-auto`}
+                className={`${color.checkedBg} ${color.checkedBorder} ${color.focusVisible} disabled:cursor-not-allowed bg-card col-start-1 row-start-1 appearance-none rounded-sm border border-card-alt focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-gray-300 disabled:bg-surface dark:border-white/10 dark:disabled:border-white/5 forced-colors:appearance-auto`}
             />
             <svg
                 fill="none"
