@@ -4,6 +4,7 @@ import { ColorVariant } from "../theme/color_variants";
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     children?: ReactNode;
     colorVariant?: ColorVariant;
+    isIconButton?: boolean;
 }
 
 export const VARIANT_COLORS: Record<ColorVariant, { default: string; hover: string}> = {
