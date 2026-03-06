@@ -1,34 +1,5 @@
 @import "tailwindcss";
 
-.hero {
-    flex: 1;
-
-    background-image: url("/public/background.webp");
-    background-size: cover;
-    background-position: center;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    color: white;
-    text-align: center;
-}
-
-.header {
-    padding: 20px;
-    background: black;
-    color: white;
-}
-
-.footer {
-    padding: 20px;
-    background: black;
-    color: white;
-    text-align: center;
-}
-
 /* light theme */
 :root {
   --surface: #fff; /* white */

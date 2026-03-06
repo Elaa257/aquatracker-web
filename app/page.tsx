@@ -1,27 +1,32 @@
-import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-    const userId = 2; /*TODO: replace*/
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-            <Header />
+        <div className="relative min-h-screen flex flex-col">
 
-            <main className="hero">
-                <h2>Willkommen auf meiner Website</h2>
+            <div
+                className="absolute inset-0 bg-cover bg-center"
+                style={{ backgroundImage: "url('/background.jpg')" }}
+            />
 
+            <div className="absolute inset-0 bg-black/30" />
 
-                <Link
-                    href={`/profile/${userId}`}
-                    className="text-indigo-600 hover:underline"
-                >
-                    Zum Profil
-                </Link>
-            </main>
+            <div className="relative z-10 flex flex-col min-h-screen">
 
-            <Footer />
+                <Header/>
+
+                <main className="flex-1 flex items-center justify-center text-white">
+                    <div className="text-center backdrop-blur-sm bg-black/30 p-10 rounded-xl">
+                        <h2 className="text-4xl font-bold mb-4">Willkommen</h2>
+                        <p className="mb-6">Das ist meine Landing Page.</p>
+
+                    </div>
+                </main>
+
+                <Footer/>
+            </div>
         </div>
     );
 }
