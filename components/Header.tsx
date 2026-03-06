@@ -4,8 +4,6 @@ import Link from "next/link";
 import {MoonIcon} from "@heroicons/react/16/solid";
 
 export default function Header() {
-    const userId = 2; /*TODO: replace*/
-
     return (
         <header className="w-full px-6 py-5 bg-primary text-white flex items-center justify-center">
             <h1 className="text-2xl font-semibold">Aqua Tracker</h1>
@@ -19,7 +17,7 @@ export default function Header() {
                     <MoonIcon className="h-6 w-6" />
                 </button>
 
-                <Link className="hover:underline" href={`/profile/${userId}`}>Anmelden</Link>
+                <Link className="hover:underline" href="">Anmelden</Link>
             </div>
         </header>
     );
