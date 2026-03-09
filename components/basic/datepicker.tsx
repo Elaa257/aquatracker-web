@@ -16,8 +16,8 @@ import {
 import { de } from "date-fns/locale";
 
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid"
-import { DatePickerProps, VARIANT_COLORS } from "@/types/basic_components/datepicker"
-import { ColorVariant } from "@/types/theme/color_variants";
+import { DatePickerProps } from "@/types/basic_components/datepicker"
+import { ColorVariant, VARIANT_COLORS } from "@/types/theme/color_variants";
 
 export default function DatePicker(props: DatePickerProps) {
     const color = VARIANT_COLORS[props.colorVariant ?? ColorVariant.DEFAULT];

@@ -1,7 +1,7 @@
 'use client'
 
-import { HIGHLIGHT_VARIANT_COLORS, TextInputProps, TextInputType } from "@/types/basic_components/text_input";
-import { ColorVariant } from "@/types/theme/color_variants";
+import { TextInputProps, TextInputType } from "@/types/basic_components/text_input";
+import { ColorVariant, VARIANT_COLORS } from "@/types/theme/color_variants";
 
 export default function TextInput({
     type,
@@ -12,7 +12,7 @@ export default function TextInput({
     ...rest
 }: TextInputProps) {
     const typeString = type ? type.toString() : TextInputType.TEXT.toString();
-    const highlightColor = HIGHLIGHT_VARIANT_COLORS[highlightColorVariant ?? ColorVariant.ERROR];
+    const highlightColor = VARIANT_COLORS[highlightColorVariant ?? ColorVariant.ERROR];
 
     return (
         <div>
