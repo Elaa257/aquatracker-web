@@ -1,9 +1,9 @@
 'use client'
 
-import { ModalProps, VARIANT_COLORS } from '@/types/basic_components/modal'
+import { ModalProps } from '@/types/basic_components/modal'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import Button from './button';
-import { ColorVariant } from '@/types/theme/color_variants';
+import { ColorVariant, VARIANT_COLORS } from '@/types/theme/color_variants';
 
 export default function Modal(props: ModalProps) {
     const color = VARIANT_COLORS[props.colorVariant ?? ColorVariant.DEFAULT];
@@ -31,7 +31,7 @@ export default function Modal(props: ModalProps) {
                                         <div
                                             className={`mx-auto flex size-12 shrink-0 items-center justify-center rounded-full sm:mx-0 sm:size-10 ${color.iconBg}`}
                                         >
-                                            <props.icon className={`size-6 ${color.icon}`} aria-hidden="true" />
+                                            <props.icon className={`size-6 ${color.text}`} aria-hidden="true" />
                                         </div>
                                     )}
                                     <div className={`text-center sm:text-left ${props.icon && "sm:mt-0 sm:ml-4 mt-3"}`}>
