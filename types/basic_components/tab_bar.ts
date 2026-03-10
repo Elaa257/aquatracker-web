@@ -2,8 +2,8 @@ import { ElementType } from "react";
 import { ColorVariant } from "../theme/color_variants";
 
 export interface Tab {
-    name: string;
-    icon?: ElementType;
+  name: string;
+  icon?: ElementType;
 }
 
 export interface TabBarProps {

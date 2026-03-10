@@ -15,7 +15,12 @@ import Toggle from "@/components/basic/toggle";
 import { TableColumn } from "@/types/basic_components/table";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { ExclamationTriangleIcon, HomeModernIcon, PlusIcon, TvIcon } from "@heroicons/react/20/solid";
+import {
+  ExclamationTriangleIcon,
+  HomeModernIcon,
+  PlusIcon,
+  TvIcon,
+} from "@heroicons/react/20/solid";
 import { useState } from "react";
 
 export default function Test() {
@@ -28,17 +33,17 @@ export default function Test() {
   const customButtons = [
     {
       label: "Button 1",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: true,
     },
     {
       label: "Button 2",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: false,
     },
     {
       label: "Button 3",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: false,
     },
   ];
@@ -99,17 +104,17 @@ export default function Test() {
 
   const tabs = [
     {
-      name: "Seite ohne Icon"
+      name: "Seite ohne Icon",
     },
     {
       name: "Seite mit Icon",
-      icon: HomeModernIcon
+      icon: HomeModernIcon,
     },
     {
       name: "Dritte Seite",
-      icon: TvIcon
-    }
-  ]
+      icon: TvIcon,
+    },
+  ];
 
   return (
     <>
@@ -148,7 +153,7 @@ export default function Test() {
             <br />
             <Checkbox checked={checked} onChange={setChecked} />
             <br />
-            <Checkbox checked onChange={() => { }} disabled />
+            <Checkbox checked onChange={() => {}} disabled />
           </div>
           <hr />
           <div>
