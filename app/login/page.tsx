@@ -1,7 +1,4 @@
 import LoginForm from "@/components/Login";
-import { getCurrentUser, loginAction } from "@/lib/actions";
-
-const roles = ["Trainer", "Parent", "Child"];
 
 export default function Login() {
   return (
