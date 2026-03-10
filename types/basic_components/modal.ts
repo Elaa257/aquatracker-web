@@ -8,15 +8,15 @@ export interface ModalButton {
 }
 
 export interface ModalProps {
-    open: boolean;
-    setOpen: (value: boolean) => void;
-    title: string;
-    children?: ReactNode;
-    icon?: ElementType;
-    colorVariant?: ColorVariant;
-    onCancel?: () => void;
-    onSubmit?: () => void;
-    cancelText?: string;
-    submitText?: string;
-    customButtons?: ModalButton[];
+  open: boolean;
+  setOpen: (value: boolean) => void;
+  title: string;
+  children?: ReactNode;
+  icon?: ElementType;
+  colorVariant?: ColorVariant;
+  onCancel?: () => void;
+  onSubmit?: () => void;
+  cancelText?: string;
+  submitText?: string;
+  customButtons?: ModalButton[];
 }
