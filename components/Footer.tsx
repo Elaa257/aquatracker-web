@@ -12,7 +12,7 @@ export default function Footer() {
       </Link>
 
       <div className="flex items-center gap-2 ml-auto">
-        <p>© 2026 AquaTacker</p>
+        <p>© 2026 AquaTracker</p>
       </div>
     </footer>
   );

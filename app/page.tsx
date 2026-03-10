@@ -1,7 +1,5 @@
 "use client";
 
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { CardWithHeading } from "@/components/CardWithHeading";
 import Image from "next/image";
 import Button from "@/components/basic/button";
@@ -17,7 +15,7 @@ export default function Home() {
   }, [user]);
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-screen">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/background.jpg')" }}
@@ -25,15 +23,14 @@ export default function Home() {
 
       <div className="absolute inset-0 bg-black/30" />
 
-      <div className="relative z-10 flex flex-col min-h-screen">
-        <Header />
+      <div className="relative z-10 flex flex-col">
 
-        <main className="flex-1 flex flex-col items-center justify-center gap-3 my-10">
+      <div className="flex flex-col items-center justify-center gap-3 mt-16 mb-10">
           <h1 className="flex text-4xl font-semibold mb-8 text-white w-4/5 justify-center items-center">
             Willkommen bei AquaTracker!
           </h1>
 
-          <div className="flex items-center justify-center w-4/5 mb-8 gap-4">
+          <div className="flex items-center justify-center w-4/5 mb-8 gap-8">
             <div className="mt-4 px-4 py-3 bg-gray-200 rounded-2xl">
               Hallo! Ich bin <strong>Finito</strong>!<br />
               Ich begleite dich durchs Schwimmtraining, zeige deine Fortschritte
@@ -44,14 +41,12 @@ export default function Home() {
             </div>
 
             <div className="flex justify-center items-center">
-              <div className="flex items-center justify-center w-50 h-50 rounded-full bg-white shadow-inner overflow-hidden">
                 <Image
-                  src={"/mascot-happy.svg"}
-                  alt="Maskottchen"
-                  width={160}
-                  height={160}
+                    src={"/mascot-happy.svg"}
+                    alt="Maskottchen"
+                    width={180}
+                    height={180}
                 />
-              </div>
             </div>
           </div>
 
@@ -118,9 +113,8 @@ export default function Home() {
               </ul>
             </CardWithHeading>
           </div>
-        </main>
+        </div>
 
-        <Footer />
       </div>
     </div>
   );
