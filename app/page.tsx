@@ -6,8 +6,16 @@ import {CardWithHeading} from "@/components/CardWithHeading";
 import Image from "next/image";
 import Button from "@/components/basic/button";
 import {ColorVariant} from "@/types/theme/color_variants";
+import { useEffect } from "react";
+import { getCurrentUser } from "@/lib/actions";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Home() {
+    const { user } = useAuth();
+
+    useEffect(() => {
+        console.log("Current user from AuthContext:", user);
+    }, [user]);
 
     return (
         <div className="relative min-h-screen flex flex-col">
