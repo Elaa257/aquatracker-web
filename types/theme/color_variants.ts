@@ -5,17 +5,20 @@ export enum ColorVariant {
   SUCCESS = "success",
 }
 
-export const VARIANT_COLORS: Record<ColorVariant, {
-  bg: string,
-  iconBg: string,
-  hoverBgLight: string,
-  checkedBg: string,
-  hasCheckedBg: string,
-  outline: string,
-  text: string,
-  checkedBorder: string,
-  focusVisibleOutline: string
-}> = {
+export const VARIANT_COLORS: Record<
+  ColorVariant,
+  {
+    bg: string;
+    iconBg: string;
+    hoverBgLight: string;
+    checkedBg: string;
+    hasCheckedBg: string;
+    outline: string;
+    text: string;
+    checkedBorder: string;
+    focusVisibleOutline: string;
+  }
+> = {
   [ColorVariant.DEFAULT]: {
     bg: "bg-primary",
     iconBg: "bg-primary/10",
@@ -25,7 +28,7 @@ export const VARIANT_COLORS: Record<ColorVariant, {
     outline: "outline-primary",
     text: "text-primary",
     checkedBorder: "checked:border-primary",
-    focusVisibleOutline: "focus-visible:outline-primary"
+    focusVisibleOutline: "focus-visible:outline-primary",
   },
   [ColorVariant.WARNING]: {
     bg: "bg-warning",
@@ -36,7 +39,7 @@ export const VARIANT_COLORS: Record<ColorVariant, {
     outline: "outline-warning",
     text: "text-warning",
     checkedBorder: "checked:border-warning",
-    focusVisibleOutline: "focus-visible:outline-warning"
+    focusVisibleOutline: "focus-visible:outline-warning",
   },
   [ColorVariant.ERROR]: {
     bg: "bg-error",
@@ -47,7 +50,7 @@ export const VARIANT_COLORS: Record<ColorVariant, {
     outline: "outline-error",
     text: "text-error",
     checkedBorder: "checked:border-error",
-    focusVisibleOutline: "focus-visible:outline-error"
+    focusVisibleOutline: "focus-visible:outline-error",
   },
   [ColorVariant.SUCCESS]: {
     bg: "bg-success",
@@ -58,6 +61,6 @@ export const VARIANT_COLORS: Record<ColorVariant, {
     outline: "outline-success",
     text: "text-success",
     checkedBorder: "checked:border-success",
-    focusVisibleOutline: "focus-visible:outline-success"
+    focusVisibleOutline: "focus-visible:outline-success",
   },
 };

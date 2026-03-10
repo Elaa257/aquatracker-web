@@ -1,0 +1,45 @@
+stages:
+  - lint
+  - test
+
+default:
+  tags:
+    - nodejs
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+    - .cache/Cypress/
+  policy: pull-push
+
+before_script:
+  - npm ci --prefer-offline
+
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+
+
+test:
+  stage: test
+  image:
+    name: cypress/included:15.11.0
+    entrypoint: [""]
+  tags:
+    - docker
+  before_script:
+    - npm ci --prefer-offline
+  script:
+    - npm run build
+    - npm run e2e
+  artifacts:
+    when: on_failure
+    paths:
+      - cypress/screenshots/
+      - cypress/videos/
+    expire_in: 1 week
