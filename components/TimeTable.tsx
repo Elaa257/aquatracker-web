@@ -4,6 +4,7 @@ import {useState} from "react";
 import {PerformanceData} from "@/types/dto/PerformanceData";
 import Modal from "@/components/basic/modal";
 import {ColorVariant} from "@/types/theme/color_variants";
+import Table from "@/components/basic/table";
 
 interface TimeTableProps {
     data: PerformanceData[],
@@ -19,34 +20,35 @@ export const TimeTable = ({data, childName}: TimeTableProps) => {
         setIsModalOpen(true);
     };
 
+    const columns = [
+        { title: "Datum" },
+        { title: "Schwimmstil" },
+        { title: "Distanz" },
+        { title: "Dauer" },
+        { title: "Feedback", screenReaderOnly: true },
+    ];
+
+    const tableData = data.map((row) => [
+        row.training?.date ?? row.competition?.date,
+        row.type,
+        row.distance,
+        row.duration,
+        <span
+            className="text-indigo-600 cursor-pointer hover:underline"
+            onClick={() => openModal(row)}
+        >
+    Feedback anzeigen
+  </span>
+    ]);
+
     return (
         <div>
-            <table className="w-full text-sm">
-                <thead className="border-b text-gray-500">
-                <tr>
-                    <th className="text-left py-2">Datum</th>
-                    <th className="text-center">Schwimmstil</th>
-                    <th className="text-center">Distanz</th>
-                    <th className="text-center">Dauer</th>
-                    <th className="text-center">Feedback</th>
-                    <th></th>
-                </tr>
-                </thead>
-
-                <tbody>
-                {data.map((row, index) => (
-                    <tr key={index} className="border-b last:border-0 hover:bg-gray-50">
-                        <td className="text-center">{row.training?.date ?? row.competition?.date}</td>
-                        <td className="text-center">{row.type}</td>
-                        <td className="text-center">{row.distance}</td>
-                        <td className="text-center">{row.duration}</td>
-                        <td className="text-right text-indigo-600 cursor-pointer hover:underline" onClick={() => openModal(row)}>
-                            Anzeigen
-                        </td>
-                    </tr>
-                ))}
-                </tbody>
-            </table>
+            <Table
+                title=""
+                columns={columns}
+                data={tableData}
+                resultsPerPage={10}
+            />
 
             {/* Modal */}
             {isModalOpen && selectedRow && (
