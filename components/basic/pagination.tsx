@@ -1,7 +1,7 @@
 'use client'
 
-import { PaginationElementProps, PaginationProps, VARIANT_COLORS } from '@/types/basic_components/pagination'
-import { ColorVariant } from '@/types/theme/color_variants';
+import { PaginationElementProps, PaginationProps } from '@/types/basic_components/pagination'
+import { ColorVariant, VARIANT_COLORS } from '@/types/theme/color_variants';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/20/solid'
 
 export default function Pagination({ min, current, max, onChange, colorVariant }: PaginationProps) {
@@ -63,7 +63,7 @@ function PaginationElement(props: PaginationElementProps) {
   return (
     <span
       onClick={selected ? () => { } : () => props.onClick?.(props.value)}
-      className={`${selected ? color.selectedBg + " text-on-color-variant" : "bg-surface hover:bg-card cursor-pointer text-gray-500"} relative inline-flex items-center px-4 py-2 text-sm font-semibold inset-ring inset-ring-card focus:z-20 focus:outline-offset-0`}
+      className={`${selected ? color.bg + " text-on-color-variant" : "bg-surface hover:bg-card cursor-pointer text-gray-500"} relative inline-flex items-center px-4 py-2 text-sm font-semibold inset-ring inset-ring-card focus:z-20 focus:outline-offset-0`}
     >
       {props.value}
     </span>

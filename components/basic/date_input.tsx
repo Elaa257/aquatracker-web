@@ -1,9 +1,8 @@
 'use client'
 
 import { DateInputProps } from "@/types/basic_components/date_input";
-import { HIGHLIGHT_VARIANT_COLORS, TextInputProps, TextInputType } from "@/types/basic_components/text_input";
-import { ColorVariant } from "@/types/theme/color_variants";
-import { DetailedHTMLProps, InputHTMLAttributes, useEffect, useRef, useState } from "react";
+import { ColorVariant, VARIANT_COLORS } from "@/types/theme/color_variants";
+import { useEffect, useRef, useState } from "react";
 import DatePicker from "./datepicker";
 
 export default function DateInput({
@@ -17,7 +16,7 @@ export default function DateInput({
     const [datePickerOpen, setDatePickerOpen] = useState(false);
     const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
     const wrapperRef = useRef<HTMLDivElement>(null);
-    const highlightColor = HIGHLIGHT_VARIANT_COLORS[highlightColorVariant ?? ColorVariant.ERROR];
+    const highlightColor = VARIANT_COLORS[highlightColorVariant ?? ColorVariant.ERROR];
     const inputRef = useRef<HTMLInputElement>(null);
 
     const showDatePicker = (e: React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLInputElement>) => {
