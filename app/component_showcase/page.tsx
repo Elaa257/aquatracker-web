@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import Button from "@/components/basic/button";
 import Checkbox from "@/components/basic/checkbox";
@@ -26,22 +26,27 @@ export default function Test() {
   const customButtons = [
     {
       label: "Button 1",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: true,
     },
     {
       label: "Button 2",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: false,
     },
     {
       label: "Button 3",
-      onClick: () => { },
+      onClick: () => {},
       hasVariantColor: false,
-    }
+    },
   ];
 
-  const tableColumns: TableColumn[] = [{ title: "Name" }, { title: "Dauer" }, { title: "Datum" }, { title: "Feedback", screenReaderOnly: true }];
+  const tableColumns: TableColumn[] = [
+    { title: "Name" },
+    { title: "Dauer" },
+    { title: "Datum" },
+    { title: "Feedback", screenReaderOnly: true },
+  ];
 
   const tableData: string[][] = [
     ["Wert", "123", "abc", "def"],
@@ -65,7 +70,7 @@ export default function Test() {
     ["Wert", "123", "abc", "def"],
     ["Wert", "123", "abc", "def"],
     ["Wert", "123", "abc", "def"],
-  ]
+  ];
 
   const elements = [
     {
@@ -88,7 +93,7 @@ export default function Test() {
       checked: true,
       disabled: true,
     },
-  ]
+  ];
 
   return (
     <>
@@ -99,15 +104,27 @@ export default function Test() {
           <div>
             <h2 className="text-xl">Dropdown:</h2>
             <br />
-            <Dropdown title="Dropdown" values={["Apfel", "Banane", "Mango"]} onSelect={console.log} />
+            <Dropdown
+              title="Dropdown"
+              values={["Apfel", "Banane", "Mango"]}
+              onSelect={console.log}
+            />
           </div>
           <hr />
           <div>
             <h2 className="text-xl">Table:</h2>
             <br />
-            <Table title="Tabelle" data={tableData} columns={tableColumns} resultsPerPage={5} bottomTrailing={
-              <Button isIconButton colorVariant={ColorVariant.DEFAULT}><PlusIcon className="size-6" /></Button>
-            } />
+            <Table
+              title="Tabelle"
+              data={tableData}
+              columns={tableColumns}
+              resultsPerPage={5}
+              bottomTrailing={
+                <Button isIconButton colorVariant={ColorVariant.DEFAULT}>
+                  <PlusIcon className="size-6" />
+                </Button>
+              }
+            />
           </div>
           <hr />
           <div>
@@ -115,7 +132,7 @@ export default function Test() {
             <br />
             <Checkbox checked={checked} onChange={setChecked} />
             <br />
-            <Checkbox checked onChange={() => { }} disabled />
+            <Checkbox checked onChange={() => {}} disabled />
           </div>
           <hr />
           <div>
@@ -133,18 +150,29 @@ export default function Test() {
           <div>
             <h2 className="text-xl">Modal:</h2>
             <br />
-            <Button onClick={() => setOpen(true)}>
-              Open modal
-            </Button>
-            <Modal open={open} setOpen={setOpen} title="This is a modal" icon={ExclamationTriangleIcon} colorVariant={ColorVariant.WARNING} customButtons={customButtons}>
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Deserunt, non. Dignissimos alias nulla eius dolore doloribus. Incidunt sit inventore mollitia reprehenderit! Repellendus maxime reiciendis quasi beatae temporibus quisquam, cum quae?
+            <Button onClick={() => setOpen(true)}>Open modal</Button>
+            <Modal
+              open={open}
+              setOpen={setOpen}
+              title="This is a modal"
+              icon={ExclamationTriangleIcon}
+              colorVariant={ColorVariant.WARNING}
+              customButtons={customButtons}
+            >
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              Deserunt, non. Dignissimos alias nulla eius dolore doloribus.
+              Incidunt sit inventore mollitia reprehenderit! Repellendus maxime
+              reiciendis quasi beatae temporibus quisquam, cum quae?
             </Modal>
           </div>
           <hr />
           <div>
             <h2 className="text-xl">Button:</h2>
             <br />
-            <Button onClick={() => alert("Button pressed!")} colorVariant={ColorVariant.DEFAULT}>
+            <Button
+              onClick={() => alert("Button pressed!")}
+              colorVariant={ColorVariant.DEFAULT}
+            >
               Button
             </Button>
           </div>
@@ -154,13 +182,23 @@ export default function Test() {
             <br />
             <TextInput title="Textfeld" />
             <br />
-            <TextInput title="E-Mail" annotation="Keine valide E-Mail" highlight type={TextInputType.EMAIL} />
+            <TextInput
+              title="E-Mail"
+              annotation="Keine valide E-Mail"
+              highlight
+              type={TextInputType.EMAIL}
+            />
           </div>
           <hr />
           <div>
             <h2 className="text-xl">Checkbox list:</h2>
             <br />
-            <CheckboxList title="Checkboxen" annotation="Yeah" onChange={console.log} elements={elements} />
+            <CheckboxList
+              title="Checkboxen"
+              annotation="Yeah"
+              onChange={console.log}
+              elements={elements}
+            />
           </div>
           <hr />
           <div>
@@ -177,5 +215,5 @@ export default function Test() {
         </div>
       </div>
     </>
-  )
+  );
 }
