@@ -15,6 +15,7 @@ export const VARIANT_COLORS: Record<
     hasCheckedBg: string;
     outline: string;
     text: string;
+    border: string;
     checkedBorder: string;
     focusVisibleOutline: string;
   }
@@ -27,6 +28,7 @@ export const VARIANT_COLORS: Record<
     hasCheckedBg: "has-checked:bg-primary",
     outline: "outline-primary",
     text: "text-primary",
+    border: "border-primary",
     checkedBorder: "checked:border-primary",
     focusVisibleOutline: "focus-visible:outline-primary",
   },
@@ -38,6 +40,7 @@ export const VARIANT_COLORS: Record<
     hasCheckedBg: "has-checked:bg-warning",
     outline: "outline-warning",
     text: "text-warning",
+    border: "border-warning",
     checkedBorder: "checked:border-warning",
     focusVisibleOutline: "focus-visible:outline-warning",
   },
@@ -49,6 +52,7 @@ export const VARIANT_COLORS: Record<
     hasCheckedBg: "has-checked:bg-error",
     outline: "outline-error",
     text: "text-error",
+    border: "border-error",
     checkedBorder: "checked:border-error",
     focusVisibleOutline: "focus-visible:outline-error",
   },
@@ -60,6 +64,7 @@ export const VARIANT_COLORS: Record<
     hasCheckedBg: "has-checked:bg-success",
     outline: "outline-success",
     text: "text-success",
+    border: "border-success",
     checkedBorder: "checked:border-success",
     focusVisibleOutline: "focus-visible:outline-success",
   },
