@@ -133,6 +133,8 @@ export default function Test() {
             <Checkbox checked={checked} onChange={setChecked} />
             <br />
             <Checkbox checked onChange={() => {}} disabled />
+            <br />
+            <Checkbox checked showOnly />
           </div>
           <hr />
           <div>
