@@ -6,12 +6,7 @@ import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";
 
-interface TimeTableProps {
-  data: PerformanceData[];
-  childName?: string | undefined;
-}
-
-export const TimeTable = ({ data, childName }: TimeTableProps) => {
+export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
 
@@ -30,11 +25,12 @@ export const TimeTable = ({ data, childName }: TimeTableProps) => {
 
   const tableData = data.map((row) => [
     row.training?.date ?? row.competition?.date,
-    row.type,
-    row.distance,
-    row.duration,
+    row.swimStyle,
+    row.distanceM,
+    row.timeMS,
     <span
-      className="text-indigo-600 cursor-pointer hover:underline"
+      key={row.id}
+      className="text-primary cursor-pointer hover:underline"
       onClick={() => openModal(row)}
     >
       Feedback anzeigen

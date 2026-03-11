@@ -6,7 +6,7 @@ export interface TrainingGroup {
   trainer: TrainerProfile;
   name: string;
   club: Club;
-  day: string;
+  weekDay: string;
   trainingStart: string;
   trainingEnd: string;
   checkList: string[];
