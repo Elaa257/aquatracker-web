@@ -1,9 +1,5 @@
-import React, { ReactNode } from "react";
-
-interface CardProps {
-  children: ReactNode;
-  className?: string;
-}
+import React from "react";
+import { CardProps } from "@/types/components/CardProps";
 
 export const Card = ({ children, className = "" }: CardProps) => {
   return (

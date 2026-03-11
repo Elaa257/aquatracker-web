@@ -7,13 +7,12 @@ import { useState } from "react";
 import { Goals } from "@/components/Goals";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
-import { CardTabs } from "@/components/Tab";
-import { formatGenitive } from "@/app/util/formatGenitive";
 import { CogIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
 import { Input } from "@/components/Input";
 import WaveBackground from "@/components/WaveBackground";
+import { CardWithTabs } from "@/components/CardWithTabs";
 
 export default function ProfilePageClient({ profile }: { profile: Profile }) {
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
@@ -70,34 +69,28 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
                 </Card>
               )}
 
-              <Card>
-                <h2 className="text-lg font-semibold mb-4">Deine Ergebnisse</h2>
-
-                <CardTabs
-                  tabs={[
-                    {
-                      id: "training",
-                      label: "Training",
-                      content:
-                        profile.trainingData.length > 0 ? (
-                          <TimeTable data={profile.trainingData} />
-                        ) : (
-                          <p>Keine Trainingsdaten vorhanden</p>
-                        ),
-                    },
-                    {
-                      id: "competition",
-                      label: "Wettkampf",
-                      content:
-                        profile.competitionData.length > 0 ? (
-                          <TimeTable data={profile.competitionData} />
-                        ) : (
-                          <p>Keine Wettkampfdaten vorhanden</p>
-                        ),
-                    },
-                  ]}
-                />
-              </Card>
+              <CardWithTabs
+                tabs={[
+                  {
+                    name: "Training",
+                    content:
+                      profile.trainingData.length > 0 ? (
+                        <TimeTable data={profile.trainingData} />
+                      ) : (
+                        <p>Keine Trainingsdaten vorhanden</p>
+                      ),
+                  },
+                  {
+                    name: "Wettkampf",
+                    content:
+                      profile.competitionData.length > 0 ? (
+                        <TimeTable data={profile.competitionData} />
+                      ) : (
+                        <p>Keine Wettkampfdaten vorhanden</p>
+                      ),
+                  },
+                ]}
+              />
             </div>
           )}
 
@@ -112,36 +105,28 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
                 </Card>
               )}
 
-              <Card>
-                <h2 className="text-lg font-semibold mb-4">
-                  {formatGenitive(selectedChild.firstname)} Ergebnisse
-                </h2>
-
-                <CardTabs
-                  tabs={[
-                    {
-                      id: "training",
-                      label: "Training",
-                      content:
-                        selectedChild.trainingData.length > 0 ? (
-                          <TimeTable data={selectedChild.trainingData} />
-                        ) : (
-                          <p>Keine Trainingsdaten vorhanden</p>
-                        ),
-                    },
-                    {
-                      id: "competition",
-                      label: "Wettkampf",
-                      content:
-                        selectedChild.competitionData.length > 0 ? (
-                          <TimeTable data={selectedChild.competitionData} />
-                        ) : (
-                          <p>Keine Wettkampfdaten vorhanden</p>
-                        ),
-                    },
-                  ]}
-                />
-              </Card>
+              <CardWithTabs
+                tabs={[
+                  {
+                    name: "Training",
+                    content:
+                      selectedChild.trainingData.length > 0 ? (
+                        <TimeTable data={selectedChild.trainingData} />
+                      ) : (
+                        <p>Keine Trainingsdaten vorhanden</p>
+                      ),
+                  },
+                  {
+                    name: "Wettkampf",
+                    content:
+                      selectedChild.competitionData.length > 0 ? (
+                        <TimeTable data={selectedChild.competitionData} />
+                      ) : (
+                        <p>Keine Wettkampfdaten vorhanden</p>
+                      ),
+                  },
+                ]}
+              />
             </div>
           )}
         </div>

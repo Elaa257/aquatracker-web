@@ -1,4 +1,4 @@
-import { ElementType } from "react";
+import React, { ElementType } from "react";
 import { ColorVariant } from "../theme/color_variants";
 
 export interface Tab {
@@ -11,4 +11,8 @@ export interface TabBarProps {
   selectedTab: number;
   onSelect: (v: number) => void;
   colorVariant?: ColorVariant;
+}
+
+export interface TabWithContent extends Tab {
+  content: React.ReactNode;
 }

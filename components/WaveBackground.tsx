@@ -2,6 +2,7 @@ import React from "react";
 import Wave from "react-wavify";
 
 export default function WaveBackground() {
+  //TODO
   return (
     <div className="absolute bottom-0 left-0 w-full pointer-events-none z-0">
       <Wave
