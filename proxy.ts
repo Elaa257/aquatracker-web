@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { protect } from "./lib/auth";
 
 const createRouteMatcher = (paths: string[]) => {
   return (req: NextRequest) => {
@@ -21,15 +22,10 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  // check if token is expired
-  const payload = token.split(".")[1];
-  const decoded = JSON.parse(atob(payload));
-  const currentTime = Math.floor(Date.now() / 1000);
-  if (decoded.exp < currentTime) {
-    // clear session cookie
-    const response = NextResponse.redirect(new URL("/login", req.url));
-    response.cookies.delete("session");
-    return response;
+  try {
+    await protect();
+  } catch (error) {
+    return NextResponse.redirect(new URL("/login", req.url));
   }
 
   return NextResponse.next();
