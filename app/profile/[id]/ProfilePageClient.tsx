@@ -54,6 +54,8 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
         </div>
 
         <div>
+          {" "}
+          {/*TODO: in Header*/}
           {profile.role !== Role.child && (
             <div className="flex justify-end mb-1">
               <button
@@ -65,11 +67,9 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
               </button>
             </div>
           )}
-
           {profile.role === Role.child && (
             <ChildDashboard profile={profile} isParent={false} />
           )}
-
           {profile.role === Role.parent && selectedChild && (
             <ChildDashboard profile={selectedChild} isParent={true} />
           )}
