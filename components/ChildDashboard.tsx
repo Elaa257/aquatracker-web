@@ -4,14 +4,20 @@ import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
 import { ChildProfile } from "@/types/dto/UserData";
 
-export const ChildDashboard = ({ profile }: { profile: ChildProfile }) => {
+export const ChildDashboard = ({
+  profile,
+  isParent,
+}: {
+  profile: ChildProfile;
+  isParent: boolean;
+}) => {
   return (
     <div className="flex flex-col gap-4">
       {profile.trainingGoals.length > 0 && (
         <Card>
           <Goals
             goals={profile.trainingGoals}
-            childName={profile.displayName}
+            childName={isParent ? profile.displayName : undefined}
           />
         </Card>
       )}
