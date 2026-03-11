@@ -9,9 +9,9 @@ import { CogIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
 import { Input } from "@/components/Input";
-import WaveBackground from "@/components/WaveBackground";
 import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import { SubPageWrapper } from "@/components/SubPageWrapper";
 
 export default function ProfilePageClient({ profile }: { profile: Profile }) {
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
@@ -31,10 +31,8 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
   };
 
   return (
-    <div className="relative min-h-screen bg-gray-50 p-8 flex justify-center">
-      <WaveBackground />
-
-      <div className="relative z-10 p-10 grid grid-cols-1 md:grid-cols-[400px_minmax(0,1fr)] gap-8 w-full max-w-[1800px] mx-auto">
+    <SubPageWrapper>
+      <div className="p-10 grid grid-cols-1 md:grid-cols-[400px_minmax(0,1fr)] gap-8 w-full max-w-[1800px] mx-auto">
         <div className="flex flex-col gap-4">
           <Card>
             <ProfileCard
@@ -70,10 +68,12 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
             </div>
           )}
 
-          {profile.role === Role.child && <ChildDashboard profile={profile} />}
+          {profile.role === Role.child && (
+            <ChildDashboard profile={profile} isParent={false} />
+          )}
 
           {profile.role === Role.parent && selectedChild && (
-            <ChildDashboard profile={selectedChild} />
+            <ChildDashboard profile={selectedChild} isParent={true} />
           )}
         </div>
       </div>
@@ -92,6 +92,6 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
           <Input label="Username" value={profile.loginName} readOnly={true} />
         </Modal>
       )}
-    </div>
+    </SubPageWrapper>
   );
 }
