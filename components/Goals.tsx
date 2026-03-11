@@ -10,7 +10,7 @@ interface GoalsProps {
 }
 
 export const Goals = ({ goals, childName }: GoalsProps) => {
-  const completed = goals.filter((goal) => goal.done).length;
+  const completed = goals.filter((goal) => goal.status).length;
   const progress = completed / goals.length;
   const moreThanHalf = progress >= 0.5;
   const mascot = moreThanHalf ? "/mascot-happy.svg" : "/mascot-sad.svg";
@@ -54,7 +54,7 @@ export const Goals = ({ goals, childName }: GoalsProps) => {
               className="flex items-start gap-3 rounded-lg px-3 py-2 bg-white border border-gray-100"
             >
               <Checkbox
-                checked={goal.done}
+                checked={goal.status}
                 disabled
                 onChange={() => {}}
                 colorVariant={ColorVariant.DEFAULT}
@@ -63,10 +63,10 @@ export const Goals = ({ goals, childName }: GoalsProps) => {
               <div className="flex flex-col">
                 <span
                   className={`text-sm ${
-                    goal.done ? "line-through text-gray-400" : "text-gray-800"
+                    goal.status ? "line-through text-gray-400" : "text-gray-800"
                   }`}
                 >
-                  {goal.text}
+                  {goal.description}
                 </span>
 
                 <span className="text-xs text-gray-500">
@@ -80,7 +80,7 @@ export const Goals = ({ goals, childName }: GoalsProps) => {
 
       {/* Maskottchen */}
       <div className="flex justify-center items-center ">
-          <Image src={mascot} alt="Maskottchen" width={160} height={160} />
+        <Image src={mascot} alt="Maskottchen" width={160} height={160} />
       </div>
     </div>
   );

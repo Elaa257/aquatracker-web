@@ -1,7 +1,7 @@
 export interface TrainingGoal {
   id: number;
   childId: number;
-  text: string;
+  description: string;
   endDate: string;
-  done: boolean;
+  status: boolean;
 }

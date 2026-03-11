@@ -6,9 +6,9 @@ export interface PerformanceData {
   childId: number;
   training: Training | undefined;
   competition: Competition | undefined;
-  type: string;
-  distance: string;
-  duration: string;
+  swimStyle: string;
+  distanceM: string;
+  timeMS: string;
   feedback: string;
 }
 
