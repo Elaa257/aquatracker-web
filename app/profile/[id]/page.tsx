@@ -2,6 +2,7 @@ import { getUserById } from "@/app/api/FakeApi";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
 
+//TODO
 interface PageProps {
   params: Promise<{ id: string }>;
 }

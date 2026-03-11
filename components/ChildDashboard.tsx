@@ -30,7 +30,7 @@ export const ChildDashboard = ({
               profile.trainingData.length > 0 ? (
                 <TimeTable data={profile.trainingData} />
               ) : (
-                <p>Keine Trainingsdaten vorhanden</p>
+                <p className="mt-4">Keine Trainingsdaten vorhanden</p>
               ),
           },
           {
@@ -39,7 +39,7 @@ export const ChildDashboard = ({
               profile.competitionData.length > 0 ? (
                 <TimeTable data={profile.competitionData} />
               ) : (
-                <p>Keine Wettkampfdaten vorhanden</p>
+                <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
               ),
           },
         ]}

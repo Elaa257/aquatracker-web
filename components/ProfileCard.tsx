@@ -2,10 +2,11 @@
 
 import { ChildProfile, Profile, Role } from "@/types/dto/UserData";
 import ProfileImageUpload from "@/components/ProfileImageUpload";
-import { Input } from "@/components/Input";
 import { ChildProfileCard } from "@/components/ChildProfileCard";
 import { ParentProfileCard } from "@/components/ParentProfileCard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import TextInput from "@/components/basic/text_input";
+import { TextInputType } from "@/types/basic_components/text_input";
 
 interface ProfileCardProps {
   profile: Profile;
@@ -32,7 +33,13 @@ export const ProfileCard = ({
       </div>
 
       <div className="mt-6 space-y-3">
-        <Input label="Name" value={profile.displayName} readOnly />
+        <TextInput
+          type={TextInputType.TEXT}
+          title="Name"
+          value={profile.displayName}
+          readOnly
+          disabled
+        />
 
         {profile.role === Role.child && (
           <ChildProfileCard

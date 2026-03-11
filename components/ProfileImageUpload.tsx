@@ -6,7 +6,7 @@ import { useState } from "react";
 interface ProfileImageUploadProps {
   src: string;
   alt: string;
-  onUpload: (file: File) => void; // Callback für Backend
+  onUpload: (file: File) => void;
 }
 
 export default function ProfileImageUpload({

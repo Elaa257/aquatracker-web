@@ -1,18 +1,21 @@
 import { ChildProfile, ParentProfile } from "@/types/dto/UserData";
-import { Input } from "@/components/Input";
 import Dropdown from "@/components/basic/dropdown";
 import { useState } from "react";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import { TextInputType } from "@/types/basic_components/text_input";
+import TextInput from "@/components/basic/text_input";
+
+interface ParentProfileCardProps {
+  profile: ParentProfile;
+  onChildSelect?: (child: ChildProfile) => void;
+  onTrainingsGroupSelect: (group: TrainingGroup) => void;
+}
 
 export const ParentProfileCard = ({
   profile,
   onTrainingsGroupSelect,
   onChildSelect,
-}: {
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
-  profile: ParentProfile;
-  onChildSelect?: (child: ChildProfile) => void;
-}) => {
+}: ParentProfileCardProps) => {
   const options = profile.children
     ? profile.children.map((child) => `${child.displayName}`)
     : ["Keine Optionen verfügbar"];
@@ -57,10 +60,12 @@ export const ParentProfileCard = ({
       />
       {selectedChild && (
         <div>
-          <Input
-            label="Verein"
+          <TextInput
+            type={TextInputType.TEXT}
+            title="Verein"
             value={selectedChild.groups[0].club.name}
             readOnly
+            disabled
           />
           {selectedChild.groups && selectedChild.groups.length > 0 && (
             <div className="flex flex-col gap-1">
@@ -73,10 +78,12 @@ export const ParentProfileCard = ({
             </div>
           )}
           {selectedGroup && (
-            <Input
-              label="Trainer"
+            <TextInput
+              type={TextInputType.TEXT}
+              title="Trainer"
               value={selectedGroup.trainer.displayName}
               readOnly
+              disabled
             />
           )}
         </div>

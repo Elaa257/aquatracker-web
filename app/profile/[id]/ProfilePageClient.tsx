@@ -8,10 +8,11 @@ import { Card } from "@/components/Card";
 import { CogIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
-import { Input } from "@/components/Input";
 import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/SubPageWrapper";
+import { TextInputType } from "@/types/basic_components/text_input";
+import TextInput from "@/components/basic/text_input";
 
 export default function ProfilePageClient({ profile }: { profile: Profile }) {
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
@@ -88,8 +89,18 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
           submitText="Speichern"
           cancelText="Abbrechen"
         >
-          <Input label="Anzeigename" value={profile.displayName} />
-          <Input label="Username" value={profile.loginName} readOnly={true} />
+          <TextInput
+            type={TextInputType.TEXT}
+            title="Anzeigename"
+            value={profile.displayName}
+          />
+          <TextInput
+            type={TextInputType.TEXT}
+            title="Username"
+            value={profile.loginName}
+            readOnly
+            disabled
+          />
         </Modal>
       )}
     </SubPageWrapper>

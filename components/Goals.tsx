@@ -4,12 +4,13 @@ import Checkbox from "@/components/basic/checkbox";
 import Image from "next/image";
 import { formatGenitive } from "@/app/util/formatGenitive";
 
-interface GoalsProps {
+export const Goals = ({
+  goals,
+  childName,
+}: {
   goals: TrainingGoal[];
   childName?: string;
-}
-
-export const Goals = ({ goals, childName }: GoalsProps) => {
+}) => {
   const completed = goals.filter((goal) => goal.status).length;
   const progress = completed / goals.length;
   const moreThanHalf = progress >= 0.5;
