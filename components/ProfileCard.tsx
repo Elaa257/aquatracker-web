@@ -1,12 +1,12 @@
 "use client";
 
 import { ChildProfile, Profile, Role } from "@/types/dto/UserData";
-import ProfileImageUpload from "@/components/ProfileImageUpload";
 import { ChildProfileCard } from "@/components/ChildProfileCard";
 import { ParentProfileCard } from "@/components/ParentProfileCard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
+import Image from "next/image";
 
 interface ProfileCardProps {
   profile: Profile;
@@ -22,14 +22,15 @@ export const ProfileCard = ({
   return (
     <div>
       <div className="flex justify-center">
-        <ProfileImageUpload
-          src={profile.profileImg}
-          alt="Profilbild"
-          onUpload={(file) => {
-            console.log("Datei ausgewählt:", file);
-            // TODO: upload
-          }}
-        />
+        <div className="relative w-40 h-40 rounded-full overflow-hidden">
+          <Image
+            src={profile.profileImg}
+            alt={"Profilbild"}
+            width={170}
+            height={170}
+            className="object-cover w-full h-full rounded-full"
+          />
+        </div>
       </div>
 
       <div className="mt-6 space-y-3">

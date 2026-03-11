@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { PlusIcon } from "@heroicons/react/20/solid";
 
 interface ProfileImageUploadProps {
   src: string;
   alt: string;
-  onUpload: (file: File) => void;
+  onChange: (file: File) => void;
 }
 
 export default function ProfileImageUpload({
   src,
   alt,
-  onUpload,
+  onChange,
 }: ProfileImageUploadProps) {
   const [preview, setPreview] = useState<string>(src);
 
@@ -27,11 +28,11 @@ export default function ProfileImageUpload({
     };
     reader.readAsDataURL(file);
 
-    onUpload(file);
+    onChange(file);
   };
 
   return (
-    <label className="relative w-40 h-40 rounded-full overflow-hidden cursor-pointer">
+    <label className="relative w-30 h-30 rounded-full overflow-hidden cursor-pointer">
       <Image
         src={preview}
         alt={alt}
@@ -51,13 +52,11 @@ export default function ProfileImageUpload({
         Bild ändern
       </div>
 
-      {/*
-            <div className="absolute inset-0 flex items-center justify-center rounded-full">
-                <div className="bg-white rounded-full p-2 shadow-lg">
-                    <PlusIcon className="h-6 w-6 text-black" />
-                </div>
-            </div>
-            */}
+      <div className="absolute inset-0 flex items-center justify-center rounded-full">
+        <div className="bg-white rounded-full p-2 shadow-lg">
+          <PlusIcon className="h-6 w-6 text-black" />
+        </div>
+      </div>
     </label>
   );
 }

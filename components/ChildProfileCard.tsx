@@ -33,8 +33,8 @@ export const ChildProfileCard = ({
         disabled
       />
 
-      <div className="flex flex-col gap-1">
-        <label className="text-sm text-gray-600">Trainingsgruppe</label>
+      <div className="flex flex-col space-y-3">
+        <label className="text-sm">Trainingsgruppe</label>
         <Dropdown
           title={selectedGroup?.name || "Trainingsgruppe auswählen"}
           values={profile.groups.map((g) => g.name)}

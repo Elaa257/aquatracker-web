@@ -6,13 +6,10 @@ import { useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { CogIcon } from "@heroicons/react/20/solid";
-import { ColorVariant } from "@/types/theme/color_variants";
-import Modal from "@/components/basic/modal";
 import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/SubPageWrapper";
-import { TextInputType } from "@/types/basic_components/text_input";
-import TextInput from "@/components/basic/text_input";
+import { EditProfileModal } from "@/components/EditProfileModal";
 
 export default function ProfilePageClient({ profile }: { profile: Profile }) {
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
@@ -80,28 +77,11 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
       </div>
 
       {isModalOpen && (
-        <Modal
+        <EditProfileModal
           open={isModalOpen}
           setOpen={setIsModalOpen}
-          title={`Profil bearbeiten`}
-          colorVariant={ColorVariant.DEFAULT}
-          onSubmit={() => console.log("Bestätigt")}
-          submitText="Speichern"
-          cancelText="Abbrechen"
-        >
-          <TextInput
-            type={TextInputType.TEXT}
-            title="Anzeigename"
-            value={profile.displayName}
-          />
-          <TextInput
-            type={TextInputType.TEXT}
-            title="Username"
-            value={profile.loginName}
-            readOnly
-            disabled
-          />
-        </Modal>
+          profile={profile}
+        />
       )}
     </SubPageWrapper>
   );

@@ -50,16 +50,19 @@ export const ParentProfileCard = ({
 
   return (
     <div>
-      <label className="block text-sm text-gray-600 mb-1">Kind auswählen</label>
-      <Dropdown
-        title={
-          selectedChild ? `${selectedChild.displayName}` : "Kind auswählen"
-        }
-        values={options}
-        onSelect={handleChildChange}
-      />
+      <div className="flex flex-col space-y-3">
+        <label className="text-sm">Kind auswählen</label>
+        <Dropdown
+          title={
+            selectedChild ? `${selectedChild.displayName}` : "Kind auswählen"
+          }
+          values={options}
+          onSelect={handleChildChange}
+        />
+      </div>
+
       {selectedChild && (
-        <div>
+        <div className="flex flex-col space-y-3 mt-3">
           <TextInput
             type={TextInputType.TEXT}
             title="Verein"
@@ -68,8 +71,8 @@ export const ParentProfileCard = ({
             disabled
           />
           {selectedChild.groups && selectedChild.groups.length > 0 && (
-            <div className="flex flex-col gap-1">
-              <label className="text-sm text-gray-600">Trainingsgruppe</label>
+            <div className="flex flex-col space-y-3">
+              <label className="text-sm">Trainingsgruppe</label>
               <Dropdown
                 title={selectedGroup?.name || "Trainingsgruppe auswählen"}
                 values={selectedChild.groups.map((g) => g.name)}
