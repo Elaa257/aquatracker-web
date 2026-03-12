@@ -8,13 +8,19 @@ import DatePicker from "@/components/basic/datepicker";
 import Dropdown from "@/components/basic/dropdown";
 import Modal from "@/components/basic/modal";
 import Pagination from "@/components/basic/pagination";
+import TabBar from "@/components/basic/tab_bar";
 import Table from "@/components/basic/table";
 import TextInput from "@/components/basic/text_input";
 import Toggle from "@/components/basic/toggle";
 import { TableColumn } from "@/types/basic_components/table";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { ExclamationTriangleIcon, PlusIcon } from "@heroicons/react/20/solid";
+import {
+  ExclamationTriangleIcon,
+  HomeModernIcon,
+  PlusIcon,
+  TvIcon,
+} from "@heroicons/react/20/solid";
 import { useState } from "react";
 
 export default function Test() {
@@ -22,6 +28,7 @@ export default function Test() {
   const [checked, setChecked] = useState(false);
   const [toggled, setToggled] = useState(false);
   const [page, setPage] = useState(1);
+  const [tab, setTab] = useState(0);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const customButtons = [
     {
@@ -95,6 +102,20 @@ export default function Test() {
     },
   ];
 
+  const tabs = [
+    {
+      name: "Seite ohne Icon",
+    },
+    {
+      name: "Seite mit Icon",
+      icon: HomeModernIcon,
+    },
+    {
+      name: "Dritte Seite",
+      icon: TvIcon,
+    },
+  ];
+
   return (
     <>
       <div className="w-full flex justify-center py-20">
@@ -164,6 +185,12 @@ export default function Test() {
               Incidunt sit inventore mollitia reprehenderit! Repellendus maxime
               reiciendis quasi beatae temporibus quisquam, cum quae?
             </Modal>
+          </div>
+          <hr />
+          <div>
+            <h2 className="text-xl">Tab bar:</h2>
+            <br />
+            <TabBar tabs={tabs} selectedTab={tab} onSelect={setTab}></TabBar>
           </div>
           <hr />
           <div>
