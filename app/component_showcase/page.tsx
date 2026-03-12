@@ -11,6 +11,7 @@ import Pagination from "@/components/basic/pagination";
 import TabBar from "@/components/basic/tab_bar";
 import Table from "@/components/basic/table";
 import TextInput from "@/components/basic/text_input";
+import TextArea from "@/components/basic/textarea";
 import Toggle from "@/components/basic/toggle";
 import { TableColumn } from "@/types/basic_components/table";
 import { TextInputType } from "@/types/basic_components/text_input";
@@ -215,6 +216,12 @@ export default function Test() {
               highlight
               type={TextInputType.EMAIL}
             />
+          </div>
+          <hr />
+          <div>
+            <h2 className="text-xl">Textarea:</h2>
+            <br />
+            <TextArea title="Textarea" />
           </div>
           <hr />
           <div>
