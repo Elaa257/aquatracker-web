@@ -2,19 +2,26 @@
 import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
 import { SubmitEvent } from "react";
+import TextInput from "./basic/text_input";
 
 export default function LoginForm() {
-  const { login } = useAuth();
+  const { login, error, isSignedIn } = useAuth();
+
+  if (isSignedIn) {
+    redirect("/profile");
+  }
+
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {
-      email: formData.get("email") as string,
+      login_name: formData.get("loginName") as string,
       password: formData.get("password") as string,
     };
-    console.log("Form data submitted:", data);
-    await login(data.email, data.password);
-    redirect("/profile");
+    await login(data.login_name, data.password);
+    if (!error) {
+      redirect("/profile");
+    }
   };
 
   return (
@@ -24,14 +31,12 @@ export default function LoginForm() {
       </h1>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
-            placeholder="you@example.com"
+
+          <TextInput
+            title="Login Name"
+            name="loginName"
+            className="w-full"
+            placeholder="Dein Login Name"
             required
           />
         </div>
@@ -51,11 +56,11 @@ export default function LoginForm() {
           type="submit"
           className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"
         >
-          Login
+          Anmelden
         </button>
       </form>
       <div className="mt-6 text-center text-gray-500 text-sm">
-        <span>Need help? Contact your swim club trainer.</span>
+        <span>Benötigen Sie Hilfe? Kontaktieren Sie Ihren Schwimmtrainer.</span>
       </div>
     </div>
   );

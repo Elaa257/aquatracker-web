@@ -7,9 +7,8 @@ import { useState } from "react";
 import Image from "next/image";
 
 export default function Header() {
-  const { user, logout } = useAuth();
-  const [isSignedIn] = useState(!!user);
-
+  const { user, isSignedIn, logout } = useAuth();
+  
   return (
     <header className="w-full px-6 py-5 bg-primary text-white flex items-center justify-center">
         {/*<h1 className="text-2xl font-semibold">Aqua Tracker</h1>*/}

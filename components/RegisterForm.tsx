@@ -3,97 +3,78 @@ import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
 
 import { SubmitEvent } from "react";
+import { CardWithHeading } from "./CardWithHeading";
+import TextInput from "./basic/text_input";
+import { ColorVariant } from "@/types/theme/color_variants";
+import { TextInputType } from "@/types/basic_components/text_input";
+import Button from "./basic/button";
 
 export default function RegisterForm() {
-  const { signUp } = useAuth();
+  const { signUp, error } = useAuth();
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {
-      firstName: formData.get("firstName") as string,
-      lastName: formData.get("lastName") as string,
-      email: formData.get("email") as string,
+      login_name: formData.get("loginName") as string,
+      display_name: formData.get("displayName") as string,
       password: formData.get("password") as string,
     };
 
-    await signUp(data.email, data.password, data.firstName, data.lastName);
-    redirect("/profile");
+    await signUp(data.login_name, data.display_name, data.password);
+    if (!error) {
+      redirect("/profile");
+    } else {
+      console.error("Registration error:", error);
+    }
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-      <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
-        Swim Club Registration
-      </h1>
-      <form onSubmit={handleSubmit} method="POST" className="space-y-5">
-        <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            Role
-          </label>
+    <div className="flex flex-col min-h-screen justify-center flex-1 ">
+      <h1 className="text-3xl font-bold text-center my-6">Registrieren</h1>
+      <div className="bg-white rounded-lg shadow-lg w-full  max-w-xl p-8 mx-auto items-center">
+        <form onSubmit={handleSubmit} method="POST" className="space-y-7">
+          <div>
+            <TextInput
+              title="Login Name"
+              name="loginName"
+              highlightColorVariant={ColorVariant.DEFAULT}
+              placeholder="Login Name"
+              required
+            />
+          </div>
+          <div>
+            <TextInput
+              title="Anzeige Name"
+              name="displayName"
+              placeholder="Display Name"
+              required
+            />
+          </div>
+          <div>
+            <TextInput
+              type={TextInputType.PASSWORD}
+              title="Password"
+              name="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <Button
+            type="submit"
+            className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"
+          >
+            Register
+          </Button>
+        </form>
+        <div className="mt-6 text-center text-gray-500 text-sm">
+          <span>
+            Du hast schon ein Konto?{" "}
+            <a href="/login" className="text-blue-600 hover:underline">
+              Login
+            </a>
+          </span>
         </div>
-        <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            First Name
-          </label>
-          <input
-            type="text"
-            name="firstName"
-            className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
-            placeholder="First Name"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            Last Name
-          </label>
-          <input
-            type="text"
-            name="lastName"
-            className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
-            placeholder="Last Name"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            Email
-          </label>
-          <input
-            type="email"
-            name="email"
-            className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
-            placeholder="you@example.com"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium mb-2 text-gray-700">
-            Password
-          </label>
-          <input
-            type="password"
-            name="password"
-            className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-300"
-            placeholder="••••••••"
-            required
-          />
-        </div>
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"
-        >
-          Register
-        </button>
-      </form>
-      <div className="mt-6 text-center text-gray-500 text-sm">
-        <span>
-          Already have an account?{" "}
-          <a href="/login" className="text-blue-600 hover:underline">
-            Login
-          </a>
-        </span>
       </div>
     </div>
   );

@@ -1,25 +1,28 @@
 "use client";
 import { loginUser, logoutUser, registerUser } from "@/lib/actions";
+import { decodeToken, getClientToken } from "@/lib/decode";
 import { User } from "@/types/user";
-import { createContext, useState } from "react";
+import { redirect } from "next/navigation";
+import { createContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext<{
   user: User | null;
   loading: boolean;
   error: string | null;
+  isSignedIn: boolean;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
-  login: (email: string, password: string) => Promise<void>;
+  login: (login_name: string, password: string) => Promise<void>;
   signUp: (
-    email: string,
+    login_name: string,
+    display_name: string,
     password: string,
-    firstName: string,
-    lastName: string,
   ) => Promise<void>;
   logout: () => Promise<void>;
 }>({
   user: null,
   loading: false,
   error: null,
+  isSignedIn: false,
   setUser: () => {},
   login: async () => {},
   signUp: async () => {},
@@ -32,12 +35,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const login = async (email: string, password: string) => {
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const login = async (login_name: string, password: string) => {
     setLoading(true);
     setError(null);
     try {
-      await loginUser(email, password);
+      const user = await loginUser(login_name, password);
+      setUser(user);
+      setIsSignedIn(true);
     } catch {
       setError("Login failed. Please check your credentials.");
     } finally {
@@ -51,6 +56,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     try {
       await logoutUser();
       setUser(null);
+      setIsSignedIn(false);
+      redirect("/login");
     } catch {
       setError("Logout failed. Please try again.");
     } finally {
@@ -59,32 +66,49 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const signUp = async (
-    email: string,
+    login_name: string,
+    display_name: string,
     password: string,
-    firstName: string,
-    lastName: string,
   ) => {
     setLoading(true);
     setError(null);
     try {
-      await registerUser({
-        email,
-        password,
-        first_name: firstName,
-        last_name: lastName,
+      const user = await registerUser({
+        login_name: login_name,
+        display_name: display_name,
+        password: password,
       });
+      setUser(user);
+      setIsSignedIn(true);
     } catch {
       setError("Registration failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const token = getClientToken();
+    if (token) {
+      const decoded = decodeToken(token);
+      if (decoded) {
+        setUser({
+          login_name: decoded.loginName,
+          display_name: decoded.displayName,
+          userId: decoded.userId,
+        });
+        setIsSignedIn(true);
+      }
+    }
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
         user,
         loading,
         error,
+        isSignedIn,
         setUser,
         login: login,
         signUp,

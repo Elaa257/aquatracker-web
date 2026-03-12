@@ -21,9 +21,8 @@ export async function apiClient(endpoint: string, options: RequestInit) {
 }
 
 export async function registerUser(data: {
-  first_name: string;
-  last_name: string;
-  email: string;
+  login_name: string;
+  display_name: string;
   password: string;
 }) {
   try {
@@ -44,18 +43,18 @@ export async function registerUser(data: {
       secure: false,
       sameSite: "lax",
     });
-    return response;
+    return response.user;
   } catch (error) {
     console.error("Registration error:", error);
     throw error;
   }
 }
 
-export async function loginUser(email: string, password: string) {
+export async function loginUser(login_name: string, password: string) {
   try {
     const response = await apiClient("/auth/login", {
       method: "POST",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ login_name, password }),
     });
 
     const cookieStore = await cookies();
@@ -71,7 +70,7 @@ export async function loginUser(email: string, password: string) {
       sameSite: "lax",
     });
 
-    return response;
+    return response.user;
   } catch (error) {
     console.error("Login error:", error);
     throw error;
@@ -89,9 +88,8 @@ export async function logoutUser() {
 
 export async function registerAction(formData: FormData) {
   const data = {
-    first_name: formData.get("firstName") as string,
-    last_name: formData.get("lastName") as string,
-    email: formData.get("email") as string,
+    login_name: formData.get("loginName") as string,
+    display_name: formData.get("displayName") as string,
     password: formData.get("password") as string,
   };
 
@@ -100,11 +98,11 @@ export async function registerAction(formData: FormData) {
 
 export async function loginAction(formData: FormData) {
   const data = {
-    email: formData.get("email") as string,
+    login_name: formData.get("loginName") as string,
     password: formData.get("password") as string,
   };
 
-  return await loginUser(data.email, data.password);
+  return await loginUser(data.login_name, data.password);
 }
 
 export async function getCurrentUser() {
