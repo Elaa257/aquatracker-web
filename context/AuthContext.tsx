@@ -2,7 +2,7 @@
 import { loginUser, logoutUser, registerUser } from "@/lib/actions";
 import { decodeToken, getClientToken } from "@/lib/decode";
 import { User } from "@/types/user";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { createContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext<{
@@ -36,6 +36,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSignedIn, setIsSignedIn] = useState(false);
+  const router = useRouter();
   const login = async (login_name: string, password: string) => {
     setLoading(true);
     setError(null);
@@ -57,7 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       await logoutUser();
       setUser(null);
       setIsSignedIn(false);
-      redirect("/login");
+      router.replace("/login");
     } catch {
       setError("Logout failed. Please try again.");
     } finally {
