@@ -28,7 +28,7 @@ export default function TextInput({
           {title}
         </label>
       )}
-      <div className="mt-2">
+      <div className={title && "mt-2"}>
         <input
           {...rest}
           type={typeString}
