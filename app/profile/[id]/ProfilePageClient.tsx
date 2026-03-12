@@ -30,7 +30,31 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
 
   return (
     <SubPageWrapper>
-      <div className="p-10 grid grid-cols-1 md:grid-cols-[400px_minmax(0,1fr)] gap-8 w-full max-w-[1800px] mx-auto">
+      {/*TODO: in Header*/}
+      {profile.role !== Role.child && (
+        <div className="flex justify-end mb-1">
+          <button
+            onClick={openModal}
+            className="p-2 rounded hover:bg-gray-200"
+            title="Einstellungen"
+          >
+            <CogIcon className="h-6 w-6 text-gray-600" />
+          </button>
+        </div>
+      )}
+
+      <div
+        className="
+  p-4
+  sm:p-6
+  lg:p-8
+  grid
+  grid-cols-1
+  lg:grid-cols-[380px_minmax(0,1fr)]
+  gap-4
+  lg:gap-8
+"
+      >
         <div className="flex flex-col gap-4">
           <Card>
             <ProfileCard
@@ -54,19 +78,6 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
         </div>
 
         <div>
-          {" "}
-          {/*TODO: in Header*/}
-          {profile.role !== Role.child && (
-            <div className="flex justify-end mb-1">
-              <button
-                onClick={openModal}
-                className="p-2 rounded hover:bg-gray-200"
-                title="Einstellungen"
-              >
-                <CogIcon className="h-6 w-6 text-gray-600" />
-              </button>
-            </div>
-          )}
           {profile.role === Role.child && (
             <ChildDashboard profile={profile} isParent={false} />
           )}

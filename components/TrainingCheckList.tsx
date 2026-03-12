@@ -9,9 +9,9 @@ export const TrainingCheckList = ({ group }: { group: TrainingGroup }) => {
         {group.checkList.map((item, index) => (
           <li
             key={index}
-            className="flex items-center gap-3 rounded-lg bg-white border border-sky-100 px-3 py-2"
+            className="flex items-center gap-2 rounded-lg bg-white border border-sky-100 px-2 py-2 text-sm"
           >
-            <div className="flex flex-col text-sm">
+            <div className="flex flex-col">
               <span>{item}</span>
             </div>
           </li>

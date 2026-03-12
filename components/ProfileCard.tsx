@@ -22,7 +22,7 @@ export const ProfileCard = ({
   return (
     <div>
       <div className="flex justify-center">
-        <div className="relative w-40 h-40 rounded-full overflow-hidden">
+        <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           <Image
             src={profile.profileImg}
             alt={"Profilbild"}
