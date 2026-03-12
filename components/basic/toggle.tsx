@@ -26,7 +26,9 @@ export default function Toggle(props: ToggleProps) {
           className="absolute inset-0 size-full appearance-none focus:outline-hidden cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
-      <span className="text-on-surface text-sm/6">{props.title}</span>
+      {props.title && (
+        <span className="text-on-surface text-sm/6">{props.title}</span>
+      )}
     </div>
   );
 }
