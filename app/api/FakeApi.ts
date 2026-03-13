@@ -37,6 +37,7 @@ export async function uploadProfileImage(file: File): Promise<string> {
 
 export async function updateProfile(
   updatedProfile: ProfileType,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _currentPassword?: string,
 ): Promise<ProfileType | undefined> {
   await delay(500);
