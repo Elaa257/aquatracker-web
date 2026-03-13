@@ -10,8 +10,16 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
+import Modal from "@/components/basic/modal";
+import { ColorVariant } from "@/types/theme/color_variants";
 
-export default function ProfilePageClient({ profile }: { profile: Profile }) {
+export default function ProfilePageClient({
+  currentProfile,
+}: {
+  currentProfile: Profile;
+}) {
+  const [profile, setProfile] = useState(currentProfile);
+
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]
@@ -24,8 +32,26 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
   const openModal = () => {
     setIsModalOpen(true);
+  };
+
+  const openDeleteConfirm = () => {
+    setConfirmDeleteOpen(true);
+  };
+
+  const handleDeleteProfile = async () => {
+    try {
+      console.log("Profil löschen");
+
+      // TODO await deleteProfile(selectedProfile.id)
+
+      setConfirmDeleteOpen(false);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -92,7 +118,25 @@ export default function ProfilePageClient({ profile }: { profile: Profile }) {
           open={isModalOpen}
           setOpen={setIsModalOpen}
           profile={profile}
+          openDeleteConfirm={openDeleteConfirm}
         />
+      )}
+
+      {confirmDeleteOpen && (
+        <Modal
+          open={confirmDeleteOpen}
+          setOpen={setConfirmDeleteOpen}
+          title="Profil wirklich löschen?"
+          colorVariant={ColorVariant.ERROR}
+          submitText="Löschen"
+          cancelText="Abbrechen"
+          onSubmit={handleDeleteProfile}
+        >
+          <p className="text-sm">
+            Möchtest du dieses Profil wirklich löschen? Diese Aktion kann nicht
+            rückgängig gemacht werden.
+          </p>
+        </Modal>
       )}
     </SubPageWrapper>
   );

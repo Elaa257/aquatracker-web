@@ -1,4 +1,6 @@
-import { ChildProfile, ParentProfile, Profile } from "@/types/dto/UserData";
+"use server";
+
+import { Profile } from "@/types/dto/UserData";
 import {
   fakeChild1,
   fakeChild2,
@@ -6,7 +8,6 @@ import {
   fakeTrainer,
 } from "@/app/api/testData";
 
-// --- Alle Fake-Profile als Array ---
 const allProfiles: Profile[] = [
   fakeTrainer,
   fakeChild1,
@@ -14,31 +15,56 @@ const allProfiles: Profile[] = [
   fakeParentProfile,
 ];
 
-// --- Hilfsfunktion: simuliertes Delay ---
+const currentProfile = fakeParentProfile;
+
+// --- Simulated Delay ---
 const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 // --- API ---
 
-export async function getUserById(id: number): Promise<Profile | undefined> {
+export async function getCurrentUserProfile(): Promise<Profile | undefined> {
   await delay(300);
-  return allProfiles.find((p) => p.userId === id);
-}
-export async function getChildrenForParent(
-  id: number,
-): Promise<ChildProfile[]> {
-  await delay(300);
-  const parent = allProfiles.find(
-    (p) => p.userId === id && p.role === "parent",
-  ) as ParentProfile | undefined;
-  return parent?.children ?? [];
+  return currentProfile;
 }
 
-export async function getTrainingData(
-  id: number,
-): Promise<ChildProfile["trainingData"] | undefined> {
-  await delay(300);
-  const child = allProfiles.find(
-    (p) => p.userId === id && p.role === "child",
-  ) as ChildProfile | undefined;
-  return child?.trainingData;
+export async function uploadProfileImage(file: File): Promise<string> {
+  await delay(500);
+
+  return URL.createObjectURL(file);
+}
+
+export async function updateProfile(
+  updatedProfile: Profile & { password?: string },
+): Promise<Profile | undefined> {
+  await delay(500);
+
+  const index = allProfiles.findIndex(
+    (p) => p.userId === updatedProfile.userId,
+  );
+  if (index === -1) return undefined;
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { password, ...profileWithoutPassword } = updatedProfile;
+
+  allProfiles[index] = {
+    ...allProfiles[index],
+    ...profileWithoutPassword,
+  };
+
+  switch (allProfiles[index].userId) {
+    case fakeChild1.userId:
+      Object.assign(fakeChild1, profileWithoutPassword);
+      break;
+    case fakeChild2.userId:
+      Object.assign(fakeChild2, profileWithoutPassword);
+      break;
+    case fakeParentProfile.userId:
+      Object.assign(fakeParentProfile, profileWithoutPassword);
+      break;
+    case fakeTrainer.userId:
+      Object.assign(fakeTrainer, profileWithoutPassword);
+      break;
+  }
+
+  return allProfiles[index];
 }

@@ -6,17 +6,21 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
 import { Profile, Role } from "@/types/dto/UserData";
 import { useState } from "react";
+import { updateProfile, uploadProfileImage } from "@/app/api/FakeApi";
+import Button from "@/components/basic/button";
 
 interface EditProfileModalProps {
   open: boolean;
   setOpen: (value: boolean) => void;
   profile: Profile;
+  openDeleteConfirm: () => void;
 }
 
 export const EditProfileModal = ({
   open,
   setOpen,
   profile,
+  openDeleteConfirm,
 }: EditProfileModalProps) => {
   const profileOptions =
     profile.role === Role.parent && profile.children
@@ -32,6 +36,8 @@ export const EditProfileModal = ({
   const [passwordError, setPasswordError] = useState("");
 
   const [profileImg, setProfileImg] = useState(selectedProfile.profileImg);
+
+  const [fileToUpload, setFileToUpload] = useState<File | null>(null);
 
   const reset = () => {
     setPasswordError("");
@@ -50,7 +56,12 @@ export const EditProfileModal = ({
     setPassword("");
     setProfileImg(selected.profileImg);
   };
-  const handleSave = (): boolean => {
+
+  const handleDeleteProfileImage = () => {
+    setProfileImg("");
+    setFileToUpload(null);
+  };
+  const handleSave = async (): Promise<boolean> => {
     if (password || passwordConfirm) {
       if (password !== passwordConfirm) {
         setPasswordError("Die Passwörter stimmen nicht überein.");
@@ -63,20 +74,56 @@ export const EditProfileModal = ({
       return false;
     }
 
-    const updatedProfile = {
-      ...selectedProfile,
-      displayName,
-      profileImg,
-      ...(password ? { password } : {}),
-    };
+    try {
+      let uploadedUrl = profileImg;
 
-    console.log("Speichern:", updatedProfile);
+      if (selectedProfile.profileImg !== profileImg && fileToUpload) {
+        uploadedUrl = await uploadProfileImage(fileToUpload);
+      }
 
-    // TODO: API
+      const updatedProfile = {
+        ...selectedProfile,
+        displayName,
+        profileImg: uploadedUrl,
+        ...(password ? { password } : {}),
+      };
 
-    reset();
-    return true;
+      await updateProfile(updatedProfile);
+
+      reset();
+      return true;
+    } catch (error) {
+      console.error(error);
+      setPasswordError("Speichern fehlgeschlagen.");
+      return false;
+    }
   };
+
+  const customButtons = [
+    {
+      label: "Speichern",
+      onClick: async () => {
+        const success = await handleSave();
+        if (!success) {
+          setOpen(true);
+        }
+      },
+      hasVariantColor: true,
+    },
+    {
+      label: "Abbrechen",
+      onClick: reset,
+      hasVariantColor: false,
+    },
+    {
+      label: "Profil löschen",
+      onClick: () => {
+        setOpen(false);
+        openDeleteConfirm();
+      },
+      hasVariantColor: false,
+    },
+  ];
 
   return (
     <Modal
@@ -84,15 +131,8 @@ export const EditProfileModal = ({
       setOpen={setOpen}
       title={`Profil bearbeiten`}
       colorVariant={ColorVariant.DEFAULT}
-      onSubmit={() => {
-        const success = handleSave();
-        if (!success) {
-          setOpen(true);
-        }
-      }}
       onCancel={reset}
-      submitText="Speichern"
-      cancelText="Abbrechen"
+      customButtons={customButtons}
     >
       <div className="flex flex-col space-y-8">
         <div className="flex justify-center">
@@ -133,15 +173,26 @@ export const EditProfileModal = ({
               placeholder="Neues Passwort wiederholen"
             />
 
-            <div className="flex flex-col items-center justify-center pt-2">
+            <div className="flex flex-col items-center justify-center pt-2 space-y-2">
               <ProfileImageUpload
                 src={profileImg}
                 alt="Profilbild"
                 onChange={(file) => {
+                  setFileToUpload(file);
                   const url = URL.createObjectURL(file);
                   setProfileImg(url);
                 }}
               />
+
+              {profileImg && (
+                <Button
+                  colorVariant={ColorVariant.ERROR}
+                  onClick={handleDeleteProfileImage}
+                  className="text-xs px-2 py-1"
+                >
+                  Profilbild löschen
+                </Button>
+              )}
             </div>
           </div>
         </div>
