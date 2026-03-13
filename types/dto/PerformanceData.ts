@@ -7,8 +7,8 @@ export interface PerformanceData {
   training: Training | undefined;
   competition: Competition | undefined;
   swimStyle: string;
-  distanceM: string;
-  timeMS: string;
+  distanceM: number;
+  timeMS: number;
   feedback: string;
 }
 
@@ -24,9 +24,4 @@ export interface Competition {
   date: string;
   startTime: string;
   endTime: string;
-}
-
-export enum PerformanceDataType {
-  training = "training",
-  competition = "competition",
 }

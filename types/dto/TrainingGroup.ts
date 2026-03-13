@@ -1,5 +1,18 @@
 import { Club } from "@/types/dto/Club";
-import { TrainerProfile } from "@/types/dto/UserData";
+import { TrainerProfile } from "@/types/dto/UserProfile";
+
+export interface CheckListElement {
+  id: number;
+  checkListElementId: number;
+  text: string;
+}
+
+export interface CheckList {
+  id: number;
+  groupId: number;
+  name: string;
+  elements: CheckListElement[];
+}
 
 export interface TrainingGroup {
   id: number;
@@ -9,5 +22,5 @@ export interface TrainingGroup {
   weekDay: string;
   trainingStart: string;
   trainingEnd: string;
-  checkList: string[];
+  checkList: CheckList[];
 }

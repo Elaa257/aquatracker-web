@@ -1,4 +1,4 @@
-import { ChildProfile } from "@/types/dto/UserData";
+import { ChildProfile } from "@/types/dto/UserProfile";
 import Dropdown from "@/components/basic/dropdown";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { useState } from "react";

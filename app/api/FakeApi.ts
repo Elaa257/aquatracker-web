@@ -1,6 +1,6 @@
 "use server";
 
-import { Profile } from "@/types/dto/UserData";
+import { ProfileType } from "@/types/dto/UserProfile";
 import {
   fakeChild1,
   fakeChild2,
@@ -8,7 +8,7 @@ import {
   fakeTrainer,
 } from "@/app/api/testData";
 
-const allProfiles: Profile[] = [
+const allProfiles: ProfileType[] = [
   fakeTrainer,
   fakeChild1,
   fakeChild2,
@@ -22,7 +22,9 @@ const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
 // --- API ---
 
-export async function getCurrentUserProfile(): Promise<Profile | undefined> {
+export async function getCurrentUserProfile(): Promise<
+  ProfileType | undefined
+> {
   await delay(300);
   return currentProfile;
 }
@@ -34,8 +36,8 @@ export async function uploadProfileImage(file: File): Promise<string> {
 }
 
 export async function updateProfile(
-  updatedProfile: Profile & { password?: string },
-): Promise<Profile | undefined> {
+  updatedProfile: ProfileType & { password?: string },
+): Promise<ProfileType | undefined> {
   await delay(500);
 
   const index = allProfiles.findIndex(
@@ -67,4 +69,23 @@ export async function updateProfile(
   }
 
   return allProfiles[index];
+}
+
+export async function deleteProfile(userId: number): Promise<boolean> {
+  await delay(500);
+
+  const index = allProfiles.findIndex((p) => p.userId === userId);
+  if (index === -1) return false;
+
+  const profileToDelete = allProfiles[index];
+
+  allProfiles.splice(index, 1);
+
+  if (profileToDelete.role === "child" && fakeParentProfile.children) {
+    fakeParentProfile.children = fakeParentProfile.children.filter(
+      (child) => child.userId !== userId,
+    );
+  }
+
+  return true;
 }

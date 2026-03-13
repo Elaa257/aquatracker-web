@@ -5,7 +5,7 @@ import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/20/solid";
 
 interface ProfileImageUploadProps {
-  src: string;
+  src: string | undefined;
   alt: string;
   onChange: (file: File) => void;
 }
@@ -15,13 +15,12 @@ export default function ProfileImageUpload({
   alt,
   onChange,
 }: ProfileImageUploadProps) {
-  const [preview, setPreview] = useState<string>(src);
+  const [preview, setPreview] = useState<string | undefined>(src);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Preview
     const reader = new FileReader();
     reader.onload = () => {
       if (reader.result) setPreview(reader.result as string);
@@ -33,13 +32,16 @@ export default function ProfileImageUpload({
 
   return (
     <label className="relative w-30 h-30 rounded-full overflow-hidden cursor-pointer">
-      <Image
-        src={preview}
-        alt={alt}
-        width={170}
-        height={170}
-        className="object-cover w-full h-full rounded-full"
-      />
+      {preview && (
+        <Image
+          src={preview}
+          alt={alt}
+          width={170}
+          height={170}
+          className="object-cover w-full h-full rounded-full"
+        />
+      )}
+      {/*TODO: default placeholder image*/}
 
       <input
         type="file"

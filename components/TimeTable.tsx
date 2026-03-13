@@ -5,6 +5,7 @@ import { PerformanceData } from "@/types/dto/PerformanceData";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";
+import { formatMilliseconds } from "@/app/util/formatMiliseconds";
 
 export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,15 +20,15 @@ export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
     { title: "Datum" },
     { title: "Schwimmstil" },
     { title: "Distanz" },
-    { title: "Dauer" },
+    { title: "Zeit (min:sec.ms)" },
     { title: "Feedback", screenReaderOnly: true },
   ];
 
   const tableData = data.map((row) => [
     row.training?.date ?? row.competition?.date,
     row.swimStyle,
-    row.distanceM,
-    row.timeMS,
+    `${row.distanceM} m`,
+    formatMilliseconds(row.timeMS),
     <span
       key={row.id}
       className="text-primary cursor-pointer hover:underline"
@@ -41,7 +42,6 @@ export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
     <div>
       <Table title="" columns={columns} data={tableData} resultsPerPage={10} />
 
-      {/* Modal */}
       {isModalOpen && selectedRow && (
         <Modal
           open={isModalOpen}

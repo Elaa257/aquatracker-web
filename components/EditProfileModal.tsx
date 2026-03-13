@@ -4,7 +4,7 @@ import ProfileImageUpload from "@/components/ProfileImageUpload";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
-import { Profile, Role } from "@/types/dto/UserData";
+import { ProfileType, Role } from "@/types/dto/UserProfile";
 import { useState } from "react";
 import { updateProfile, uploadProfileImage } from "@/app/api/FakeApi";
 import Button from "@/components/basic/button";
@@ -12,8 +12,9 @@ import Button from "@/components/basic/button";
 interface EditProfileModalProps {
   open: boolean;
   setOpen: (value: boolean) => void;
-  profile: Profile;
-  openDeleteConfirm: () => void;
+  profile: ProfileType;
+  openDeleteConfirm: (userId: number) => void;
+  onSave: (updatedProfile: ProfileType) => void;
 }
 
 export const EditProfileModal = ({
@@ -21,13 +22,14 @@ export const EditProfileModal = ({
   setOpen,
   profile,
   openDeleteConfirm,
+  onSave,
 }: EditProfileModalProps) => {
   const profileOptions =
     profile.role === Role.parent && profile.children
       ? [...profile.children, profile]
       : [profile];
 
-  const [selectedProfile, setSelectedProfile] = useState<Profile>(profile);
+  const [selectedProfile, setSelectedProfile] = useState<ProfileType>(profile);
 
   const [displayName, setDisplayName] = useState(selectedProfile.displayName);
 
@@ -35,7 +37,7 @@ export const EditProfileModal = ({
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
-  const [profileImg, setProfileImg] = useState(selectedProfile.profileImg);
+  const [profileImg, setProfileImg] = useState(selectedProfile.imagePath);
 
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
 
@@ -43,9 +45,9 @@ export const EditProfileModal = ({
     setPasswordError("");
     setPassword("");
     setPasswordConfirm("");
-    setSelectedProfile(profile);
-    setDisplayName(profile.displayName);
-    setProfileImg(profile.profileImg);
+    setSelectedProfile(selectedProfile);
+    setDisplayName(selectedProfile.displayName);
+    setProfileImg(selectedProfile.imagePath);
   };
 
   const handleSelectedProfileChange = (index: number) => {
@@ -54,7 +56,7 @@ export const EditProfileModal = ({
     setSelectedProfile(selected);
     setDisplayName(selected.displayName);
     setPassword("");
-    setProfileImg(selected.profileImg);
+    setProfileImg(selected.imagePath);
   };
 
   const handleDeleteProfileImage = () => {
@@ -77,7 +79,7 @@ export const EditProfileModal = ({
     try {
       let uploadedUrl = profileImg;
 
-      if (selectedProfile.profileImg !== profileImg && fileToUpload) {
+      if (selectedProfile.imagePath !== profileImg && fileToUpload) {
         uploadedUrl = await uploadProfileImage(fileToUpload);
       }
 
@@ -88,7 +90,11 @@ export const EditProfileModal = ({
         ...(password ? { password } : {}),
       };
 
-      await updateProfile(updatedProfile);
+      const savedProfile = await updateProfile(updatedProfile);
+
+      if (savedProfile) {
+        onSave(savedProfile);
+      }
 
       reset();
       return true;
@@ -119,7 +125,7 @@ export const EditProfileModal = ({
       label: "Profil löschen",
       onClick: () => {
         setOpen(false);
-        openDeleteConfirm();
+        openDeleteConfirm(selectedProfile.userId);
       },
       hasVariantColor: false,
     },

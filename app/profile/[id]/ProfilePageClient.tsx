@@ -1,7 +1,7 @@
 "use client";
 
 import { ProfileCard } from "@/components/ProfileCard";
-import { ChildProfile, Profile, Role } from "@/types/dto/UserData";
+import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
@@ -12,11 +12,12 @@ import { SubPageWrapper } from "@/components/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
+import { deleteProfile, getCurrentUserProfile } from "@/app/api/FakeApi";
 
 export default function ProfilePageClient({
   currentProfile,
 }: {
-  currentProfile: Profile;
+  currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
 
@@ -34,19 +35,34 @@ export default function ProfilePageClient({
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
+  const [selectedProfile, setSelectedProfile] = useState<number>();
+
   const openModal = () => {
     setIsModalOpen(true);
   };
 
-  const openDeleteConfirm = () => {
+  const openDeleteConfirm = (selectedProfileId: number) => {
+    setSelectedProfile(selectedProfileId);
     setConfirmDeleteOpen(true);
   };
 
   const handleDeleteProfile = async () => {
     try {
-      console.log("Profil löschen");
+      if (selectedProfile) {
+        const tmpUser = profile;
 
-      // TODO await deleteProfile(selectedProfile.id)
+        await deleteProfile(selectedProfile);
+
+        if (
+          tmpUser.role === Role.parent &&
+          selectedProfile !== tmpUser.userId
+        ) {
+          const updatedProfile = await getCurrentUserProfile();
+          if (updatedProfile) {
+            setProfile(updatedProfile);
+          }
+        }
+      }
 
       setConfirmDeleteOpen(false);
     } catch (error) {
@@ -69,22 +85,12 @@ export default function ProfilePageClient({
         </div>
       )}
 
-      <div
-        className="
-  p-4
-  sm:p-6
-  lg:p-8
-  grid
-  grid-cols-1
-  lg:grid-cols-[380px_minmax(0,1fr)]
-  gap-4
-  lg:gap-8
-"
-      >
+      <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card>
             <ProfileCard
               profile={profile}
+              selectedChildId={selectedChild?.userId || null}
               onChildSelect={setSelectedChild}
               onTrainingsGroupSelect={setSelectedGroup}
             />
@@ -118,7 +124,19 @@ export default function ProfilePageClient({
           open={isModalOpen}
           setOpen={setIsModalOpen}
           profile={profile}
-          openDeleteConfirm={openDeleteConfirm}
+          openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
+          onSave={async (updatedProfile) => {
+            const refreshedProfile = await getCurrentUserProfile();
+            if (
+              profile.role === Role.parent &&
+              updatedProfile.role === Role.child
+            ) {
+              setSelectedChild(updatedProfile as ChildProfile);
+            }
+            if (refreshedProfile) {
+              setProfile(refreshedProfile);
+            }
+          }}
         />
       )}
 

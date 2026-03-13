@@ -1,30 +1,57 @@
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import { CheckList, TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData, Training } from "@/types/dto/PerformanceData";
 import {
   ChildProfile,
   ParentProfile,
   Role,
   TrainerProfile,
-} from "@/types/dto/UserData";
+} from "@/types/dto/UserProfile";
 import { Club } from "@/types/dto/Club";
 import { TrainingGoal } from "@/types/dto/TrainingGoal";
-
-export const fakeTrainer: TrainerProfile = {
-  userId: 1,
-  trainerId: 1,
-  clubId: 1,
-  role: Role.trainer,
-  displayName: "Rolanda Hooch",
-  loginName: "Rolanda20",
-  profileImg: "/patrick.png",
-  password: "password",
-};
 
 export const fakeClub: Club = {
   id: 1,
   name: "Gießener Schwimmverein",
   email: "schwimmverein.gießen@gmail.com",
   phone: "0171 9977489",
+};
+
+export const fakeTrainer: TrainerProfile = {
+  userId: 1,
+  club: fakeClub,
+  role: Role.trainer,
+  displayName: "Rolanda Hooch",
+  loginName: "Rolanda20",
+  imagePath: "/patrick.png",
+  password: "password",
+};
+
+const fakeChecklist: CheckList = {
+  id: 1,
+  groupId: 1,
+  name: "Nicht vergessen",
+  elements: [
+    {
+      id: 1,
+      checkListElementId: 1,
+      text: "Badeanzug/Badehose",
+    },
+    {
+      id: 2,
+      checkListElementId: 1,
+      text: "Badekappe",
+    },
+    {
+      id: 3,
+      checkListElementId: 1,
+      text: "Handtuch",
+    },
+    {
+      id: 4,
+      checkListElementId: 1,
+      text: "Schwimmbrille",
+    },
+  ],
 };
 
 export const fakeTrainingGroup1: TrainingGroup = {
@@ -35,7 +62,7 @@ export const fakeTrainingGroup1: TrainingGroup = {
   weekDay: "Dienstag",
   trainingStart: "17:00",
   trainingEnd: "18:30",
-  checkList: ["Badeanzug/Badehose", "Badekappe", "Handtuch", "Schwimmbrille"],
+  checkList: [fakeChecklist, fakeChecklist],
 };
 
 export const fakeTrainingGroup2: TrainingGroup = {
@@ -46,7 +73,7 @@ export const fakeTrainingGroup2: TrainingGroup = {
   weekDay: "Montag",
   trainingStart: "16:00",
   trainingEnd: "17:30",
-  checkList: ["Badeanzug/Badehose", "Badekappe", "Handtuch", "Schwimmbrille"],
+  checkList: [fakeChecklist],
 };
 
 export const fakeTrainingGoals1: TrainingGoal[] = [
@@ -146,8 +173,8 @@ export const fakePerformances1: PerformanceData[] = [
     training: fakeTrainings1[0],
     competition: undefined,
     swimStyle: "Kraulschwimmen",
-    distanceM: "50m",
-    timeMS: "30s",
+    distanceM: 50,
+    timeMS: 30000,
     feedback: "Sehr motiviert, Technik beim Kraulen verbessert.",
   },
   {
@@ -156,8 +183,8 @@ export const fakePerformances1: PerformanceData[] = [
     training: fakeTrainings1[1],
     competition: undefined,
     swimStyle: "Brustschwimmen",
-    distanceM: "200m",
-    timeMS: "15min",
+    distanceM: 200,
+    timeMS: 900000,
     feedback: "Gut an Ausdauer gearbeitet, Brustschwimmen noch etwas langsam.",
   },
 ];
@@ -169,8 +196,8 @@ export const fakePerformances2: PerformanceData[] = [
     training: fakeTrainings2[0],
     competition: undefined,
     swimStyle: "Kraulschwimmen",
-    distanceM: "25m",
-    timeMS: "30s",
+    distanceM: 25,
+    timeMS: 30000,
     feedback: "Sehr motiviert, Technik beim Kraulen noch ausbaufähig.",
   },
   {
@@ -179,21 +206,20 @@ export const fakePerformances2: PerformanceData[] = [
     training: fakeTrainings2[1],
     competition: undefined,
     swimStyle: "Brustschwimmen",
-    distanceM: "100m",
-    timeMS: "15min",
+    distanceM: 100,
+    timeMS: 900000,
     feedback: "Gut an Ausdauer gearbeitet, Brustschwimmen noch etwas langsam.",
   },
 ];
 
 export const fakeChild1: ChildProfile = {
   userId: 2,
-  childId: 1,
   role: Role.child,
   displayName: "Ron Weasley",
   loginName: "Ron4",
   password: "password",
-  profileImg: "/patrick.png",
-  clubId: 1,
+  imagePath: "/patrick.png",
+  club: fakeClub,
   groups: [fakeTrainingGroup1, fakeTrainingGroup2],
   trainingData: fakePerformances1,
   competitionData: [],
@@ -202,13 +228,12 @@ export const fakeChild1: ChildProfile = {
 
 export const fakeChild2: ChildProfile = {
   userId: 3,
-  childId: 2,
   role: Role.child,
   displayName: "Ginny Weasley",
   loginName: "Ginny",
   password: "password",
-  profileImg: "/patrick.png",
-  clubId: 1,
+  imagePath: "/patrick.png",
+  club: fakeClub,
   groups: [fakeTrainingGroup2],
   trainingData: fakePerformances2,
   competitionData: [],
@@ -217,11 +242,11 @@ export const fakeChild2: ChildProfile = {
 
 export const fakeParentProfile: ParentProfile = {
   userId: 4,
-  parentId: 1,
   role: Role.parent,
+  club: fakeClub,
   displayName: "Arthur Weasley",
   loginName: "Arthur3",
   password: "password",
-  profileImg: "/patrick.png",
+  imagePath: "/patrick.png",
   children: [fakeChild1, fakeChild2],
 };

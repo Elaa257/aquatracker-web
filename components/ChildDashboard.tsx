@@ -2,7 +2,7 @@ import { Card } from "@/components/Card";
 import { Goals } from "@/components/Goals";
 import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
-import { ChildProfile } from "@/types/dto/UserData";
+import { ChildProfile } from "@/types/dto/UserProfile";
 
 export const ChildDashboard = ({
   profile,
