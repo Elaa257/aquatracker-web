@@ -6,6 +6,7 @@ import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import Link from "next/link";
 
 export default function Home() {
   const { user } = useAuth();
