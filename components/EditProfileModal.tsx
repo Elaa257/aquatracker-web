@@ -26,6 +26,7 @@ export const EditProfileModal = ({
 
   const [displayName, setDisplayName] = useState(selectedProfile.displayName);
 
+  const [currentPassword, setCurrentPassword] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordError, setPasswordError] = useState("");
@@ -87,7 +88,7 @@ export const EditProfileModal = ({
         ...(password ? { password } : {}),
       };
 
-      const savedProfile = await updateProfile(updatedProfile);
+      const savedProfile = await updateProfile(updatedProfile, currentPassword);
 
       if (savedProfile) {
         onSave(savedProfile);
@@ -138,7 +139,7 @@ export const EditProfileModal = ({
     >
       <div className="flex flex-col space-y-8">
         <div className="flex justify-center">
-          <div className="p-4 space-y-4">
+          <div className="p-3 space-y-3">
             <div className="w-full flex flex-col space-y-3">
               <label className="text-sm">
                 Wähle aus, ob du dein eigenes Profil oder das eines deiner
@@ -160,7 +161,15 @@ export const EditProfileModal = ({
 
             <TextInput
               type={TextInputType.PASSWORD}
-              title="Passwort"
+              title="Altes Passwort"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Altes Passwort eingeben"
+            />
+
+            <TextInput
+              type={TextInputType.PASSWORD}
+              title="Neues Passwort"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Neues Passwort eingeben"
@@ -168,7 +177,7 @@ export const EditProfileModal = ({
 
             <TextInput
               type={TextInputType.PASSWORD}
-              title="Passwort wiederholen"
+              title="Neues Passwort wiederholen"
               value={passwordConfirm}
               annotation={passwordError}
               onChange={(e) => setPasswordConfirm(e.target.value)}
