@@ -2,15 +2,8 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
 import { useState } from "react";
 import { deleteProfile, getCurrentUserProfile } from "@/app/api/FakeApi";
-import { ParentProfile, Role, TrainerProfile } from "@/types/dto/UserProfile";
-
-interface DeleteProfileModalProps {
-  open: boolean;
-  setOpen: (value: boolean) => void;
-  currentUser: ParentProfile | TrainerProfile;
-  selectedProfileId: number;
-  onDeleteChildProfile: (profile: ParentProfile) => void;
-}
+import { ParentProfile, Role } from "@/types/dto/UserProfile";
+import { DeleteProfileModalProps } from "@/types/components/profile_modal";
 
 export const DeleteProfileModal = ({
   open,

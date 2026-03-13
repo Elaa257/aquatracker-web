@@ -1,10 +1,6 @@
 import React from "react";
-import BlueWave from "@/components/BlueWave";
-
-interface SubPageWrapperProps {
-  children: React.ReactNode;
-  className?: string;
-}
+import BlueWave from "@/components/layout/BlueWave";
+import { SubPageWrapperProps } from "@/types/components/sub_page_wrapper";
 
 export const SubPageWrapper = ({
   children,

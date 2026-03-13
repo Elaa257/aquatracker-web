@@ -8,7 +8,7 @@ import { Card } from "@/components/Card";
 import { CogIcon } from "@heroicons/react/20/solid";
 import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
-import { SubPageWrapper } from "@/components/SubPageWrapper";
+import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
 import { getCurrentUserProfile } from "@/app/api/FakeApi";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";

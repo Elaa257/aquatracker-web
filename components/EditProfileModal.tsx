@@ -8,14 +8,7 @@ import { ProfileType, Role } from "@/types/dto/UserProfile";
 import { useState } from "react";
 import { updateProfile, uploadProfileImage } from "@/app/api/FakeApi";
 import Button from "@/components/basic/button";
-
-interface EditProfileModalProps {
-  open: boolean;
-  setOpen: (value: boolean) => void;
-  profile: ProfileType;
-  openDeleteConfirm: (userId: number) => void;
-  onSave: (updatedProfile: ProfileType) => void;
-}
+import { EditProfileModalProps } from "@/types/components/profile_modal";
 
 export const EditProfileModal = ({
   open,

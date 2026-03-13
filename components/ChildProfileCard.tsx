@@ -1,14 +1,8 @@
-import { ChildProfile } from "@/types/dto/UserProfile";
 import Dropdown from "@/components/basic/dropdown";
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { useState } from "react";
 import { TextInputType } from "@/types/basic_components/text_input";
 import TextInput from "@/components/basic/text_input";
-
-interface ChildProfileCardProps {
-  profile: ChildProfile;
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
-}
+import { ChildProfileCardProps } from "@/types/components/card_props";
 
 export const ChildProfileCard = ({
   profile,

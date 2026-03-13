@@ -1,19 +1,12 @@
 "use client";
 
-import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
+import { Role } from "@/types/dto/UserProfile";
 import { ChildProfileCard } from "@/components/ChildProfileCard";
 import { ParentProfileCard } from "@/components/ParentProfileCard";
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Image from "next/image";
-
-interface ProfileCardProps {
-  profile: ProfileType;
-  selectedChildId: number | null;
-  onChildSelect?: (child: ChildProfile) => void;
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
-}
+import { ProfileCardProps } from "@/types/components/card_props";
 
 export const ProfileCard = ({
   profile,

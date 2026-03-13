@@ -3,12 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { PlusIcon } from "@heroicons/react/20/solid";
-
-interface ProfileImageUploadProps {
-  src: string | undefined;
-  alt: string;
-  onChange: (file: File) => void;
-}
+import { ProfileImageUploadProps } from "@/types/components/image_upload";
 
 export default function ProfileImageUpload({
   src,

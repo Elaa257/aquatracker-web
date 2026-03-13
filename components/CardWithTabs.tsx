@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card } from "./Card";
 import TabBar from "@/components/basic/tab_bar";
-import { CardWithTabsProps } from "@/types/components/CardProps";
+import { CardWithTabsProps } from "@/types/components/card_props";
 
 export const CardWithTabs = ({
   tabs,

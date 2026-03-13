@@ -1,5 +1,5 @@
 import React from "react";
-import { CardProps } from "@/types/components/CardProps";
+import { CardProps } from "@/types/components/card_props";
 
 export const Card = ({ children, className = "" }: CardProps) => {
   return (
