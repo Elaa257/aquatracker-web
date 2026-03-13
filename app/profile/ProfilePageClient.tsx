@@ -10,9 +10,8 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
-import Modal from "@/components/basic/modal";
-import { ColorVariant } from "@/types/theme/color_variants";
-import { deleteProfile, getCurrentUserProfile } from "@/app/api/FakeApi";
+import { getCurrentUserProfile } from "@/app/api/FakeApi";
+import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -31,43 +30,19 @@ export default function ProfilePageClient({
     null,
   );
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
-  const [selectedProfile, setSelectedProfile] = useState<number>();
+  const [selectedProfileId, setSelectedProfileId] = useState<number>();
 
   const openModal = () => {
-    setIsModalOpen(true);
+    setIsEditModalOpen(true);
   };
 
   const openDeleteConfirm = (selectedProfileId: number) => {
-    setSelectedProfile(selectedProfileId);
+    setSelectedProfileId(selectedProfileId);
     setConfirmDeleteOpen(true);
-  };
-
-  const handleDeleteProfile = async () => {
-    try {
-      if (selectedProfile) {
-        const tmpUser = profile;
-
-        await deleteProfile(selectedProfile);
-
-        if (
-          tmpUser.role === Role.parent &&
-          selectedProfile !== tmpUser.userId
-        ) {
-          const updatedProfile = await getCurrentUserProfile();
-          if (updatedProfile) {
-            setProfile(updatedProfile);
-          }
-        }
-      }
-
-      setConfirmDeleteOpen(false);
-    } catch (error) {
-      console.error(error);
-    }
   };
 
   return (
@@ -119,10 +94,10 @@ export default function ProfilePageClient({
         </div>
       </div>
 
-      {isModalOpen && (
+      {isEditModalOpen && (
         <EditProfileModal
-          open={isModalOpen}
-          setOpen={setIsModalOpen}
+          open={isEditModalOpen}
+          setOpen={setIsEditModalOpen}
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
           onSave={async (updatedProfile) => {
@@ -140,22 +115,17 @@ export default function ProfilePageClient({
         />
       )}
 
-      {confirmDeleteOpen && (
-        <Modal
-          open={confirmDeleteOpen}
-          setOpen={setConfirmDeleteOpen}
-          title="Profil wirklich löschen?"
-          colorVariant={ColorVariant.ERROR}
-          submitText="Löschen"
-          cancelText="Abbrechen"
-          onSubmit={handleDeleteProfile}
-        >
-          <p className="text-sm">
-            Möchtest du dieses Profil wirklich löschen? Diese Aktion kann nicht
-            rückgängig gemacht werden.
-          </p>
-        </Modal>
-      )}
+      {confirmDeleteOpen &&
+        selectedProfileId &&
+        profile.role !== Role.child && (
+          <DeleteProfileModal
+            open={confirmDeleteOpen}
+            setOpen={setConfirmDeleteOpen}
+            currentUser={profile}
+            selectedProfileId={selectedProfileId}
+            onDeleteChildProfile={(profile) => setProfile(profile)}
+          />
+        )}
     </SubPageWrapper>
   );
 }

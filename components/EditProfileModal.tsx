@@ -41,6 +41,8 @@ export const EditProfileModal = ({
 
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
 
+  const [error, setError] = useState<string | null>(null);
+
   const reset = () => {
     setPasswordError("");
     setPassword("");
@@ -64,6 +66,8 @@ export const EditProfileModal = ({
     setFileToUpload(null);
   };
   const handleSave = async (): Promise<boolean> => {
+    setError(null);
+
     if (password || passwordConfirm) {
       if (password !== passwordConfirm) {
         setPasswordError("Die Passwörter stimmen nicht überein.");
@@ -72,7 +76,7 @@ export const EditProfileModal = ({
     }
 
     if (!displayName.trim()) {
-      setPasswordError("Der Name darf nicht leer sein.");
+      setError("Der Name darf nicht leer sein.");
       return false;
     }
 
@@ -98,9 +102,8 @@ export const EditProfileModal = ({
 
       reset();
       return true;
-    } catch (error) {
-      console.error(error);
-      setPasswordError("Speichern fehlgeschlagen.");
+    } catch {
+      setError("Änderungen konnten nicht gespeichert werden.");
       return false;
     }
   };
@@ -192,12 +195,19 @@ export const EditProfileModal = ({
 
               {profileImg && (
                 <Button
-                  colorVariant={ColorVariant.ERROR}
                   onClick={handleDeleteProfileImage}
-                  className="text-xs px-2 py-1"
+                  className="px-2 py-1"
                 >
-                  Profilbild löschen
+                  <span className="text-xs font-extralight">
+                    Profilbild entfernen
+                  </span>
                 </Button>
+              )}
+
+              {error && (
+                <p className="text-sm mt-2" color={ColorVariant.ERROR}>
+                  {error}
+                </p>
               )}
             </div>
           </div>
