@@ -24,6 +24,7 @@ export const fakeTrainer: TrainerProfile = {
   loginName: "Rolanda20",
   imagePath: "/patrick.png",
   password: "password",
+  groups: [],
 };
 
 const fakeChecklist: CheckList = {
@@ -75,6 +76,8 @@ export const fakeTrainingGroup2: TrainingGroup = {
   trainingEnd: "17:30",
   checkList: [fakeChecklist],
 };
+
+fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];
 
 export const fakeTrainingGoals1: TrainingGoal[] = [
   {

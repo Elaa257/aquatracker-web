@@ -7,6 +7,7 @@ import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Image from "next/image";
 import { ProfileCardProps } from "@/types/components/card_props";
+import { TrainerProfileCard } from "@/components/TrainerProfileCards";
 
 export const ProfileCard = ({
   profile,
@@ -56,7 +57,12 @@ export const ProfileCard = ({
           />
         )}
 
-        {profile.role === Role.trainer && <div></div>}
+        {profile.role === Role.trainer && (
+          <TrainerProfileCard
+            profile={profile}
+            onTrainingsGroupSelect={onTrainingsGroupSelect}
+          />
+        )}
       </div>
     </div>
   );

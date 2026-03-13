@@ -12,6 +12,7 @@ import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
 import { getCurrentUserProfile } from "@/app/api/FakeApi";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
+import { TrainerDashboard } from "@/components/TrainerDashboard";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -75,10 +76,12 @@ export default function ProfilePageClient({
             <Card>
               {profile.role === Role.child ? (
                 <div className="flex flex-col gap-3">
-                  <TrainingInfo group={selectedGroup} />
+                  <TrainingInfo group={selectedGroup} isTrainer={false} />
                 </div>
               ) : profile.role === Role.parent && selectedChild ? (
-                <TrainingInfo group={selectedGroup} />
+                <TrainingInfo group={selectedGroup} isTrainer={false} />
+              ) : profile.role === Role.trainer ? (
+                <TrainingInfo group={selectedGroup} isTrainer={true} />
               ) : null}
             </Card>
           )}
@@ -91,6 +94,7 @@ export default function ProfilePageClient({
           {profile.role === Role.parent && selectedChild && (
             <ChildDashboard profile={selectedChild} isParent={true} />
           )}
+          {profile.role === Role.trainer && <TrainerDashboard />}
         </div>
       </div>
 

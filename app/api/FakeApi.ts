@@ -15,7 +15,7 @@ const allProfiles: ProfileType[] = [
   fakeParentProfile,
 ];
 
-const currentProfile = fakeParentProfile;
+const currentProfile = fakeTrainer;
 
 // --- Simulated Delay ---
 const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
