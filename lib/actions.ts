@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { clearSession, getToken } from "./sessions";
+import { auth, clearSession, getToken } from "./sessions";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
   const res = await fetch(`${process.env.API_BASE_URL}${endpoint}`, {
@@ -44,6 +44,7 @@ export async function registerUser(data: {
       secure: false,
       sameSite: "lax",
     });
+    auth.user = response.user;
     return response.user;
   } catch (error) {
     console.error("Registration error:", error);

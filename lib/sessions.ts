@@ -12,3 +12,9 @@ export async function clearSession() {
   cookieStore.delete("session");
   cookieStore.delete("client");
 }
+
+export const auth = {
+  getToken,
+  clearSession,
+  user: null,
+}
