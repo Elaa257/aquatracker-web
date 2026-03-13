@@ -2,7 +2,7 @@
 import { loginUser, logoutUser, registerUser } from "@/lib/actions";
 import { decodeToken, getClientToken } from "@/lib/decode";
 import { User } from "@/types/user";
-import { redirect, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext<{

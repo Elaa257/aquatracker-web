@@ -33,7 +33,7 @@ export const protect = async () => {
       await clearSession();
       throw new Error("Invalid session");
     }
-  } catch (error) {
+  } catch {
     await clearSession();
     throw new Error("Failed to fetch user data");
   }

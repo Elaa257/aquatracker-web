@@ -3,7 +3,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { redirect } from "next/navigation";
 
 import { SubmitEvent } from "react";
-import { CardWithHeading } from "./CardWithHeading";
 import TextInput from "./basic/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { TextInputType } from "@/types/basic_components/text_input";

@@ -24,8 +24,7 @@ export default function Home() {
       <div className="absolute inset-0 bg-black/30" />
 
       <div className="relative z-10 flex flex-col mx-2 md:mx-0">
-
-      <div className="flex flex-col items-center justify-start gap-3 mt-16 mb-10">
+        <div className="flex flex-col items-center justify-start gap-3 mt-16 mb-10">
           <h1 className="flex text-4xl font-semibold mb-8 text-white w-4/5 justify-center items-center text-center md:text-left">
             Willkommen bei AquaTracker!
           </h1>
@@ -34,20 +33,20 @@ export default function Home() {
             <div className="mt-4 px-5 py-4 bg-gray-200 rounded-2xl max-w-mdg order-2 md:order-1 text-center md:text-left">
               Hallo! Ich bin <strong>Finito</strong>!<br />
               Ich begleite dich durchs Schwimmtraining, zeige deine Fortschritte
-                <span className="hidden md:block" />
+              <span className="hidden md:block" />
               und sorge dafür, dass du motiviert bleibst.
-               <span className="hidden md:block" />
+              <span className="hidden md:block" />
               Lass uns zusammen schwimmen und Spaß haben!
             </div>
 
             <div className="flex justify-center items-center order-1 md:order-2">
-                <Image
-                    src={"/mascot-happy.svg"}
-                    alt="Maskottchen"
-                    width={180}
-                    height={180}
-                    className="w-32 md:w-40 lg:w-44 h-auto"
-                />
+              <Image
+                src={"/mascot-happy.svg"}
+                alt="Maskottchen"
+                width={180}
+                height={180}
+                className="w-32 md:w-40 lg:w-44 h-auto"
+              />
             </div>
           </div>
 
@@ -115,7 +114,6 @@ export default function Home() {
             </CardWithHeading>
           </div>
         </div>
-
       </div>
     </div>
   );

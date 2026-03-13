@@ -31,7 +31,6 @@ export default function LoginForm() {
       </h1>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-
           <TextInput
             title="Login Name"
             name="loginName"

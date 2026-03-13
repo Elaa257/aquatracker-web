@@ -24,7 +24,7 @@ export default async function proxy(req: NextRequest) {
 
   try {
     await protect();
-  } catch (error) {
+  } catch {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
