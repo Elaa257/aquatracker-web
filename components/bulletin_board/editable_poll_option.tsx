@@ -3,14 +3,19 @@ import { EditablePollOptionProps } from "@/types/bulletin_board/editable_poll_op
 import { TrashIcon } from "@heroicons/react/20/solid";
 
 export default function EditablePollOption({
-    showDeleteBtn,
-    onDelete,
-    ...rest
+  showDeleteBtn,
+  onDelete,
+  ...rest
 }: EditablePollOptionProps) {
-    return(
-        <div className="flex gap-2 items-center w-full">
-            <TextInput {...rest}/>
-            {showDeleteBtn && <TrashIcon className="size-4 cursor-pointer hover:text-error text-gray-400" onClick={() => onDelete()}/>}
-        </div>
-    );
+  return (
+    <div className="flex gap-2 items-center w-full">
+      <TextInput {...rest} />
+      {showDeleteBtn && (
+        <TrashIcon
+          className="size-4 cursor-pointer hover:text-error text-gray-400"
+          onClick={() => onDelete()}
+        />
+      )}
+    </div>
+  );
 }
