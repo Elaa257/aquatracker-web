@@ -13,7 +13,10 @@ export const TrainerProfileCard = ({
     : ["Keine Optionen verfügbar"];
 
   const memberOptions = selectedGroup?.members
-    ? selectedGroup.members.map((child) => `${child.displayName}`)
+    ? [
+        "-- Gruppenmitglied auswählen --",
+        ...selectedGroup.members.map((child) => child.displayName),
+      ]
     : ["Keine Optionen verfügbar"];
 
   const handleGroupChange = (index: number) => {
@@ -25,6 +28,10 @@ export const TrainerProfileCard = ({
   };
 
   const handleChildChange = (index: number) => {
+    if (index === 0) {
+      if (onChildSelect) onChildSelect(null);
+      return;
+    }
     const child = selectedGroup?.members ? selectedGroup?.members[index] : null;
     if (child && onChildSelect) onChildSelect(child);
   };
@@ -37,7 +44,7 @@ export const TrainerProfileCard = ({
           title={
             selectedGroup
               ? `${selectedGroup.name}`
-              : "Trainingsgruppe auswählen"
+              : "-- Trainingsgruppe auswählen --"
           }
           values={groupOptions}
           onSelect={handleGroupChange}
@@ -49,7 +56,7 @@ export const TrainerProfileCard = ({
               title={
                 selectedChild
                   ? `${selectedChild.displayName}`
-                  : "Gruppenmitglied auswählen"
+                  : "-- Gruppenmitglied auswählen --"
               }
               values={memberOptions}
               onSelect={handleChildChange}
