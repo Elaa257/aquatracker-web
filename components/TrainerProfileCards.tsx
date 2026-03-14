@@ -1,25 +1,32 @@
 import Dropdown from "@/components/basic/dropdown";
-import { useState } from "react";
-import {
-  TrainerProfileCardProps,
-} from "@/types/components/card_props";
+import { TrainerProfileCardProps } from "@/types/components/card_props";
 
 export const TrainerProfileCard = ({
   profile,
   onTrainingsGroupSelect,
+  selectedChild,
+  onChildSelect,
+  selectedGroup,
 }: TrainerProfileCardProps) => {
-  const options = profile.groups
+  const groupOptions = profile.groups
     ? profile.groups.map((group) => `${group.name}`)
     : ["Keine Optionen verfügbar"];
 
-  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
+  const memberOptions = selectedGroup?.members
+    ? selectedGroup.members.map((child) => `${child.displayName}`)
+    : ["Keine Optionen verfügbar"];
 
-  const [selectedGroup, setSelectedGroup] = useState(profile.groups[0]);
   const handleGroupChange = (index: number) => {
     const group = profile.groups[index];
-    setSelectedGroup(group);
-    setSelectedGroupId(group.id);
+    if (selectedChild && onChildSelect) {
+      onChildSelect(null);
+    }
     onTrainingsGroupSelect(group);
+  };
+
+  const handleChildChange = (index: number) => {
+    const child = selectedGroup?.members ? selectedGroup?.members[index] : null;
+    if (child && onChildSelect) onChildSelect(child);
   };
 
   return (
@@ -32,9 +39,23 @@ export const TrainerProfileCard = ({
               ? `${selectedGroup.name}`
               : "Trainingsgruppe auswählen"
           }
-          values={options}
+          values={groupOptions}
           onSelect={handleGroupChange}
         />
+        {selectedGroup && (
+          <div className="flex flex-col space-y-3">
+            <label className="text-sm">Gruppenmitglied auswählen</label>
+            <Dropdown
+              title={
+                selectedChild
+                  ? `${selectedChild.displayName}`
+                  : "Gruppenmitglied auswählen"
+              }
+              values={memberOptions}
+              onSelect={handleChildChange}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

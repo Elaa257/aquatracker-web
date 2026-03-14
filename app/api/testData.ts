@@ -64,6 +64,7 @@ export const fakeTrainingGroup1: TrainingGroup = {
   trainingStart: "17:00",
   trainingEnd: "18:30",
   checkList: [fakeChecklist, fakeChecklist],
+  members: [],
 };
 
 export const fakeTrainingGroup2: TrainingGroup = {
@@ -75,9 +76,8 @@ export const fakeTrainingGroup2: TrainingGroup = {
   trainingStart: "16:00",
   trainingEnd: "17:30",
   checkList: [fakeChecklist],
+  members: [],
 };
-
-fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];
 
 export const fakeTrainingGoals1: TrainingGoal[] = [
   {
@@ -253,3 +253,8 @@ export const fakeParentProfile: ParentProfile = {
   imagePath: "/patrick.png",
   children: [fakeChild1, fakeChild2],
 };
+
+fakeTrainingGroup1.members = [fakeChild1];
+fakeTrainingGroup2.members = [fakeChild1, fakeChild2];
+
+fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];

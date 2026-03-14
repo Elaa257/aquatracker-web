@@ -1,5 +1,5 @@
 import { Club } from "@/types/dto/Club";
-import { TrainerProfile } from "@/types/dto/UserProfile";
+import { ChildProfile, TrainerProfile } from "@/types/dto/UserProfile";
 
 export interface CheckListElement {
   id: number;
@@ -23,4 +23,5 @@ export interface TrainingGroup {
   trainingStart: string;
   trainingEnd: string;
   checkList: CheckList[];
+  members: ChildProfile[];
 }

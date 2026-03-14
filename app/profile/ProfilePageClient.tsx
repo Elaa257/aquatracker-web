@@ -28,7 +28,7 @@ export default function ProfilePageClient({
   );
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    null,
+    profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -66,7 +66,8 @@ export default function ProfilePageClient({
           <Card>
             <ProfileCard
               profile={profile}
-              selectedChildId={selectedChild?.userId || null}
+              selectedChild={selectedChild || null}
+              selectedGroup={selectedGroup}
               onChildSelect={setSelectedChild}
               onTrainingsGroupSelect={setSelectedGroup}
             />
@@ -94,7 +95,12 @@ export default function ProfilePageClient({
           {profile.role === Role.parent && selectedChild && (
             <ChildDashboard profile={selectedChild} isParent={true} />
           )}
-          {profile.role === Role.trainer && <TrainerDashboard />}
+          {profile.role === Role.trainer && selectedGroup && (
+            <TrainerDashboard
+              group={selectedGroup}
+              selectedChild={selectedChild}
+            />
+          )}
         </div>
       </div>
 

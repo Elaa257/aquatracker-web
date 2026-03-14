@@ -23,8 +23,9 @@ export interface CardWithTabsProps {
 
 export interface ProfileCardProps {
   profile: ProfileType;
-  selectedChildId: number | null;
-  onChildSelect?: (child: ChildProfile) => void;
+  selectedChild: ChildProfile | null;
+  selectedGroup: TrainingGroup | null;
+  onChildSelect?: (child: ChildProfile | null) => void;
   onTrainingsGroupSelect: (group: TrainingGroup) => void;
 }
 
@@ -33,14 +34,10 @@ export interface ChildProfileCardProps {
   onTrainingsGroupSelect: (group: TrainingGroup) => void;
 }
 
-export interface ParentProfileCardProps {
+export interface ParentProfileCardProps extends ProfileCardProps {
   profile: ParentProfile;
-  selectedChildId: number | null;
-  onChildSelect?: (child: ChildProfile) => void;
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
 }
 
-export interface TrainerProfileCardProps {
+export interface TrainerProfileCardProps extends ProfileCardProps {
   profile: TrainerProfile;
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
 }

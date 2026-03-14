@@ -25,3 +25,7 @@ export interface Competition {
   startTime: string;
   endTime: string;
 }
+
+export type PerformanceWithMember = PerformanceData & {
+  memberName?: string | undefined;
+};
