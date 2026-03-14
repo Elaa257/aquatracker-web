@@ -1,6 +1,6 @@
 import TextInput from "@/components/basic/text_input";
 import { EditablePollOptionProps } from "@/types/bulletin_board/editable_poll_option";
-import { TrashIcon, XMarkIcon } from "@heroicons/react/20/solid";
+import { TrashIcon } from "@heroicons/react/20/solid";
 
 export default function EditablePollOption({
     showDeleteBtn,
