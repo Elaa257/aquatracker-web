@@ -46,7 +46,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
     ),
     checked: false,
     disabled: false,
-    showOnly: true
+    showOnly: true,
   }));
 
   return (
@@ -59,8 +59,20 @@ export default function CreatePostModal(props: CreatePostModalProps) {
       onSubmit={() => {}} // TODO: Actually post the post
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
-        <TextInput title="Titel" value={pollTitle} onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => setPollTitle(e.target.value)} />
-        <TextArea title="Text" value={pollText} onChange={(e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>) => setPollText(e.target.value)}/>
+        <TextInput
+          title="Titel"
+          value={pollTitle}
+          onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
+            setPollTitle(e.target.value)
+          }
+        />
+        <TextArea
+          title="Text"
+          value={pollText}
+          onChange={(
+            e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>,
+          ) => setPollText(e.target.value)}
+        />
 
         <hr className="border-card-alt" />
 

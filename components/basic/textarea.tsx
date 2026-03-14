@@ -19,9 +19,7 @@ export default function TextArea({
       {title && (
         <label
           className={`block text-sm/6 font-medium ${
-            highlight
-              ? highlightColor.text
-              : "text-gray-900 dark:text-gray-100"
+            highlight ? highlightColor.text : "text-gray-900 dark:text-gray-100"
           }`}
         >
           {title}
