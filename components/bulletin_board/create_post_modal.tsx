@@ -1,4 +1,3 @@
-import { ModalProps } from "@/types/basic_components/modal";
 import Modal from "../basic/modal";
 import TextInput from "../basic/text_input";
 import Toggle from "../basic/toggle";
