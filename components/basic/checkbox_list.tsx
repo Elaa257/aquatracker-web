@@ -26,6 +26,7 @@ export default function CheckboxList(props: CheckboxListProps) {
             <Checkbox
               checked={element.checked}
               disabled={element.disabled}
+              showOnly={element.showOnly}
               onChange={() =>
                 props.onChange({ id: i, value: !element.checked })
               }

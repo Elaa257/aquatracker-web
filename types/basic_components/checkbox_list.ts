@@ -9,7 +9,8 @@ export interface CheckboxListChangeResult {
 export interface CheckboxListElement {
   title?: string | ReactElement;
   checked: boolean;
-  disabled: boolean;
+  disabled?: boolean;
+  showOnly?: boolean;
 }
 
 export interface CheckboxListProps {

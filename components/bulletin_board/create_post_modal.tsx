@@ -46,7 +46,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
     ),
     checked: false,
     disabled: false,
-    // TODO: set showOnly to true
+    showOnly: true
   }));
 
   return (
