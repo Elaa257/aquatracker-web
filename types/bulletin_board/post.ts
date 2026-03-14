@@ -5,5 +5,6 @@ export interface PostProps {
   children: ReactNode;
   profilePicture: ReactNode;
   userName?: string;
-  onReport: () => void;
+  showActionButtons?: boolean;
+  onReport?: () => void;
 }

@@ -12,7 +12,14 @@ export default function Post(props: PostProps) {
       <div>
         <div className="flex flex-row justify-between items-center pb-2">
           <h2 className="font-bold text-on-surface">{props.title}</h2>
-            <ExclamationTriangleIcon onClick={() => props.onReport?.()} className="size-4 text-gray-400 hover:text-warning cursor-pointer"></ExclamationTriangleIcon>
+          {props.showActionButtons && (
+            <div>
+              <ExclamationTriangleIcon
+                onClick={() => props.onReport?.()}
+                className="size-4 text-gray-400 hover:text-warning cursor-pointer"
+              ></ExclamationTriangleIcon>
+            </div>
+          )}
         </div>
         <span className="dark:text-gray-300 text-gray-600">
           {props.children}
