@@ -23,6 +23,7 @@ export type ProfileType = TrainerProfile | ChildProfile | ParentProfile;
 
 export interface TrainerProfile extends UserProfile {
   role: Role.trainer;
+  groups: TrainingGroup[];
 }
 
 export interface ChildProfile extends UserProfile {

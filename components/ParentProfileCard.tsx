@@ -7,16 +7,12 @@ import { ParentProfileCardProps } from "@/types/components/card_props";
 export const ParentProfileCard = ({
   profile,
   onTrainingsGroupSelect,
-  selectedChildId,
+  selectedChild,
   onChildSelect,
 }: ParentProfileCardProps) => {
   const options = profile.children
     ? profile.children.map((child) => `${child.displayName}`)
     : ["Keine Optionen verfügbar"];
-
-  const selectedChild = profile.children?.find(
-    (child) => child.userId === selectedChildId,
-  );
 
   const handleChildChange = (index: number) => {
     const child = profile.children ? profile.children[index] : null;
@@ -53,7 +49,7 @@ export const ParentProfileCard = ({
           <TextInput
             type={TextInputType.TEXT}
             title="Verein"
-            value={selectedChild.groups[0].club.name}
+            value={selectedChild.club?.name}
             readOnly
             disabled
           />

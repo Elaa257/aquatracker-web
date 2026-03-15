@@ -10,7 +10,7 @@ import { ProfileCardProps } from "@/types/components/card_props";
 
 export const ProfileCard = ({
   profile,
-  selectedChildId,
+  selectedChild,
   onChildSelect,
   onTrainingsGroupSelect,
 }: ProfileCardProps) => {
@@ -50,7 +50,7 @@ export const ProfileCard = ({
         {profile.role === Role.parent && (
           <ParentProfileCard
             onTrainingsGroupSelect={onTrainingsGroupSelect}
-            selectedChildId={selectedChildId}
+            selectedChild={selectedChild}
             profile={profile}
             onChildSelect={onChildSelect}
           />

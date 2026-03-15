@@ -20,6 +20,7 @@ export const fakeTrainer: TrainerProfile = {
   userId: 1,
   club: fakeClub,
   role: Role.trainer,
+  groups: [],
   displayName: "Rolanda Hooch",
   loginName: "Rolanda20",
   imagePath: "/patrick.png",
@@ -58,10 +59,7 @@ export const fakeTrainingGroup1: TrainingGroup = {
   id: 1,
   name: "Kinder 9-12 Jahre - Fortgeschritten",
   trainer: fakeTrainer,
-  club: fakeClub,
-  weekDay: "Dienstag",
-  trainingStart: "17:00",
-  trainingEnd: "18:30",
+  times: "Dienstag, 17:00 Uhr - 18:30 Uhr",
   checkList: [fakeChecklist, fakeChecklist],
 };
 
@@ -69,10 +67,7 @@ export const fakeTrainingGroup2: TrainingGroup = {
   id: 2,
   name: "Kinder 6-8 Jahre - Anfänger",
   trainer: fakeTrainer,
-  club: fakeClub,
-  weekDay: "Montag",
-  trainingStart: "16:00",
-  trainingEnd: "17:30",
+  times: "Montag, 16:00 Uhr - 17:30 Uhr",
   checkList: [fakeChecklist],
 };
 
