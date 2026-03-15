@@ -94,6 +94,11 @@ export default function ProfilePageClient({
             <ChildDashboard profile={profile} isParent={false} />
           ) : profile.role === Role.parent && selectedChild ? (
             <ChildDashboard profile={selectedChild} isParent={true} />
+          ) : profile.role === Role.trainer && selectedGroup ? (
+            <TrainerDashboard
+              group={selectedGroup}
+              selectedChild={selectedChild}
+            />
           ) : (
             <Card>
               <div className="flex items-center justify-center py-10 text-center text-gray-500">
@@ -116,12 +121,6 @@ export default function ProfilePageClient({
                 </div>
               </div>
             </Card>
-          )}
-          {profile.role === Role.trainer && selectedGroup && (
-            <TrainerDashboard
-              group={selectedGroup}
-              selectedChild={selectedChild}
-            />
           )}
         </div>
       </div>

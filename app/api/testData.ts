@@ -25,7 +25,6 @@ export const fakeTrainer: TrainerProfile = {
   loginName: "Rolanda20",
   imagePath: "/patrick.png",
   password: "password",
-  groups: [],
 };
 
 const fakeChecklist: CheckList = {
