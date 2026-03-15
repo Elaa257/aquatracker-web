@@ -24,7 +24,7 @@ export const TrainingHours = ({
       </div>
 
       <p className="rounded-lg bg-sky-50 px-3 py-2 text-sky-800 text-sm sm:text-base">
-        {group.weekDay}, {group.trainingStart} Uhr – {group.trainingEnd} Uhr
+        {group.times}
       </p>
     </div>
   );
