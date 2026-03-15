@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { clearSession, getToken } from "./sessions";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
-  const res = await fetch(`${process.env.API_BASE_URL}${endpoint}`, {
+  const url = process.env.NEXT_PUBLIC_API_URL || "https://dev.aquatracker.tech/api";
+  const res = await fetch(`${url}${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -26,7 +27,7 @@ export async function registerUser(data: {
   password: string;
 }) {
   try {
-    const response = await apiClient("/auth/register", {
+    const response = await apiClient("/auth/register/trainer", {
       method: "POST",
       body: JSON.stringify(data),
     });
