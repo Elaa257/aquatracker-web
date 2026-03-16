@@ -48,7 +48,7 @@ export default function Modal(props: ModalProps) {
                     </div>
                   )}
                   <div
-                    className={`text-center sm:text-left ${props.icon && "sm:mt-0 sm:ml-4 mt-3"}`}
+                    className={`w-full text-center sm:text-left ${props.icon && "sm:mt-0 sm:ml-4 mt-3"}`}
                   >
                     <DialogTitle
                       as="h3"
@@ -57,7 +57,7 @@ export default function Modal(props: ModalProps) {
                       {props.title}
                     </DialogTitle>
                     {props.children && (
-                      <div className="mt-2">{props.children}</div>
+                      <div className="mt-2 w-full">{props.children}</div>
                     )}
                   </div>
                 </div>
