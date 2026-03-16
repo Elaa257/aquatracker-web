@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { clearSession, getToken } from "./sessions";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
-  const url = process.env.NEXT_PUBLIC_API_URL || "https://dev.aquatracker.tech/api";
+  const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
   const res = await fetch(`${url}${endpoint}`, {
     ...options,
     headers: {
@@ -25,6 +25,7 @@ export async function registerUser(data: {
   login_name: string;
   display_name: string;
   password: string;
+  hasAccepted: boolean;
 }) {
   try {
     const response = await apiClient("/auth/register/trainer", {
@@ -85,16 +86,6 @@ export async function logoutUser() {
     console.error("Logout error:", error);
     throw error;
   }
-}
-
-export async function registerAction(formData: FormData) {
-  const data = {
-    login_name: formData.get("loginName") as string,
-    display_name: formData.get("displayName") as string,
-    password: formData.get("password") as string,
-  };
-
-  return await registerUser(data);
 }
 
 export async function loginAction(formData: FormData) {

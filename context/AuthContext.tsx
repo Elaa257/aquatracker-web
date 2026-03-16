@@ -78,6 +78,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         login_name: login_name,
         display_name: display_name,
         password: password,
+        hasAccepted: true,
       });
       setUser(user);
       setIsSignedIn(true);
