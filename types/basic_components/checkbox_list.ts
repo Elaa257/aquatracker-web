@@ -1,3 +1,4 @@
+import { ReactElement } from "react";
 import { ColorVariant } from "../theme/color_variants";
 
 export interface CheckboxListChangeResult {
@@ -6,9 +7,10 @@ export interface CheckboxListChangeResult {
 }
 
 export interface CheckboxListElement {
-  title?: string;
+  title?: string | ReactElement;
   checked: boolean;
-  disabled: boolean;
+  disabled?: boolean;
+  showOnly?: boolean;
 }
 
 export interface CheckboxListProps {

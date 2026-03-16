@@ -22,15 +22,16 @@ export default function CheckboxList(props: CheckboxListProps) {
         className={`${props.highlight ? highlightColor.outline + " outline-2 -outline-offset-2" : "dark:outline-white/10 outline-gray-300 outline-1 -outline-offset-1"} flex flex-col gap-2 rounded-md p-5 mt-2`}
       >
         {props.elements.map((element, i) => (
-          <div key={i} className="flex flex-row gap-2 items-center">
+          <div key={i} className="flex flex-row gap-2 items-center w-full">
             <Checkbox
               checked={element.checked}
               disabled={element.disabled}
+              showOnly={element.showOnly}
               onChange={() =>
                 props.onChange({ id: i, value: !element.checked })
               }
             />
-            <span>{element.title}</span>
+            <span className="grow">{element.title}</span>
           </div>
         ))}
       </div>
