@@ -27,7 +27,7 @@ export default function LoginForm() {
   return (
     <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
       <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
-        Swim Club Login
+        Anmelden
       </h1>
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
