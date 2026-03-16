@@ -17,7 +17,7 @@ export const AuthContext = createContext<{
     display_name: string,
     password: string,
     role: string,
-    hasAccepted: boolean
+    hasAccepted: boolean,
   ) => Promise<void>;
   logout: () => Promise<void>;
 }>({
@@ -25,10 +25,10 @@ export const AuthContext = createContext<{
   loading: false,
   error: null,
   isSignedIn: false,
-  setUser: () => { },
-  login: async () => { },
-  signUp: async () => { },
-  logout: async () => { },
+  setUser: () => {},
+  login: async () => {},
+  signUp: async () => {},
+  logout: async () => {},
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     display_name: string,
     password: string,
     role: string,
-    hasAccepted: boolean
+    hasAccepted: boolean,
   ) => {
     setLoading(true);
     setError(null);

@@ -31,7 +31,12 @@ export async function registerUser(data: {
   try {
     const response = await apiClient(`/auth/register/${data.role}`, {
       method: "POST",
-      body: JSON.stringify({ login_name: data.login_name, display_name: data.display_name, password: data.password, hasAccepted: data.hasAccepted }),
+      body: JSON.stringify({
+        login_name: data.login_name,
+        display_name: data.display_name,
+        password: data.password,
+        hasAccepted: data.hasAccepted,
+      }),
     });
 
     const cookieStore = await cookies();
@@ -88,7 +93,6 @@ export async function logoutUser() {
     throw error;
   }
 }
-
 
 export async function loginAction(formData: FormData) {
   const data = {

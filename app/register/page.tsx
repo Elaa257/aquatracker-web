@@ -27,7 +27,10 @@ export default function Register() {
           className="w-full md:w-1/2"
           onClick={() => router.push("/register/trainer")}
         >
-          <CardWithHeading heading="Als Trainer registrieren" className="transition-shadow duration-200 hover:shadow-lg cursor-pointer">
+          <CardWithHeading
+            heading="Als Trainer registrieren"
+            className="transition-shadow duration-200 hover:shadow-lg cursor-pointer"
+          >
             <p className="text-gray-700 text-base">
               Vielen Dank, dass du dich freiwillig als Trainer registrieren
               möchtest! Du kannst Trainingsgruppen verwalten und Kinder beim

@@ -59,7 +59,13 @@ export default function RegisterForm({ role }: { role: string }) {
               required
             />
           </div>
-          <Button type="submit" colorVariant={ColorVariant.DEFAULT} className="w-full">Register</Button>
+          <Button
+            type="submit"
+            colorVariant={ColorVariant.DEFAULT}
+            className="w-full"
+          >
+            Register
+          </Button>
         </form>
         <div className="mt-6 text-center text-gray-500 text-sm">
           <span>
