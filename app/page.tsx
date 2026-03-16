@@ -1,65 +1,120 @@
+"use client";
+
+import { CardWithHeading } from "@/components/CardWithHeading";
 import Image from "next/image";
+import Button from "@/components/basic/button";
+import { ColorVariant } from "@/types/theme/color_variants";
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Home() {
+  const { user } = useAuth();
+
+  useEffect(() => {
+    console.log("Current user from AuthContext:", user);
+  }, [user]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="relative min-h-screen">
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/background.jpg')" }}
+      />
+
+      <div className="absolute inset-0 bg-black/30" />
+
+      <div className="relative z-10 flex flex-col mx-2 md:mx-0">
+        <div className="flex flex-col items-center justify-start gap-3 mt-16 mb-10">
+          <h1 className="flex text-4xl font-semibold mb-8 text-white w-4/5 justify-center items-center text-center md:text-left">
+            Willkommen bei AquaTracker!
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <div className="flex flex-col md:flex-row items-center justify-center w-11/12 md:w-4/5 mb-8 gap-6 md:gap-8">
+            <div className="mt-4 px-5 py-4 bg-gray-200 rounded-2xl max-w-mdg order-2 md:order-1 text-center md:text-left">
+              Hallo! Ich bin <strong>Finito</strong>!<br />
+              Ich begleite dich durchs Schwimmtraining, zeige deine Fortschritte
+              <span className="hidden md:block" />
+              und sorge dafür, dass du motiviert bleibst.
+              <span className="hidden md:block" />
+              Lass uns zusammen schwimmen und Spaß haben!
+            </div>
+
+            <div className="flex justify-center items-center order-1 md:order-2">
+              <Image
+                src={"/mascot-happy.svg"}
+                alt="Maskottchen"
+                width={180}
+                height={180}
+                className="w-32 md:w-40 lg:w-44 h-auto"
+              />
+            </div>
+          </div>
+
+          <Button
+            onClick={() => console.log("clicked Call-to-Action")}
+            className="mb-5 px-8 py-3 text-xl"
+            colorVariant={ColorVariant.DEFAULT}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Jetzt loslegen
+          </Button>
+
+          <div className="flex flex-wrap justify-center gap-10 mt-10">
+            <CardWithHeading heading="Für Trainer und Trainerinnen">
+              <ul className="list-disc list-outside space-y-1">
+                <li className="text-primary">
+                  <span className="text-black">Verwalte Trainingsgruppen</span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">
+                    Erfasse Schwimmzeiten und Fortschritte
+                  </span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">
+                    Setze individuelle Ziele für jedes Kind
+                  </span>
+                </li>
+              </ul>
+            </CardWithHeading>
+
+            <CardWithHeading heading="Für Eltern">
+              <ul className="list-disc list-outside space-y-1">
+                <li className="text-primary">
+                  <span className="text-black">
+                    Erhalte wichtige Information zum Training
+                  </span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">Behalte Termine im Blick</span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">
+                    Verfolge Fortschritte deines Kindes
+                  </span>
+                </li>
+              </ul>
+            </CardWithHeading>
+
+            <CardWithHeading heading="Für junge Sportler und Sportlerinnen">
+              <ul className="list-disc list-outside space-y-1">
+                <li className="text-primary">
+                  <span className="text-black">
+                    Schau dir deine Trainings- und Wettkampfergebnisse an
+                  </span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">
+                    Bekomme Feedback von deinem Trainer oder deiner Trainerin
+                  </span>
+                </li>
+                <li className="text-primary">
+                  <span className="text-black">Verfolge deine Ziele</span>
+                </li>
+              </ul>
+            </CardWithHeading>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
