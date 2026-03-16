@@ -20,7 +20,7 @@ export default function RegisterForm({ role }: { role: string }) {
       password: formData.get("password") as string,
     };
 
-    await signUp(data.login_name, data.display_name, data.password, role);
+    await signUp(data.login_name, data.display_name, data.password, role, true);
     if (!error) {
       redirect("/profile");
     } else {
