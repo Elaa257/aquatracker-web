@@ -139,7 +139,7 @@ export const EditProfileModal = ({
     >
       <div className="flex flex-col space-y-8">
         <div className="flex justify-center">
-          <div className="p-3 space-y-3">
+          <div className="p-3 space-y-3 w-full">
             <div className="w-full flex flex-col space-y-3">
               <label className="text-sm">
                 Wähle aus, ob du dein eigenes Profil oder das eines deiner

@@ -5,7 +5,6 @@ import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
-import { CogIcon } from "@heroicons/react/20/solid";
 import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
@@ -13,6 +12,7 @@ import { EditProfileModal } from "@/components/EditProfileModal";
 import { getCurrentUserProfile } from "@/app/api/FakeApi";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import Image from "next/image";
+import { useModal } from "@/components/layout/ModalContext";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -31,15 +31,11 @@ export default function ProfilePageClient({
     null,
   );
 
-  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [selectedProfileId, setSelectedProfileId] = useState<number>();
-
-  const openModal = () => {
-    setIsEditModalOpen(true);
-  };
 
   const openDeleteConfirm = (selectedProfileId: number) => {
     setSelectedProfileId(selectedProfileId);
@@ -48,19 +44,6 @@ export default function ProfilePageClient({
 
   return (
     <SubPageWrapper>
-      {/*TODO: in Header*/}
-      {profile.role !== Role.child && (
-        <div className="flex justify-end mb-1">
-          <button
-            onClick={openModal}
-            className="p-2 rounded hover:bg-gray-200"
-            title="Einstellungen"
-          >
-            <CogIcon className="h-6 w-6 text-gray-600" />
-          </button>
-        </div>
-      )}
-
       <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card>
@@ -116,10 +99,10 @@ export default function ProfilePageClient({
         </div>
       </div>
 
-      {isEditModalOpen && (
+      {isEditProfileOpen && (
         <EditProfileModal
-          open={isEditModalOpen}
-          setOpen={setIsEditModalOpen}
+          open={isEditProfileOpen}
+          setOpen={setIsEditProfileOpen}
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
           onSave={async (updatedProfile) => {
