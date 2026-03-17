@@ -11,7 +11,7 @@ const createRouteMatcher = (paths: string[]) => {
   };
 };
 
-const isPublicRoute = createRouteMatcher(["/login", "/register", "/"]);
+const isPublicRoute = createRouteMatcher(["/login", "/register", "/", "/impressum", "/privacy"]);
 export default async function proxy(req: NextRequest) {
   if (isPublicRoute(req)) {
     return NextResponse.next();
