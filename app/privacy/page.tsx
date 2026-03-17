@@ -221,7 +221,15 @@ export default function Impressum() {
           Internetseite zwingend erforderlich.
         </p>
 
-        <small className="text-sm italic">Quelle: <a className="text-blue-600 hover:underline break-all" href="https://www.ldi.nrw.de/datenschutz/medien-und-technik/websites-muster-fuer-datenschutzhinweise">https://www.ldi.nrw.de/datenschutz/medien-und-technik/websites-muster-fuer-datenschutzhinweise</a></small>
+        <small className="text-sm italic">
+          Quelle:
+          <a
+            className="text-blue-600 hover:underline break-all"
+            href="https://www.ldi.nrw.de/datenschutz/medien-und-technik/websites-muster-fuer-datenschutzhinweise"
+          >
+            https://www.ldi.nrw.de/datenschutz/medien-und-technik/websites-muster-fuer-datenschutzhinweise
+          </a>
+        </small>
       </div>
     </SubPageWrapper>
   );
