@@ -8,7 +8,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Button from "./basic/button";
 
-export default function RegisterForm() {
+export default function RegisterForm({ role }: { role: string }) {
   const { signUp, error } = useAuth();
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
@@ -20,7 +20,7 @@ export default function RegisterForm() {
       password: formData.get("password") as string,
     };
 
-    await signUp(data.login_name, data.display_name, data.password);
+    await signUp(data.login_name, data.display_name, data.password, role, true);
     if (!error) {
       redirect("/profile");
     } else {
@@ -61,7 +61,8 @@ export default function RegisterForm() {
           </div>
           <Button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"
+            colorVariant={ColorVariant.DEFAULT}
+            className="w-full"
           >
             Register
           </Button>
