@@ -1,13 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { PerformanceData } from "@/types/dto/PerformanceData";
+import {
+  PerformanceData,
+  PerformanceWithMember,
+} from "@/types/dto/PerformanceData";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";
 import { formatMilliseconds } from "@/app/util/formatMiliseconds";
+import Button from "@/components/basic/button";
+import { PlusIcon } from "@heroicons/react/20/solid";
 
-export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
+export const TimeTable = ({
+  data,
+  showName,
+  isTrainer,
+}: {
+  data: PerformanceWithMember[];
+  showName?: boolean;
+  isTrainer?: boolean;
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
 
@@ -17,6 +30,7 @@ export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
   };
 
   const columns = [
+    ...(showName ? [{ title: "Name" }] : []),
     { title: "Datum" },
     { title: "Schwimmstil" },
     { title: "Distanz" },
@@ -25,6 +39,7 @@ export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
   ];
 
   const tableData = data.map((row) => [
+    ...(showName ? [row.memberName] : []),
     row.training?.date ?? row.competition?.date,
     row.swimStyle,
     `${row.distanceM} m`,
@@ -40,7 +55,25 @@ export const TimeTable = ({ data }: { data: PerformanceData[] }) => {
 
   return (
     <div>
-      <Table title="" columns={columns} data={tableData} resultsPerPage={10} />
+      <Table
+        title=""
+        columns={columns}
+        data={tableData}
+        resultsPerPage={10}
+        bottomTrailing={
+          isTrainer ? (
+            <Button
+              colorVariant={ColorVariant.DEFAULT}
+              isIconButton
+              onClick={() => {
+                /*TODO*/
+              }}
+            >
+              <PlusIcon className="size-6" />
+            </Button>
+          ) : undefined
+        }
+      />
 
       {isModalOpen && selectedRow && (
         <Modal

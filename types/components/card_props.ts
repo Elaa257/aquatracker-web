@@ -5,6 +5,7 @@ import {
   ChildProfile,
   ParentProfile,
   ProfileType,
+  TrainerProfile,
 } from "@/types/dto/UserProfile";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 
@@ -23,8 +24,9 @@ export interface CardWithTabsProps {
 export interface ProfileCardProps {
   profile: ProfileType;
   selectedChild: ChildProfile | null;
-  onChildSelect?: (child: ChildProfile) => void;
-  onTrainingsGroupSelect: (group: TrainingGroup) => void;
+  selectedGroup: TrainingGroup | null;
+  onChildSelect?: (child: ChildProfile | null) => void;
+  onTrainingsGroupSelect: (group: TrainingGroup | null) => void;
 }
 
 export interface ChildProfileCardProps {
@@ -34,4 +36,8 @@ export interface ChildProfileCardProps {
 
 export interface ParentProfileCardProps extends ProfileCardProps {
   profile: ParentProfile;
+}
+
+export interface TrainerProfileCardProps extends ProfileCardProps {
+  profile: TrainerProfile;
 }

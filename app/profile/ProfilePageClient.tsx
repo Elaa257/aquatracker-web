@@ -11,9 +11,8 @@ import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
 import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
+import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
-import { useModal } from "@/components/layout/ModalContext";
-
 export default function ProfilePageClient({
   currentProfile,
 }: {
@@ -28,16 +27,19 @@ export default function ProfilePageClient({
   );
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    null,
+    profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
 
-  // Reset selected group when child changes; both state updates are batched into one render.
+  // For parents: reset selected group when child changes (groups belong to the child).
+  // For trainers: keep the group when selecting a member.
   const handleChildSelect = (child: ChildProfile | null) => {
     setSelectedChild(child);
-    setSelectedGroup(null);
+    if (profile.role === Role.parent) {
+      setSelectedGroup(null);
+    }
   };
 
-  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
+  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
@@ -56,6 +58,7 @@ export default function ProfilePageClient({
             <ProfileCard
               profile={profile}
               selectedChild={selectedChild || null}
+              selectedGroup={selectedGroup}
               onChildSelect={handleChildSelect}
               onTrainingsGroupSelect={setSelectedGroup}
             />
@@ -65,10 +68,12 @@ export default function ProfilePageClient({
             <Card>
               {profile.role === Role.child ? (
                 <div className="flex flex-col gap-3">
-                  <TrainingInfo group={selectedGroup} />
+                  <TrainingInfo group={selectedGroup} isTrainer={false} />
                 </div>
               ) : profile.role === Role.parent && selectedChild ? (
-                <TrainingInfo group={selectedGroup} />
+                <TrainingInfo group={selectedGroup} isTrainer={false} />
+              ) : profile.role === Role.trainer ? (
+                <TrainingInfo group={selectedGroup} isTrainer={true} />
               ) : null}
             </Card>
           )}
@@ -79,6 +84,11 @@ export default function ProfilePageClient({
             <ChildDashboard profile={profile} isParent={false} />
           ) : profile.role === Role.parent && selectedChild ? (
             <ChildDashboard profile={selectedChild} isParent={true} />
+          ) : profile.role === Role.trainer && selectedGroup ? (
+            <TrainerDashboard
+              group={selectedGroup}
+              selectedChild={selectedChild}
+            />
           ) : (
             <Card>
               <div className="flex items-center justify-center py-10 text-center text-gray-500">
