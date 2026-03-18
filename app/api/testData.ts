@@ -24,7 +24,6 @@ export const fakeTrainer: TrainerProfile = {
   displayName: "Rolanda Hooch",
   loginName: "Rolanda20",
   imagePath: "/patrick.png",
-  password: "password",
 };
 
 const fakeChecklist: CheckList = {
@@ -214,7 +213,6 @@ export const fakeChild1: ChildProfile = {
   role: Role.child,
   displayName: "Ron Weasley",
   loginName: "Ron4",
-  password: "password",
   imagePath: "/patrick.png",
   club: fakeClub,
   groups: [fakeTrainingGroup1, fakeTrainingGroup2],
@@ -228,7 +226,6 @@ export const fakeChild2: ChildProfile = {
   role: Role.child,
   displayName: "Ginny Weasley",
   loginName: "Ginny",
-  password: "password",
   imagePath: "/patrick.png",
   club: fakeClub,
   groups: [fakeTrainingGroup2],
@@ -243,7 +240,6 @@ export const fakeParentProfile: ParentProfile = {
   club: fakeClub,
   displayName: "Arthur Weasley",
   loginName: "Arthur3",
-  password: "password",
   imagePath: "/patrick.png",
   children: [fakeChild1, fakeChild2],
 };

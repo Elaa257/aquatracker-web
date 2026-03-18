@@ -6,7 +6,7 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
 import { ProfileType, Role } from "@/types/dto/UserProfile";
 import { useState } from "react";
-import { updateProfile, uploadProfileImage } from "@/app/api/FakeApi";
+import { updateProfile, uploadProfileImage } from "@/app/api";
 import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";
 

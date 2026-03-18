@@ -1,0 +1,44 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { CardWithHeading } from "@/components/CardWithHeading";
+
+export default function Register() {
+  const router = useRouter();
+  return (
+    <div className="flex flex-col items-center justify-center flex-1">
+      <h1 className="text-3xl font-bold mb-8 mt-8">Registrieren</h1>
+      <div className="flex flex-col md:flex-row gap-8 w-full max-w-2xl py-20 items-center justify-center">
+        <button
+          className="w-full md:w-1/2"
+          onClick={() => router.push("/register/parent")}
+        >
+          <CardWithHeading
+            heading="Als Nutzer/Elternteil registrieren"
+            className="transition-shadow duration-200 hover:shadow-lg cursor-pointer"
+          >
+            <p className="text-gray-700 text-base">
+              Registriere dich als Elternteil, um die Fortschritte deines Kindes
+              zu verfolgen und wichtige Informationen zum Training zu erhalten.
+            </p>
+          </CardWithHeading>
+        </button>
+        <button
+          className="w-full md:w-1/2"
+          onClick={() => router.push("/register/trainer")}
+        >
+          <CardWithHeading
+            heading="Als Trainer registrieren"
+            className="transition-shadow duration-200 hover:shadow-lg cursor-pointer"
+          >
+            <p className="text-gray-700 text-base">
+              Vielen Dank, dass du dich freiwillig als Trainer registrieren
+              möchtest! Du kannst Trainingsgruppen verwalten und Kinder beim
+              Schwimmen unterstützen.
+            </p>
+          </CardWithHeading>
+        </button>
+      </div>
+    </div>
+  );
+}

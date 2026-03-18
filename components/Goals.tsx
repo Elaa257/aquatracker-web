@@ -12,8 +12,7 @@ export const Goals = ({
   childName?: string;
 }) => {
   const completed = goals.filter((goal) => goal.status).length;
-  const progress = completed / goals.length;
-  const moreThanHalf = progress >= 0.5;
+  const moreThanHalf = goals.length === 0 || completed / goals.length >= 0.5;
   const mascot = moreThanHalf ? "/mascot-happy.svg" : "/mascot-sad.svg";
 
   return (

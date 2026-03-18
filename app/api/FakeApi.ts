@@ -47,26 +47,23 @@ export async function updateProfile(
   );
   if (index === -1) return undefined;
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { password, ...profileWithoutPassword } = updatedProfile;
-
   allProfiles[index] = {
     ...allProfiles[index],
-    ...profileWithoutPassword,
+    ...updatedProfile,
   };
 
   switch (allProfiles[index].userId) {
     case fakeChild1.userId:
-      Object.assign(fakeChild1, profileWithoutPassword);
+      Object.assign(fakeChild1, updatedProfile);
       break;
     case fakeChild2.userId:
-      Object.assign(fakeChild2, profileWithoutPassword);
+      Object.assign(fakeChild2, updatedProfile);
       break;
     case fakeParentProfile.userId:
-      Object.assign(fakeParentProfile, profileWithoutPassword);
+      Object.assign(fakeParentProfile, updatedProfile);
       break;
     case fakeTrainer.userId:
-      Object.assign(fakeTrainer, profileWithoutPassword);
+      Object.assign(fakeTrainer, updatedProfile);
       break;
   }
 
