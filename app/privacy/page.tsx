@@ -1,6 +1,6 @@
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 
-export default function Impressum() {
+export default function PrivacyPolicy() {
   return (
     <SubPageWrapper>
       <div className="bg-surface p-6 rounded-xl shadow">
