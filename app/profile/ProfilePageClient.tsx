@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -31,9 +31,11 @@ export default function ProfilePageClient({
     null,
   );
 
-  useEffect(() => {
+  // Reset selected group when child changes; both state updates are batched into one render.
+  const handleChildSelect = (child: ChildProfile | null) => {
+    setSelectedChild(child);
     setSelectedGroup(null);
-  }, [selectedChild]);
+  };
 
   const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 
@@ -54,7 +56,7 @@ export default function ProfilePageClient({
             <ProfileCard
               profile={profile}
               selectedChild={selectedChild || null}
-              onChildSelect={setSelectedChild}
+              onChildSelect={handleChildSelect}
               onTrainingsGroupSelect={setSelectedGroup}
             />
           </Card>
