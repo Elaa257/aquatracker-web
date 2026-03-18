@@ -123,7 +123,7 @@ export default function Test() {
     </span>
   );
 
-  const [selectedFruits, setSelectedFruits] = useState([]);
+  const [selectedFruits, setSelectedFruits] = useState<number[]>([]);
 
   return (
     <>
