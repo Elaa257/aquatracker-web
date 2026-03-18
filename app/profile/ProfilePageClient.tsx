@@ -13,8 +13,6 @@ import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
-import { useModal } from "@/components/layout/ModalContext";
-
 export default function ProfilePageClient({
   currentProfile,
 }: {
@@ -32,10 +30,13 @@ export default function ProfilePageClient({
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
 
-  // Reset selected group when child changes; both state updates are batched into one render.
+  // For parents: reset selected group when child changes (groups belong to the child).
+  // For trainers: keep the group when selecting a member.
   const handleChildSelect = (child: ChildProfile | null) => {
     setSelectedChild(child);
-    setSelectedGroup(null);
+    if (profile.role === Role.parent) {
+      setSelectedGroup(null);
+    }
   };
 
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);

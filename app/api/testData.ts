@@ -31,26 +31,22 @@ const fakeChecklist: CheckList = {
   groupId: 1,
   name: "Nicht vergessen",
   elements: [
-    {
-      id: 1,
-      checkListElementId: 1,
-      text: "Badeanzug/Badehose",
-    },
-    {
-      id: 2,
-      checkListElementId: 1,
-      text: "Badekappe",
-    },
-    {
-      id: 3,
-      checkListElementId: 1,
-      text: "Handtuch",
-    },
-    {
-      id: 4,
-      checkListElementId: 1,
-      text: "Schwimmbrille",
-    },
+    { id: 1, checkListElementId: 1, text: "Badeanzug/Badehose" },
+    { id: 2, checkListElementId: 2, text: "Badekappe" },
+    { id: 3, checkListElementId: 3, text: "Handtuch" },
+    { id: 4, checkListElementId: 4, text: "Schwimmbrille" },
+  ],
+};
+
+const fakeChecklist2: CheckList = {
+  id: 2,
+  groupId: 1,
+  name: "Trainingsregeln",
+  elements: [
+    { id: 5, checkListElementId: 5, text: "Pünktlich am Beckenrand erscheinen" },
+    { id: 6, checkListElementId: 6, text: "Auf den Trainer hören" },
+    { id: 7, checkListElementId: 7, text: "Keine Handys am Beckenrand" },
+    { id: 8, checkListElementId: 8, text: "Duschen vor dem Einstieg" },
   ],
 };
 
@@ -59,7 +55,7 @@ export const fakeTrainingGroup1: TrainingGroup = {
   name: "Kinder 9-12 Jahre - Fortgeschritten",
   trainer: fakeTrainer,
   times: "Dienstag, 17:00 Uhr - 18:30 Uhr",
-  checkList: [fakeChecklist, fakeChecklist],
+  checkList: [fakeChecklist, fakeChecklist2],
   members: [],
 };
 
