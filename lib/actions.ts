@@ -25,12 +25,18 @@ export async function registerUser(data: {
   login_name: string;
   display_name: string;
   password: string;
+  role: string;
   hasAccepted: boolean;
 }) {
   try {
-    const response = await apiClient("/auth/register/trainer", {
+    const response = await apiClient(`/auth/register/${data.role}`, {
       method: "POST",
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        login_name: data.login_name,
+        display_name: data.display_name,
+        password: data.password,
+        hasAccepted: data.hasAccepted,
+      }),
     });
 
     const cookieStore = await cookies();

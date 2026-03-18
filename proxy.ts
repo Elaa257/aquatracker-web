@@ -7,7 +7,13 @@ const createRouteMatcher = (paths: string[]) => {
     if (pathname === "/") {
       return true;
     }
-    return paths.some((path) => pathname === path);
+    return paths.some((path) => {
+      if (path.endsWith("/*")) {
+        const basePath = path.slice(0, -2);
+        return pathname.startsWith(basePath);
+      }
+      return pathname === path;
+    });
   };
 };
 

@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import {
+  PerformanceData,
+  PerformanceWithMember,
+} from "@/types/dto/PerformanceData";
+import Modal from "@/components/basic/modal";
+import { ColorVariant } from "@/types/theme/color_variants";
+import Table from "@/components/basic/table";
+import { formatMilliseconds } from "@/app/util/formatMiliseconds";
+import Button from "@/components/basic/button";
+import { PlusIcon } from "@heroicons/react/20/solid";
+
+export const TimeTable = ({
+  data,
+  showName,
+  isTrainer,
+}: {
+  data: PerformanceWithMember[];
+  showName?: boolean;
+  isTrainer?: boolean;
+}) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
+
+  const openModal = (row: PerformanceData) => {
+    setSelectedRow(row);
+    setIsModalOpen(true);
+  };
+
+  const columns = [
+    ...(showName ? [{ title: "Name" }] : []),
+    { title: "Datum" },
+    { title: "Schwimmstil" },
+    { title: "Distanz" },
+    { title: "Zeit (min:sec.ms)" },
+    { title: "Feedback", screenReaderOnly: true },
+  ];
+
+  const tableData = data.map((row) => [
+    ...(showName ? [row.memberName] : []),
+    row.training?.date ?? row.competition?.date,
+    row.swimStyle,
+    `${row.distanceM} m`,
+    formatMilliseconds(row.timeMS),
+    <span
+      key={row.id}
+      className="text-primary cursor-pointer hover:underline"
+      onClick={() => openModal(row)}
+    >
+      Feedback anzeigen
+    </span>,
+  ]);
+
+  return (
+    <div>
+      <Table
+        title=""
+        columns={columns}
+        data={tableData}
+        resultsPerPage={10}
+        bottomTrailing={
+          isTrainer ? (
+            <Button
+              colorVariant={ColorVariant.DEFAULT}
+              isIconButton
+              onClick={() => {
+                /*TODO*/
+              }}
+            >
+              <PlusIcon className="size-6" />
+            </Button>
+          ) : undefined
+        }
+      />
+
+      {isModalOpen && selectedRow && (
+        <Modal
+          open={isModalOpen}
+          setOpen={setIsModalOpen}
+          title={`Feedback vom ${selectedRow.training?.date ?? selectedRow.competition?.date}`}
+          colorVariant={ColorVariant.DEFAULT}
+          customButtons={[
+            {
+              label: "Zurück",
+              hasVariantColor: true,
+              onClick: () => setIsModalOpen(false),
+            },
+          ]}
+        >
+          <p>{selectedRow.feedback}</p>
+        </Modal>
+      )}
+    </div>
+  );
+};
