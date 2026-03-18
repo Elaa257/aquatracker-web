@@ -13,6 +13,12 @@ import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
+import {
+  fakeChild1,
+  fakeParentProfile,
+  fakeTrainer,
+} from "@/app/api/testData";
+
 export default function ProfilePageClient({
   currentProfile,
 }: {
@@ -50,8 +56,40 @@ export default function ProfilePageClient({
     setConfirmDeleteOpen(true);
   };
 
+  const switchDevProfile = (next: ProfileType) => {
+    setProfile(next);
+    setSelectedChild(
+      next.role === Role.parent && next.children ? next.children[0] : null,
+    );
+    setSelectedGroup(null);
+  };
+
   return (
     <SubPageWrapper>
+      {process.env.NODE_ENV === "development" && (
+        <div className="flex gap-2 px-4 py-2 bg-yellow-100 border-b border-yellow-300 text-sm font-medium">
+          <span className="text-yellow-700 mr-1">DEV:</span>
+          {(
+            [
+              { label: "Kind", profile: fakeChild1 },
+              { label: "Elternteil", profile: fakeParentProfile },
+              { label: "Trainer", profile: fakeTrainer },
+            ] as const
+          ).map(({ label, profile: p }) => (
+            <button
+              key={label}
+              onClick={() => switchDevProfile(p)}
+              className={`px-3 py-0.5 rounded border ${
+                profile.role === p.role
+                  ? "bg-yellow-400 border-yellow-500 text-yellow-900"
+                  : "bg-white border-yellow-300 text-yellow-800 hover:bg-yellow-50"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card>
