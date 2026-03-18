@@ -13,7 +13,6 @@ export interface UserProfile {
   userId: number;
   displayName: string;
   loginName: string;
-  password: string;
   imagePath?: string;
   club?: Club;
   role: Role;

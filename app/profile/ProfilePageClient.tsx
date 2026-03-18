@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -30,6 +30,10 @@ export default function ProfilePageClient({
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     null,
   );
+
+  useEffect(() => {
+    setSelectedGroup(null);
+  }, [selectedChild]);
 
   const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 

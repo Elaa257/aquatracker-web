@@ -1,3 +1,8 @@
+// "use server" is required here so that process.env.USE_FAKE_API is evaluated
+// on the server. Without it, client components would see undefined for this
+// env var (Next.js only exposes NEXT_PUBLIC_* vars to the client bundle).
+"use server";
+
 import * as FakeApi from "./FakeApi";
 import * as Api from "./api";
 

@@ -17,6 +17,7 @@ export const ParentProfileCard = ({
   const handleChildChange = (index: number) => {
     const child = profile.children ? profile.children[index] : null;
     if (child && onChildSelect) onChildSelect(child);
+    setSelectedGroupId(null);
   };
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
