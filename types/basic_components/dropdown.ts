@@ -1,6 +1,8 @@
+import { ReactElement } from "react";
+
 export interface DropdownProps {
-  title: string;
-  values: string[];
+  title: ReactElement | string;
+  values: (ReactElement | string)[];
   openToRight?: boolean;
   onSelect: (i: number) => void;
 }
