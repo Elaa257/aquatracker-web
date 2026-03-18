@@ -2,12 +2,12 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full px-6 py-4 bg-white text-gray-500 flex items-center justify-center">
-      <Link className="hover:underline" href="">
+    <footer className="w-full px-6 py-4 bg-white text-gray-500 flex items-center justify-center z-30">
+      <Link className="hover:underline" href="/privacy">
         Datenschutz
       </Link>
       <span className="mx-2">|</span>
-      <Link className="hover:underline" href="">
+      <Link className="hover:underline" href="/impressum">
         Impressum
       </Link>
 
