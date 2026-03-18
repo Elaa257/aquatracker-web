@@ -22,7 +22,7 @@ export const ChildProfileCard = ({
       <TextInput
         type={TextInputType.TEXT}
         title="Verein"
-        value={profile.groups[0].club.name}
+        value={profile.club?.name ?? ""}
         readOnly
         disabled
       />
