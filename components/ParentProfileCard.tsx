@@ -1,5 +1,4 @@
 import Dropdown from "@/components/basic/dropdown";
-import { useState } from "react";
 import { TextInputType } from "@/types/basic_components/text_input";
 import TextInput from "@/components/basic/text_input";
 import { ParentProfileCardProps } from "@/types/components/card_props";
@@ -9,6 +8,7 @@ export const ParentProfileCard = ({
   onTrainingsGroupSelect,
   selectedChild,
   onChildSelect,
+  selectedGroup,
 }: ParentProfileCardProps) => {
   const options = profile.children
     ? profile.children.map((child) => `${child.displayName}`)
@@ -17,20 +17,14 @@ export const ParentProfileCard = ({
   const handleChildChange = (index: number) => {
     const child = profile.children ? profile.children[index] : null;
     if (child && onChildSelect) onChildSelect(child);
-    setSelectedGroupId(null);
+    onTrainingsGroupSelect(null);
   };
 
-  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const handleGroupChange = (index: number) => {
     if (!selectedChild || !selectedChild.groups) return;
     const group = selectedChild.groups[index];
-    setSelectedGroupId(group.id);
     onTrainingsGroupSelect(group);
   };
-
-  const selectedGroup = selectedChild?.groups.find(
-    (g) => g.id === selectedGroupId,
-  );
 
   return (
     <div>
