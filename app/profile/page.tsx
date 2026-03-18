@@ -1,4 +1,4 @@
-import { getCurrentUserProfile } from "@/app/api/FakeApi";
+import { getCurrentUserProfile } from "@/app/api";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
 
