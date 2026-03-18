@@ -43,7 +43,11 @@ const fakeChecklist2: CheckList = {
   groupId: 1,
   name: "Trainingsregeln",
   elements: [
-    { id: 5, checkListElementId: 5, text: "Pünktlich am Beckenrand erscheinen" },
+    {
+      id: 5,
+      checkListElementId: 5,
+      text: "Pünktlich am Beckenrand erscheinen",
+    },
     { id: 6, checkListElementId: 6, text: "Auf den Trainer hören" },
     { id: 7, checkListElementId: 7, text: "Keine Handys am Beckenrand" },
     { id: 8, checkListElementId: 8, text: "Duschen vor dem Einstieg" },

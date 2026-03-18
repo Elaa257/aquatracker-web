@@ -32,7 +32,9 @@ export const TrainerProfileCard = ({
       if (onChildSelect) onChildSelect(null);
       return;
     }
-    const child = selectedGroup?.members ? selectedGroup?.members[index - 1] : null;
+    const child = selectedGroup?.members
+      ? selectedGroup?.members[index - 1]
+      : null;
     if (child && onChildSelect) onChildSelect(child);
   };
 
