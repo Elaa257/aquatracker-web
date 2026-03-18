@@ -7,7 +7,7 @@ export const TrainingInfo = ({
   isTrainer,
 }: {
   group: TrainingGroup;
-  isTrainer: boolean | undefined;
+  isTrainer?: boolean;
 }) => {
   return (
     <div className="flex flex-col gap-3">

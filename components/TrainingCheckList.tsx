@@ -6,7 +6,7 @@ export const TrainingCheckList = ({
   isTrainer,
 }: {
   group: TrainingGroup;
-  isTrainer: boolean | undefined;
+  isTrainer?: boolean;
 }) => {
   return (
     <div className="space-y-3">

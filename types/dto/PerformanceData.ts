@@ -27,5 +27,5 @@ export interface Competition {
 }
 
 export type PerformanceWithMember = PerformanceData & {
-  memberName?: string | undefined;
+  memberName?: string;
 };
