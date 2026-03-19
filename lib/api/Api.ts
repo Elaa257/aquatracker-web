@@ -45,7 +45,10 @@ export class Api implements IApi {
     throw new Error("Not implemented");
   }
 
-  async updateProfile(_profile: ProfileType, _currentPassword?: string): Promise<ProfileType | undefined> {
+  async updateProfile(
+    _profile: ProfileType,
+    _currentPassword?: string,
+  ): Promise<ProfileType | undefined> {
     throw new Error("Not implemented");
   }
 
@@ -82,7 +85,10 @@ export class Api implements IApi {
     return authApiClient(`/groups/${groupId}/performances`, { method: "GET" });
   }
 
-  async addPerformanceToTraining(trainingId: number, data: AddPerformanceInput): Promise<PerformanceData> {
+  async addPerformanceToTraining(
+    trainingId: number,
+    data: AddPerformanceInput,
+  ): Promise<PerformanceData> {
     return authApiClient(`/trainings/${trainingId}/performances`, {
       method: "POST",
       body: JSON.stringify(data),

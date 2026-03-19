@@ -37,7 +37,9 @@ function buildToken(profile: ProfileType): string {
       role: profile.role,
       exp: 9999999999,
     }),
-  ).toString("base64").replace(/=/g, "");
+  )
+    .toString("base64")
+    .replace(/=/g, "");
   return `eyJhbGciOiJub25lIn0.${payload}.fake`;
 }
 
@@ -106,9 +108,13 @@ export class FakeApi implements IApi {
     return URL.createObjectURL(file);
   }
 
-  async updateProfile(updatedProfile: ProfileType): Promise<ProfileType | undefined> {
+  async updateProfile(
+    updatedProfile: ProfileType,
+  ): Promise<ProfileType | undefined> {
     await delay(500);
-    const index = this.allProfiles.findIndex((p) => p.userId === updatedProfile.userId);
+    const index = this.allProfiles.findIndex(
+      (p) => p.userId === updatedProfile.userId,
+    );
     if (index === -1) return undefined;
     this.allProfiles[index] = { ...this.allProfiles[index], ...updatedProfile };
     return this.allProfiles[index];
@@ -162,7 +168,10 @@ export class FakeApi implements IApi {
     return this.allPerformances.filter((p) => memberIds.includes(p.childId));
   }
 
-  async addPerformanceToTraining(trainingId: number, data: AddPerformanceInput): Promise<PerformanceData> {
+  async addPerformanceToTraining(
+    trainingId: number,
+    data: AddPerformanceInput,
+  ): Promise<PerformanceData> {
     await delay(300);
     const newPerformance: PerformanceData = {
       id: Date.now(),

@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -26,22 +26,10 @@ export default function ProfilePageClient({
       : null,
   );
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    currentProfile.role === Role.trainer && currentProfile.groups ? currentProfile.groups[0] : null,
+    currentProfile.role === Role.trainer && currentProfile.groups
+      ? currentProfile.groups[0]
+      : null,
   );
-
-  useEffect(() => {
-    setProfile(currentProfile);
-    setSelectedChild(
-      currentProfile.role === Role.parent && currentProfile.children
-        ? currentProfile.children[0]
-        : null,
-    );
-    setSelectedGroup(
-      currentProfile.role === Role.trainer && currentProfile.groups
-        ? currentProfile.groups[0]
-        : null,
-    );
-  }, [currentProfile]);
 
   // For parents: reset selected group when child changes (groups belong to the child).
   // For trainers: keep the group when selecting a member.

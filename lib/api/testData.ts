@@ -233,8 +233,8 @@ fakeTrainingGroup2.members = [fakeChild1, fakeChild2];
 fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];
 
 export const loginableFakeUsers = [
-  { login: fakeTrainer.loginName,       role: fakeTrainer.role       },
+  { login: fakeTrainer.loginName, role: fakeTrainer.role },
   { login: fakeParentProfile.loginName, role: fakeParentProfile.role },
-  { login: fakeChild1.loginName,        role: fakeChild1.role        },
-  { login: fakeChild2.loginName,        role: fakeChild2.role        },
+  { login: fakeChild1.loginName, role: fakeChild1.role },
+  { login: fakeChild2.loginName, role: fakeChild2.role },
 ] as const;

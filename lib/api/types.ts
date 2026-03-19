@@ -39,7 +39,10 @@ export interface IApi {
   // Profile
   getCurrentUserProfile(): Promise<ProfileType | undefined>;
   uploadProfileImage(file: File): Promise<string>;
-  updateProfile(profile: ProfileType, currentPassword?: string): Promise<ProfileType | undefined>;
+  updateProfile(
+    profile: ProfileType,
+    currentPassword?: string,
+  ): Promise<ProfileType | undefined>;
   deleteProfile(userId: number): Promise<boolean>;
 
   // Groups
@@ -50,5 +53,8 @@ export interface IApi {
   // Performances
   getChildPerformances(userId: number): Promise<PerformanceData[]>;
   getGroupPerformances(groupId: number): Promise<PerformanceData[]>;
-  addPerformanceToTraining(trainingId: number, data: AddPerformanceInput): Promise<PerformanceData>;
+  addPerformanceToTraining(
+    trainingId: number,
+    data: AddPerformanceInput,
+  ): Promise<PerformanceData>;
 }

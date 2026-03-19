@@ -59,7 +59,10 @@ export async function getCurrentUserProfile() {
   return api.getCurrentUserProfile();
 }
 
-export async function updateProfile(profile: ProfileType, currentPassword?: string) {
+export async function updateProfile(
+  profile: ProfileType,
+  currentPassword?: string,
+) {
   return api.updateProfile(profile, currentPassword);
 }
 

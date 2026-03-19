@@ -9,5 +9,5 @@ export default async function ProfilePage() {
     notFound();
   }
 
-  return <ProfilePageClient currentProfile={profile} />;
+  return <ProfilePageClient key={profile.userId} currentProfile={profile} />;
 }
