@@ -17,27 +17,51 @@ import {
   fakePerformances1,
   fakePerformances2,
 } from "./testData";
+import { getToken } from "@/lib/sessions";
 
 const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
-const payload = Buffer.from(
-  JSON.stringify({
-    loginName: fakeTrainer.loginName,
-    displayName: fakeTrainer.displayName,
-    userId: fakeTrainer.userId,
-    role: fakeTrainer.role,
-    exp: 9999999999,
-  }),
-).toString("base64");
-
-const FAKE_TOKEN = `eyJhbGciOiJub25lIn0.${payload}.fake`;
-
-const fakeAuthUser: AuthUser = {
-  login_name: fakeTrainer.loginName,
-  display_name: fakeTrainer.displayName,
-  userId: fakeTrainer.userId,
-  role: fakeTrainer.role,
+const fakeUserMap: Record<string, ProfileType> = {
+  [fakeTrainer.loginName]: fakeTrainer,
+  [fakeChild1.loginName]: fakeChild1,
+  [fakeChild2.loginName]: fakeChild2,
+  [fakeParentProfile.loginName]: fakeParentProfile,
 };
+
+function buildToken(profile: ProfileType): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      loginName: profile.loginName,
+      displayName: profile.displayName,
+      userId: profile.userId,
+      role: profile.role,
+      exp: 9999999999,
+    }),
+  ).toString("base64");
+  return `eyJhbGciOiJub25lIn0.${payload}.fake`;
+}
+
+function toAuthUser(profile: ProfileType): AuthUser {
+  return {
+    login_name: profile.loginName,
+    display_name: profile.displayName,
+    userId: profile.userId,
+    role: profile.role,
+  };
+}
+
+async function currentProfile(): Promise<ProfileType | null> {
+  const token = await getToken();
+  if (!token) return null;
+  try {
+    const payload = JSON.parse(
+      Buffer.from(token.split(".")[1], "base64").toString(),
+    );
+    return fakeUserMap[payload.loginName] ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export class FakeApi implements IApi {
   private allProfiles: ProfileType[] = [
@@ -56,22 +80,25 @@ export class FakeApi implements IApi {
   // Auth
 
   async register(_data: RegisterInput): Promise<AuthResult> {
-    return { token: FAKE_TOKEN, user: fakeAuthUser };
+    const profile = fakeTrainer;
+    return { token: buildToken(profile), user: toAuthUser(profile) };
   }
 
-  async login(_login_name: string, _password: string): Promise<AuthResult> {
-    return { token: FAKE_TOKEN, user: fakeAuthUser };
+  async login(login_name: string, _password: string): Promise<AuthResult> {
+    const profile = fakeUserMap[login_name] ?? fakeTrainer;
+    return { token: buildToken(profile), user: toAuthUser(profile) };
   }
 
   async getCurrentUser(): Promise<AuthUser | null> {
-    return fakeAuthUser;
+    const profile = await currentProfile();
+    return profile ? toAuthUser(profile) : null;
   }
 
   // Profile
 
   async getCurrentUserProfile(): Promise<ProfileType | undefined> {
     await delay(300);
-    return fakeTrainer;
+    return (await currentProfile()) ?? undefined;
   }
 
   async uploadProfileImage(file: File): Promise<string> {

@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -13,11 +13,6 @@ import { getCurrentUserProfile } from "@/lib/actions";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
-import {
-  fakeChild1,
-  fakeParentProfile,
-  fakeTrainer,
-} from "@/app/api/testData";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -25,16 +20,28 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
-    profile.role === Role.parent && profile.children
-      ? profile.children[0]
+    currentProfile.role === Role.parent && currentProfile.children
+      ? currentProfile.children[0]
       : null,
   );
-
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
+    currentProfile.role === Role.trainer && currentProfile.groups ? currentProfile.groups[0] : null,
   );
+
+  useEffect(() => {
+    setProfile(currentProfile);
+    setSelectedChild(
+      currentProfile.role === Role.parent && currentProfile.children
+        ? currentProfile.children[0]
+        : null,
+    );
+    setSelectedGroup(
+      currentProfile.role === Role.trainer && currentProfile.groups
+        ? currentProfile.groups[0]
+        : null,
+    );
+  }, [currentProfile]);
 
   // For parents: reset selected group when child changes (groups belong to the child).
   // For trainers: keep the group when selecting a member.
@@ -56,40 +63,8 @@ export default function ProfilePageClient({
     setConfirmDeleteOpen(true);
   };
 
-  const switchDevProfile = (next: ProfileType) => {
-    setProfile(next);
-    setSelectedChild(
-      next.role === Role.parent && next.children ? next.children[0] : null,
-    );
-    setSelectedGroup(null);
-  };
-
   return (
     <SubPageWrapper>
-      {process.env.NODE_ENV === "development" && (
-        <div className="flex gap-2 px-4 py-2 bg-yellow-100 border-b border-yellow-300 text-sm font-medium">
-          <span className="text-yellow-700 mr-1">DEV:</span>
-          {(
-            [
-              { label: "Kind", profile: fakeChild1 },
-              { label: "Elternteil", profile: fakeParentProfile },
-              { label: "Trainer", profile: fakeTrainer },
-            ] as const
-          ).map(({ label, profile: p }) => (
-            <button
-              key={label}
-              onClick={() => switchDevProfile(p)}
-              className={`px-3 py-0.5 rounded border ${
-                profile.role === p.role
-                  ? "bg-yellow-400 border-yellow-500 text-yellow-900"
-                  : "bg-white border-yellow-300 text-yellow-800 hover:bg-yellow-50"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
       <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card>
