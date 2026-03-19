@@ -137,29 +137,13 @@ export const fakeTrainingGoals2: TrainingGoal[] = [
 ];
 
 export const fakeTrainings1: Training[] = [
-  {
-    id: 1,
-    group: fakeTrainingGroup1,
-    date: "24.02.2026",
-  },
-  {
-    id: 2,
-    group: fakeTrainingGroup1,
-    date: "25.02.2026",
-  },
+  { id: 1, group: fakeTrainingGroup1, date: "24.02.2026" },
+  { id: 2, group: fakeTrainingGroup1, date: "25.02.2026" },
 ];
 
 export const fakeTrainings2: Training[] = [
-  {
-    id: 1,
-    group: fakeTrainingGroup2,
-    date: "24.02.2026",
-  },
-  {
-    id: 2,
-    group: fakeTrainingGroup2,
-    date: "25.02.2026",
-  },
+  { id: 1, group: fakeTrainingGroup2, date: "24.02.2026" },
+  { id: 2, group: fakeTrainingGroup2, date: "25.02.2026" },
 ];
 
 export const fakePerformances1: PerformanceData[] = [
@@ -246,5 +230,4 @@ export const fakeParentProfile: ParentProfile = {
 
 fakeTrainingGroup1.members = [fakeChild1];
 fakeTrainingGroup2.members = [fakeChild1, fakeChild2];
-
 fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];

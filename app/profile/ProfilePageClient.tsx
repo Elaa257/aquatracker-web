@@ -9,7 +9,7 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
-import { getCurrentUserProfile } from "@/app/api";
+import { getCurrentUserProfile } from "@/lib/actions";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";

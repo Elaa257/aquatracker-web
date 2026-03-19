@@ -1,7 +1,7 @@
 import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
 import { useState } from "react";
-import { deleteProfile, getCurrentUserProfile } from "@/app/api";
+import { deleteProfile, getCurrentUserProfile } from "@/lib/actions";
 import { ParentProfile, Role } from "@/types/dto/UserProfile";
 import { DeleteProfileModalProps } from "@/types/components/profile_modal";
 
