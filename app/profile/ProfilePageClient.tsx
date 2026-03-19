@@ -67,13 +67,15 @@ export default function ProfilePageClient({
           {selectedGroup && (
             <Card>
               {profile.role === Role.child ? (
-                <div className="flex flex-col gap-3">
-                  <TrainingInfo group={selectedGroup} isTrainer={false} />
-                </div>
+                <TrainingInfo group={selectedGroup} isTrainer={false} />
               ) : profile.role === Role.parent && selectedChild ? (
                 <TrainingInfo group={selectedGroup} isTrainer={false} />
               ) : profile.role === Role.trainer ? (
-                <TrainingInfo group={selectedGroup} isTrainer={true} />
+                <TrainingInfo
+                  group={selectedGroup}
+                  isTrainer={true}
+                  onGroupUpdate={setSelectedGroup}
+                />
               ) : null}
             </Card>
           )}
