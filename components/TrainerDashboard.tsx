@@ -36,6 +36,7 @@ export const TrainerDashboard = ({
                   <TimeTable
                     data={selectedChild.trainingData}
                     isTrainer={true}
+                    memberName={selectedChild.displayName}
                   />
                 ) : (
                   <p className="mt-4">Keine Trainingsdaten vorhanden</p>
@@ -48,6 +49,7 @@ export const TrainerDashboard = ({
                   <TimeTable
                     data={selectedChild.competitionData}
                     isTrainer={true}
+                    memberName={selectedChild.displayName}
                   />
                 ) : (
                   <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
@@ -66,6 +68,7 @@ export const TrainerDashboard = ({
                     data={allTrainingData}
                     showName={true}
                     isTrainer={true}
+                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
                   />
                 ) : (
                   <p className="mt-4">Keine Trainingsdaten vorhanden</p>
@@ -79,6 +82,7 @@ export const TrainerDashboard = ({
                     data={allCompetitionData}
                     showName={true}
                     isTrainer={true}
+                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
                   />
                 ) : (
                   <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
