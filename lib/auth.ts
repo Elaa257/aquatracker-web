@@ -1,7 +1,7 @@
 "use server";
 
 import { NextResponse } from "next/server";
-import { apiClient } from "./actions";
+import { apiClient } from "@/lib/api/client";
 import { clearSession, getToken } from "./sessions";
 
 export const protect = async () => {
@@ -17,6 +17,10 @@ export const protect = async () => {
   if (decoded.exp < currentTime) {
     await clearSession();
     throw new Error("Session expired");
+  }
+
+  if (process.env.USE_FAKE_API === "true") {
+    return NextResponse.next();
   }
 
   try {

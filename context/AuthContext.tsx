@@ -103,6 +103,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           login_name: decoded.loginName,
           display_name: decoded.displayName,
           userId: decoded.userId,
+          role: decoded.role,
         });
         setIsSignedIn(true);
       }

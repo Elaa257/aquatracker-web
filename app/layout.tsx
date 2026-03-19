@@ -4,6 +4,9 @@ import "./global.css";
 import { AuthProvider } from "@/context/AuthContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { ModalProvider } from "@/components/layout/ModalContext";
+import { Toaster } from "sonner";
+import FakeApiBanner from "@/components/FakeApiBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,14 +33,18 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Toaster richColors position="top-right" />
         <AuthProvider>
-          <div className="min-h-screen flex flex-col">
-            <Header />
+          <ModalProvider>
+            <div className="min-h-screen flex flex-col">
+              <FakeApiBanner />
+              <Header />
 
-            <main className="flex-1">{children}</main>
+              <main className="flex-1">{children}</main>
 
-            <Footer />
-          </div>
+              <Footer />
+            </div>
+          </ModalProvider>
         </AuthProvider>
       </body>
     </html>

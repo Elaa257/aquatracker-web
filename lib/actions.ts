@@ -1,57 +1,30 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { clearSession, getToken } from "./sessions";
+import { clearSession } from "./sessions";
+import { api } from "@/lib/api";
+import type { RegisterInput } from "@/lib/api";
+import type { ProfileType } from "@/types/dto/UserProfile";
 
-export async function apiClient(endpoint: string, options: RequestInit) {
-  const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
-  const res = await fetch(`${url}${endpoint}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
+async function setSessionCookies(token: string) {
+  const cookieStore = await cookies();
+  cookieStore.set("session", token, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
   });
-
-  if (!res.ok) {
-    const errorData = await res.json();
-    throw new Error(errorData.error || "API request failed");
-  }
-
-  return res.json();
+  cookieStore.set("client", token, {
+    httpOnly: false,
+    secure: false,
+    sameSite: "lax",
+  });
 }
 
-export async function registerUser(data: {
-  login_name: string;
-  display_name: string;
-  password: string;
-  role: string;
-  hasAccepted: boolean;
-}) {
+export async function registerUser(data: RegisterInput) {
   try {
-    const response = await apiClient(`/auth/register/${data.role}`, {
-      method: "POST",
-      body: JSON.stringify({
-        login_name: data.login_name,
-        display_name: data.display_name,
-        password: data.password,
-        hasAccepted: data.hasAccepted,
-      }),
-    });
-
-    const cookieStore = await cookies();
-    cookieStore.set("session", response.token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-    });
-
-    cookieStore.set("client", response.token, {
-      httpOnly: false,
-      secure: false,
-      sameSite: "lax",
-    });
-    return response.user;
+    const { token, user } = await api.register(data);
+    await setSessionCookies(token);
+    return user;
   } catch (error) {
     console.error("Registration error:", error);
     throw error;
@@ -60,25 +33,9 @@ export async function registerUser(data: {
 
 export async function loginUser(login_name: string, password: string) {
   try {
-    const response = await apiClient("/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ login_name, password }),
-    });
-
-    const cookieStore = await cookies();
-    cookieStore.set("session", response.token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-    });
-
-    cookieStore.set("client", response.token, {
-      httpOnly: false,
-      secure: false,
-      sameSite: "lax",
-    });
-
-    return response.user;
+    const { token, user } = await api.login(login_name, password);
+    await setSessionCookies(token);
+    return user;
   } catch (error) {
     console.error("Login error:", error);
     throw error;
@@ -94,25 +51,25 @@ export async function logoutUser() {
   }
 }
 
-export async function loginAction(formData: FormData) {
-  const data = {
-    login_name: formData.get("loginName") as string,
-    password: formData.get("password") as string,
-  };
-
-  return await loginUser(data.login_name, data.password);
+export async function getCurrentUser() {
+  return api.getCurrentUser();
 }
 
-export async function getCurrentUser() {
-  try {
-    return await apiClient("/auth/profile", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${await getToken()}`,
-      },
-    });
-  } catch (error) {
-    console.error("Get current user error:", error);
-    return null;
-  }
+export async function getCurrentUserProfile() {
+  return api.getCurrentUserProfile();
+}
+
+export async function updateProfile(
+  profile: ProfileType,
+  currentPassword?: string,
+) {
+  return api.updateProfile(profile, currentPassword);
+}
+
+export async function uploadProfileImage(file: File) {
+  return api.uploadProfileImage(file);
+}
+
+export async function deleteProfile(userId: number) {
+  return api.deleteProfile(userId);
 }

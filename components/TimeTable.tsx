@@ -1,0 +1,141 @@
+"use client";
+
+import { useState } from "react";
+import {
+  PerformanceData,
+  PerformanceWithMember,
+} from "@/types/dto/PerformanceData";
+import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import Modal from "@/components/basic/modal";
+import { ColorVariant } from "@/types/theme/color_variants";
+import Table from "@/components/basic/table";
+import { formatMilliseconds } from "@/app/util/formatMiliseconds";
+import Button from "@/components/basic/button";
+import { PlusIcon } from "@heroicons/react/20/solid";
+import { AddPerformanceModal } from "@/components/AddPerformanceModal";
+import { toast } from "sonner";
+
+export const TimeTable = ({
+  data,
+  showName,
+  isTrainer,
+  addDisabledReason,
+  memberName,
+}: {
+  data: PerformanceWithMember[];
+  showName?: boolean;
+  isTrainer?: boolean;
+  addDisabledReason?: string;
+  memberName?: string;
+}) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
+
+  const allData = [...data, ...localEntries];
+
+  const openModal = (row: PerformanceData) => {
+    setSelectedRow(row);
+    setIsModalOpen(true);
+  };
+
+  const handleAddClick = () => {
+    if (addDisabledReason) {
+      toast.warning(addDisabledReason);
+      return;
+    }
+    setIsAddModalOpen(true);
+  };
+
+  const columns = [
+    ...(showName ? [{ title: "Name" }] : []),
+    { title: "Datum" },
+    { title: "Schwimmstil" },
+    { title: "Distanz" },
+    { title: "Zeit (min:sec.ms)" },
+    { title: "Feedback", screenReaderOnly: true },
+  ];
+
+  const tableData = allData.map((row) => [
+    ...(showName ? [row.memberName] : []),
+    row.training?.date ?? row.competition?.date,
+    row.swimStyle,
+    `${row.distanceM} m`,
+    formatMilliseconds(row.timeMS),
+    <span
+      key={row.id}
+      className="text-primary cursor-pointer hover:underline"
+      onClick={() => openModal(row)}
+    >
+      Feedback anzeigen
+    </span>,
+  ]);
+
+  return (
+    <div>
+      <Table
+        title=""
+        columns={columns}
+        data={tableData}
+        resultsPerPage={10}
+        bottomTrailing={
+          isTrainer ? (
+            <Button
+              colorVariant={ColorVariant.DEFAULT}
+              isIconButton
+              onClick={handleAddClick}
+            >
+              <PlusIcon className="size-6" />
+            </Button>
+          ) : undefined
+        }
+      />
+
+      {isAddModalOpen && (
+        <AddPerformanceModal
+          open={isAddModalOpen}
+          setOpen={setIsAddModalOpen}
+          onAdd={(formData) => {
+            // TODO: connect to backend
+            const newEntry: PerformanceWithMember = {
+              id: Date.now(),
+              childId: 0,
+              training: {
+                id: 0,
+                group: {} as TrainingGroup,
+                date: formData.date,
+              },
+              competition: undefined,
+              swimStyle: formData.swimStyle,
+              distanceM: formData.distanceM,
+              timeMS: formData.timeMS,
+              feedback: formData.feedback,
+              memberName,
+            };
+            setLocalEntries((prev) => [...prev, newEntry]);
+            setIsAddModalOpen(false);
+          }}
+        />
+      )}
+
+      {isModalOpen && selectedRow && (
+        <Modal
+          open={isModalOpen}
+          setOpen={setIsModalOpen}
+          title={`Feedback vom ${selectedRow.training?.date ?? selectedRow.competition?.date}`}
+          colorVariant={ColorVariant.DEFAULT}
+          customButtons={[
+            {
+              label: "Zurück",
+              hasVariantColor: true,
+              onClick: () => setIsModalOpen(false),
+            },
+          ]}
+        >
+          <p>{selectedRow.feedback}</p>
+        </Modal>
+      )}
+    </div>
+  );
+};

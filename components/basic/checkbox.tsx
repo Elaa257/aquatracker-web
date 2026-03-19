@@ -12,14 +12,11 @@ export default function Checkbox(props: CheckboxProps) {
   return (
     <div className="group grid size-4 grid-cols-1">
       <input
-        id="offers"
-        name="offers"
         type="checkbox"
         checked={checked}
         disabled={disabled}
         onChange={() => props.onChange?.(!checked)}
-        aria-describedby="offers-description"
-        className={`${color.checkedBg} ${color.checkedBorder} ${color.focusVisibleOutline} ${showOnly ? "cursor-default" : "cursor-pointer"} disabled:cursor-not-allowed bg-card col-start-1 row-start-1 appearance-none rounded-sm border border-card-alt focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-gray-300 disabled:bg-surface dark:border-white/10 dark:disabled:border-white/5 forced-colors:appearance-auto`}
+        className={`${color.checkedBg} ${color.checkedBorder} ${color.focusVisibleOutline} ${showOnly ? "cursor-default pointer-events-none" : "cursor-pointer"} disabled:cursor-not-allowed bg-card col-start-1 row-start-1 appearance-none rounded-sm border border-card-alt focus-visible:outline-2 focus-visible:outline-offset-2 disabled:border-gray-300 disabled:bg-surface dark:border-white/10 dark:disabled:border-white/5 forced-colors:appearance-auto`}
       />
       <svg
         fill="none"

@@ -1,7 +1,13 @@
-export default async function Profile() {
-  return (
-    <div className="flex h-screen items-center justify-center bg-green-50">
-      <h1 className="text-3xl font-bold text-gray-800">Profile Page</h1>
-    </div>
-  );
+import { api } from "@/lib/api";
+import ProfilePageClient from "./ProfilePageClient";
+import { notFound } from "next/navigation";
+
+export default async function ProfilePage() {
+  const profile = await api.getCurrentUserProfile();
+
+  if (!profile) {
+    notFound();
+  }
+
+  return <ProfilePageClient key={profile.userId} currentProfile={profile} />;
 }

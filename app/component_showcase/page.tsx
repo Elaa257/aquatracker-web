@@ -7,6 +7,7 @@ import DateInput from "@/components/basic/date_input";
 import DatePicker from "@/components/basic/datepicker";
 import Dropdown from "@/components/basic/dropdown";
 import Modal from "@/components/basic/modal";
+import MultiSelect from "@/components/basic/multi_select";
 import Pagination from "@/components/basic/pagination";
 import TabBar from "@/components/basic/tab_bar";
 import Table from "@/components/basic/table";
@@ -117,6 +118,14 @@ export default function Test() {
     },
   ];
 
+  const keineAuswahl = (
+    <span className="text-nowrap">
+      ------- keine Auswahl festgelegt -------
+    </span>
+  );
+
+  const [selectedFruits, setSelectedFruits] = useState<number[]>([]);
+
   return (
     <>
       <div className="w-full flex justify-center py-20">
@@ -128,8 +137,18 @@ export default function Test() {
             <br />
             <Dropdown
               title="Dropdown"
-              values={["Apfel", "Banane", "Mango"]}
+              values={[keineAuswahl, "Apfel", "Banane", "Mango"]}
               onSelect={console.log}
+            />
+          </div>
+          <hr />
+          <div>
+            <h2 className="text-xl">Multi Select:</h2>
+            <br />
+            <MultiSelect
+              values={["Apfel", "Banane", "Mango", "Orange"]}
+              selected={selectedFruits}
+              onSelect={setSelectedFruits}
             />
           </div>
           <hr />

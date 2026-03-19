@@ -4,14 +4,17 @@ import Link from "next/link";
 import { MoonIcon } from "@heroicons/react/16/solid";
 import { useAuth } from "@/hooks/useAuth";
 import Image from "next/image";
+import { Role } from "@/types/dto/UserProfile";
+import { CogIcon } from "@heroicons/react/20/solid";
+import { useModal } from "@/components/layout/ModalContext";
 
 export default function Header() {
-  const { isSignedIn, logout } = useAuth();
+  const { isSignedIn, logout, user } = useAuth();
+
+  const { setIsEditProfileOpen } = useModal();
 
   return (
-    <header className="w-full px-6 py-5 bg-primary text-white flex items-center justify-center">
-      {/*<h1 className="text-2xl font-semibold">Aqua Tracker</h1>*/}
-
+    <header className="w-full px-6 py-5 bg-primary text-on-color-variant flex items-center justify-center">
       <div className="flex justify-center items-center">
         <Image
           src={"/AquaTracker-Lettering.svg"}
@@ -24,23 +27,33 @@ export default function Header() {
       <div className="flex items-center gap-2 ml-auto">
         <button
           onClick={() => console.log("clicked darkmode/lightmode")}
-          className="p-2 rounded hover:bg-gray-200 mx-3"
+          className="p-2 rounded mx-3"
           title="Light mode / dark mode"
         >
           <MoonIcon className="h-6 w-6" />
         </button>
 
+        {isSignedIn && user?.role !== Role.child && (
+          <button
+            onClick={() => setIsEditProfileOpen(true)}
+            className="p-2 rounded"
+            title="Einstellungen"
+          >
+            <CogIcon className="h-6 w-6" />
+          </button>
+        )}
+
         {isSignedIn ? (
           <button
             onClick={logout}
-            className="bg-secondary text-white rounded hover:underline transition"
+            className="rounded hover:underline transition"
           >
             Abmelden
           </button>
         ) : (
           <Link
             href="/login"
-            className="bg-secondary text-white rounded hover:underline transition"
+            className="bg-secondary rounded hover:underline transition"
           >
             Anmelden
           </Link>
