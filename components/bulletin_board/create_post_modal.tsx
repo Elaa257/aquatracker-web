@@ -55,7 +55,21 @@ export default function CreatePostModal(props: CreatePostModalProps) {
       icon={PlusCircleIcon}
       colorVariant={ColorVariant.DEFAULT}
       submitText="Erstellen"
-      onSubmit={() => {}} // TODO: Actually post the post
+      onSubmit={() => {
+        props.onSubmitPost?.(
+          pollTitle,
+          pollText,
+          hasPoll
+            ? {
+                title: pollTitle,
+                multiChoice: pollMultiChoice,
+                options: pollOptionValues
+                  .filter(Boolean)
+                  .map((t) => ({ text: t, votedBy: [] })),
+              }
+            : undefined,
+        );
+      }}
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
         <TextInput

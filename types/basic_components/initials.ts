@@ -1,3 +1,3 @@
 export interface InitialsProps {
-    displayName: string;
+  displayName: string;
 }

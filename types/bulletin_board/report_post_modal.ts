@@ -4,4 +4,5 @@ export interface ReportPostModalProps {
   post: Post;
   open: boolean;
   setOpen: (value: boolean) => void;
+  onReport?: () => void;
 }

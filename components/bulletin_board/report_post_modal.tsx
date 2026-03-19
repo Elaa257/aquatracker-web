@@ -14,7 +14,7 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       icon={ExclamationTriangleIcon}
       colorVariant={ColorVariant.WARNING}
       submitText="Melden"
-      onSubmit={() => {}} // TODO: actually report the post
+      onSubmit={() => props.onReport?.()}
     >
       <Post
         title={props.post.title}

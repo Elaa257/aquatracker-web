@@ -24,7 +24,16 @@ export default function Header() {
         />
       </div>
 
-      <div className="flex items-center gap-2 ml-auto">
+      <div className="flex items-center gap-4 ml-auto">
+        {isSignedIn && user?.role !== Role.child && (
+          <Link
+            href="/bulletin-board"
+            className="text-sm hover:underline transition"
+          >
+            Schwarzes Brett
+          </Link>
+        )}
+
         <button
           onClick={() => console.log("clicked darkmode/lightmode")}
           className="p-2 rounded mx-3"

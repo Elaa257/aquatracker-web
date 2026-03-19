@@ -232,6 +232,88 @@ fakeTrainingGroup1.members = [fakeChild1];
 fakeTrainingGroup2.members = [fakeChild1, fakeChild2];
 fakeTrainer.groups = [fakeTrainingGroup1, fakeTrainingGroup2];
 
+export const fakeVerbandPosts = [
+  {
+    id: 1,
+    title: "Training fällt am 7.3 aus",
+    content:
+      "Krankheitsbedingt kein Training für alle Gruppen am 7.3.2026!!!! Wir holen es dafür in drei wochen nach.",
+    createdBy: fakeTrainer.displayName,
+  },
+  {
+    id: 2,
+    title: "Training fällt am 8.3 aus",
+    content:
+      "Krankheitsbedingt kein Training für alle Gruppen am 8.3.2026!!!! Wir holen es dafür in drei wochen nach.",
+    createdBy: fakeTrainer.displayName,
+  },
+  {
+    id: 3,
+    title: "Training fällt am 9.3 aus",
+    content:
+      "Krankheitsbedingt kein Training für alle Gruppen am 9.3.2026!!!! Wir holen es dafür in drei wochen nach.",
+    createdBy: fakeTrainer.displayName,
+  },
+];
+
+export const fakeVereinPosts = [
+  {
+    id: 4,
+    title: "Wer bringt welchen kuchen mit zum abschluss von PM?",
+    content: "Ich Bringe russischen zupfkuchen mit was würde ihr mitbringen?",
+    createdBy: fakeTrainer.displayName,
+    poll: {
+      title: "Kuchenwahl",
+      multiChoice: false,
+      options: [
+        { text: "Käsekuchen", votedBy: ["a", "b", "c", "d"] },
+        { text: "Apfelkuchen", votedBy: ["e"] },
+        { text: "Pflaumenkuchen", votedBy: [] },
+      ],
+    },
+  },
+  {
+    id: 5,
+    title: "Vereinsausflug im Sommer",
+    content:
+      "Wir planen einen Vereinsausflug im Juli. Wer hat Interesse? Bitte meldet euch bis Ende April.",
+    createdBy: fakeTrainer.displayName,
+  },
+];
+
+export const fakeGruppePosts: Record<
+  number,
+  { id: number; title: string; content: string; createdBy: string }[]
+> = {
+  [fakeTrainingGroup1.id]: [
+    {
+      id: 6,
+      title: "Trainingsplan nächste Woche",
+      content:
+        "Nächste Woche steht Ausdauertraining auf dem Programm. Bitte rechtzeitig erscheinen.",
+      createdBy: fakeTrainer.displayName,
+    },
+  ],
+  [fakeTrainingGroup2.id]: [
+    {
+      id: 7,
+      title: "Elternabend",
+      content:
+        "Am 25.3.2026 findet ein Elternabend statt. Bitte alle Eltern erscheinen.",
+      createdBy: fakeTrainer.displayName,
+    },
+  ],
+};
+
+export const fakeReportedPosts = [
+  {
+    id: 101,
+    title: "Unangemessener Beitrag",
+    content: "Dieser Beitrag enthält unangemessene Inhalte.",
+    createdBy: fakeChild1.displayName,
+  },
+];
+
 export const loginableFakeUsers = [
   { login: fakeTrainer.loginName, role: fakeTrainer.role },
   { login: fakeParentProfile.loginName, role: fakeParentProfile.role },
