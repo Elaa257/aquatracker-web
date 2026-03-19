@@ -1,7 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { ChildProfile } from "@/types/dto/UserProfile";
+import { TrainingGoal } from "@/types/dto/TrainingGoal";
+import { TrainerFeedbackTab } from "@/components/TrainerFeedbackTab";
 
 export const TrainerDashboard = ({
   group,
@@ -10,6 +15,42 @@ export const TrainerDashboard = ({
   group: TrainingGroup;
   selectedChild: ChildProfile | null;
 }) => {
+  // TODO: connect to backend
+  const [localGoalsByChildId, setLocalGoalsByChildId] = useState<
+    Record<number, TrainingGoal[]>
+  >({});
+  const [goalStatusOverrides, setGoalStatusOverrides] = useState<
+    Record<number, boolean>
+  >({});
+
+  const getChildGoals = (child: ChildProfile): TrainingGoal[] => {
+    const staticGoals = child.trainingGoals.map((g) =>
+      goalStatusOverrides[g.id] !== undefined
+        ? { ...g, status: goalStatusOverrides[g.id] }
+        : g,
+    );
+    const localGoals = (localGoalsByChildId[child.userId] ?? []).map((g) =>
+      goalStatusOverrides[g.id] !== undefined
+        ? { ...g, status: goalStatusOverrides[g.id] }
+        : g,
+    );
+    return [...staticGoals, ...localGoals];
+  };
+
+  const handleAddGoal = (goal: TrainingGoal) => {
+    setLocalGoalsByChildId((prev) => ({
+      ...prev,
+      [goal.childId]: [...(prev[goal.childId] ?? []), goal],
+    }));
+  };
+
+  const handleToggleGoal = (goalId: number, currentStatus: boolean) => {
+    setGoalStatusOverrides((prev) => ({
+      ...prev,
+      [goalId]: !currentStatus,
+    }));
+  };
+
   const allTrainingData = group.members.flatMap((member) =>
     member.trainingData.map((data) => ({
       ...data,
@@ -55,6 +96,17 @@ export const TrainerDashboard = ({
                   <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
                 ),
             },
+            {
+              name: "Feedback",
+              content: (
+                <TrainerFeedbackTab
+                  selectedChild={selectedChild}
+                  goals={getChildGoals(selectedChild)}
+                  onAddGoal={handleAddGoal}
+                  onToggleGoal={handleToggleGoal}
+                />
+              ),
+            },
           ]}
         />
       ) : (
@@ -87,6 +139,17 @@ export const TrainerDashboard = ({
                 ) : (
                   <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
                 ),
+            },
+            {
+              name: "Feedback",
+              content: (
+                <TrainerFeedbackTab
+                  selectedChild={null}
+                  goals={[]}
+                  onAddGoal={handleAddGoal}
+                  onToggleGoal={handleToggleGoal}
+                />
+              ),
             },
           ]}
         />
