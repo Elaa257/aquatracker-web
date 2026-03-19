@@ -81,12 +81,14 @@ export class FakeApi implements IApi {
 
   // Auth
 
-  async register(_data: RegisterInput): Promise<AuthResult> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  async register(_: RegisterInput): Promise<AuthResult> {
     const profile = fakeTrainer;
     return { token: buildToken(profile), user: toAuthUser(profile) };
   }
 
-  async login(login_name: string, _password: string): Promise<AuthResult> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  async login(login_name: string, _: string): Promise<AuthResult> {
     const profile = fakeUserMap[login_name] ?? fakeTrainer;
     return { token: buildToken(profile), user: toAuthUser(profile) };
   }

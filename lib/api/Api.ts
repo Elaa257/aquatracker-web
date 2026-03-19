@@ -41,18 +41,22 @@ export class Api implements IApi {
     return authApiClient("/auth/profile", { method: "GET" });
   }
 
-  async uploadProfileImage(_file: File): Promise<string> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  async uploadProfileImage(_: File): Promise<string> {
     throw new Error("Not implemented");
   }
 
   async updateProfile(
-    _profile: ProfileType,
-    _currentPassword?: string,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _: ProfileType,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    __?: string,
   ): Promise<ProfileType | undefined> {
     throw new Error("Not implemented");
   }
 
-  async deleteProfile(_userId: number): Promise<boolean> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  async deleteProfile(_: number): Promise<boolean> {
     throw new Error("Not implemented");
   }
 
