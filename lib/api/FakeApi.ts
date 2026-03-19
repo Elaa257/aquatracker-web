@@ -37,7 +37,7 @@ function buildToken(profile: ProfileType): string {
       role: profile.role,
       exp: 9999999999,
     }),
-  ).toString("base64");
+  ).toString("base64").replace(/=/g, "");
   return `eyJhbGciOiJub25lIn0.${payload}.fake`;
 }
 
