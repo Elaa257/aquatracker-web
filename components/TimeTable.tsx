@@ -5,28 +5,47 @@ import {
   PerformanceData,
   PerformanceWithMember,
 } from "@/types/dto/PerformanceData";
+import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";
 import { formatMilliseconds } from "@/app/util/formatMiliseconds";
 import Button from "@/components/basic/button";
 import { PlusIcon } from "@heroicons/react/20/solid";
+import { AddPerformanceModal } from "@/components/AddPerformanceModal";
+import { toast } from "sonner";
 
 export const TimeTable = ({
   data,
   showName,
   isTrainer,
+  addDisabledReason,
+  memberName,
 }: {
   data: PerformanceWithMember[];
   showName?: boolean;
   isTrainer?: boolean;
+  addDisabledReason?: string;
+  memberName?: string;
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
+
+  const allData = [...data, ...localEntries];
 
   const openModal = (row: PerformanceData) => {
     setSelectedRow(row);
     setIsModalOpen(true);
+  };
+
+  const handleAddClick = () => {
+    if (addDisabledReason) {
+      toast.warning(addDisabledReason);
+      return;
+    }
+    setIsAddModalOpen(true);
   };
 
   const columns = [
@@ -38,7 +57,7 @@ export const TimeTable = ({
     { title: "Feedback", screenReaderOnly: true },
   ];
 
-  const tableData = data.map((row) => [
+  const tableData = allData.map((row) => [
     ...(showName ? [row.memberName] : []),
     row.training?.date ?? row.competition?.date,
     row.swimStyle,
@@ -65,15 +84,40 @@ export const TimeTable = ({
             <Button
               colorVariant={ColorVariant.DEFAULT}
               isIconButton
-              onClick={() => {
-                /*TODO*/
-              }}
+              onClick={handleAddClick}
             >
               <PlusIcon className="size-6" />
             </Button>
           ) : undefined
         }
       />
+
+      {isAddModalOpen && (
+        <AddPerformanceModal
+          open={isAddModalOpen}
+          setOpen={setIsAddModalOpen}
+          onAdd={(formData) => {
+            // TODO: connect to backend
+            const newEntry: PerformanceWithMember = {
+              id: Date.now(),
+              childId: 0,
+              training: {
+                id: 0,
+                group: {} as TrainingGroup,
+                date: formData.date,
+              },
+              competition: undefined,
+              swimStyle: formData.swimStyle,
+              distanceM: formData.distanceM,
+              timeMS: formData.timeMS,
+              feedback: formData.feedback,
+              memberName,
+            };
+            setLocalEntries((prev) => [...prev, newEntry]);
+            setIsAddModalOpen(false);
+          }}
+        />
+      )}
 
       {isModalOpen && selectedRow && (
         <Modal
