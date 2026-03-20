@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PencilIcon } from "@heroicons/react/16/solid";
 import { EditTrainingTimesModal } from "@/components/EditTrainingTimesModal";
+import { editGroup } from "@/lib/actions";
 
 export const TrainingHours = ({
   group,
@@ -16,9 +17,14 @@ export const TrainingHours = ({
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
 
-  const handleSave = (updatedGroup: TrainingGroup) => {
+  const handleSave = async (updatedGroup: TrainingGroup) => {
     // TODO: connect to backend
     onGroupUpdate?.(updatedGroup);
+    await editGroup(
+      updatedGroup.group_id,
+      updatedGroup.name,
+      updatedGroup.times,
+    );
   };
 
   return (

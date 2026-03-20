@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { clearSession, getToken } from "./sessions";
+import { revalidatePath } from "next/cache";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
   const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
@@ -103,9 +104,112 @@ export async function loginAction(formData: FormData) {
   return await loginUser(data.login_name, data.password);
 }
 
+export async function createClub(name: string, email: string, phone: string) {
+  try {
+    const res = await apiClient("/clubs", {
+      method: "POST",
+      body: JSON.stringify({ name, email, phone }),
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+    });
+
+    revalidatePath("/profile");
+    return res;
+  } catch (error) {
+    console.error("Create club error:", error);
+    throw error;
+  }
+}
+
+export async function getClubs() {
+  try {
+    return await apiClient("/clubs", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+    });
+  } catch (error) {
+    console.error("Get clubs error:", error);
+    throw error;
+  }
+}
+
+export async function joinClub(clubId: number) {
+  try {
+    return await apiClient(`/clubs/join`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+      body: JSON.stringify({ clubId }),
+    });
+  } catch (error) {
+    console.error("Join club error:", error);
+    throw error;
+  }
+}
+
+export async function editClub(
+  clubId: number,
+  name: string,
+  email: string,
+  phone: string,
+) {
+  try {
+    const res = await apiClient(`/clubs/${clubId}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+      body: JSON.stringify({ name, email, phone }),
+    });
+    revalidatePath("/profile");
+    return res;
+  } catch (error) {
+    console.error("Edit club error:", error);
+    throw error;
+  }
+}
+
+export async function createGroup(name: string, times: string) {
+  try {
+    const res = await apiClient("/groups", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+      body: JSON.stringify({ name, times }),
+    });
+    revalidatePath("/profile");
+    return res;
+  } catch (error) {
+    console.error("Create group error:", error);
+    throw error;
+  }
+}
+
+export async function editGroup(groupId: number, name: string, times: string) {
+  try {
+    const res = await apiClient(`/groups/${groupId}`, {
+      method: "PUT",
+      headers: {
+        Authorization: `Bearer ${await getToken()}`,
+      },
+      body: JSON.stringify({ name, times }),
+    });
+    revalidatePath("/profile");
+    return res;
+  } catch (error) {
+    console.error("Edit group error:", error);
+    throw error;
+  }
+}
+
 export async function getCurrentUser() {
   try {
-    return await apiClient("/auth/profile", {
+    return await apiClient("/profile", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${await getToken()}`,

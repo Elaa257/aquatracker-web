@@ -13,16 +13,18 @@ import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
-import Button from "@/components/basic/button";
-import { ColorVariant } from "@/types/theme/color_variants";
 import Dropdown from "@/components/basic/dropdown";
+import ClubModal from "@/components/ClubModal";
+import { createClub, createGroup, editClub, getCurrentUser, joinClub } from "@/lib/actions";
+import GroupModal from "@/components/GroupModal";
 export default function ProfilePageClient({
   currentProfile,
+  clubs,
 }: {
   currentProfile: ProfileType;
+  clubs: { name: string; email: string; phone: string; club_id: number }[];
 }) {
   const [profile, setProfile] = useState(currentProfile);
-
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]
@@ -43,6 +45,14 @@ export default function ProfilePageClient({
   };
 
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const [isGroupModalOpen, setGroupModalOpen] = useState(false);
+  const [isClubModalOpen, setIsClubModalOpen] = useState(false);
+  const [groupModalMode, setGroupModalMode] = useState<
+   "create" | "edit"
+  >("create");
+  const [clubModalMode, setClubModalMode] = useState<
+    "join" | "create" | "edit"
+  >("join");
 
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
@@ -53,9 +63,40 @@ export default function ProfilePageClient({
     setConfirmDeleteOpen(true);
   };
 
+  const handleClubSelect = (optionId: number) => {
+    switch (optionId) {
+      case 0:
+        setClubModalMode("join");
+        break;
+      case 1:
+        setClubModalMode("create");
+        break;
+      case 2:
+        setClubModalMode("edit");
+        break;
+      default:
+        break;
+    }
+    setIsClubModalOpen(true);
+  };
+
+  const handleGroupSelect = (optionId: number) => {
+    switch (optionId) {
+      case 0:
+        setGroupModalMode("create");
+        break;
+      case 1:
+        setGroupModalMode("edit");
+        break;
+      default:
+        break;
+    }
+    setGroupModalOpen(true);
+  };
+
   return (
     <SubPageWrapper>
-      <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8 border">
+      <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
         <div className="flex flex-col gap-4">
           <Card>
             <ProfileCard
@@ -85,9 +126,17 @@ export default function ProfilePageClient({
         </div>
 
         <div className="pt-2 flex flex-col gap-2">
-          <div className="flex flex-row gap-4">
-            <Dropdown onSelect={() => { }} title={"Verein"} values={["Beitreten", "Erstellen", "Bearbeiten"]} />
-            <Dropdown onSelect={() => { }} title={"Gruppe"} values={["Erstellen", "Bearbeiten"]} />
+          <div className="flex flex-row gap-4 self-end">
+            <Dropdown
+              onSelect={handleClubSelect}
+              title={"Verein"}
+              values={["Beitreten", "Erstellen", "Bearbeiten"]}
+            />
+            <Dropdown
+              onSelect={handleGroupSelect}
+              title={"Gruppe"}
+              values={["Erstellen", "Bearbeiten"]}
+            />
           </div>
           {profile.role === Role.child ? (
             <ChildDashboard profile={profile} isParent={false} />
@@ -123,6 +172,51 @@ export default function ProfilePageClient({
           )}
         </div>
       </div>
+
+      {isClubModalOpen && (
+        <ClubModal
+          clubsList={clubs}
+          clubData={profile.club}
+          open={isClubModalOpen}
+          setOpen={setIsClubModalOpen}
+          mode={clubModalMode}
+          onCreate={async (name, email, phone) => {
+            const res = await createClub(name, email, phone);
+            await joinClub(res.clubId);
+          }}
+          onJoin={async (clubId) => {
+            await joinClub(clubId);
+            const refreshedProfile = await getCurrentUser();
+            if (refreshedProfile) {
+              setProfile(refreshedProfile);
+            }
+          }}
+          onEdit={async (name, email, phone) => {
+            if (!profile.club) return;
+            await editClub(profile.club.club_id, name, email, phone);
+            const refreshedProfile = await getCurrentUser();
+            if (refreshedProfile) {
+              setProfile(refreshedProfile);
+            }
+          }}
+        />
+      )}
+
+      {isGroupModalOpen && (
+        <GroupModal
+          open={isGroupModalOpen}
+          setOpen={setGroupModalOpen}
+          mode={groupModalMode}
+          groupData={selectedGroup || undefined}
+          onCreate={async (name, times) => {
+            const res = await createGroup(name, times);
+            const refreshedProfile = await getCurrentUser();
+            if (refreshedProfile) {
+              setProfile(refreshedProfile);
+            }
+          }}
+        />
+      )}
 
       {isEditProfileOpen && (
         <EditProfileModal
