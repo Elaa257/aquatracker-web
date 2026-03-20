@@ -13,6 +13,9 @@ import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
+import Button from "@/components/basic/button";
+import { ColorVariant } from "@/types/theme/color_variants";
+import Dropdown from "@/components/basic/dropdown";
 export default function ProfilePageClient({
   currentProfile,
 }: {
@@ -52,7 +55,7 @@ export default function ProfilePageClient({
 
   return (
     <SubPageWrapper>
-      <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
+      <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8 border">
         <div className="flex flex-col gap-4">
           <Card>
             <ProfileCard
@@ -81,7 +84,11 @@ export default function ProfilePageClient({
           )}
         </div>
 
-        <div>
+        <div className="pt-2 flex flex-col gap-2">
+          <div className="flex flex-row gap-4">
+            <Dropdown onSelect={() => { }} title={"Verein"} values={["Beitreten", "Erstellen", "Bearbeiten"]} />
+            <Dropdown onSelect={() => { }} title={"Gruppe"} values={["Erstellen", "Bearbeiten"]} />
+          </div>
           {profile.role === Role.child ? (
             <ChildDashboard profile={profile} isParent={false} />
           ) : profile.role === Role.parent && selectedChild ? (

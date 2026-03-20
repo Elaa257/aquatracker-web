@@ -1,13 +1,15 @@
 "use client";
 
 import { DropdownProps } from "@/types/basic_components/dropdown";
+import { ColorVariant, VARIANT_COLORS } from "@/types/theme/color_variants";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 
-export default function Dropdown(props: DropdownProps) {
+export default function Dropdown({ color = ColorVariant.DEFAULT, ...props }: DropdownProps) {
+  const defaultColor = VARIANT_COLORS[color];
   return (
     <Menu as="div" className="relative inline-block w-full">
-      <MenuButton className="cursor-pointer inline-flex w-full justify-center gap-x-1.5 rounded-md bg-card px-3 py-2 text-sm font-semibold shadow-xs inset-ring-1 inset-ring-gray-300 hover:bg-card-alt dark:shadow-none dark:inset-ring-white/5">
+      <MenuButton className={`cursor-pointer inline-flex w-full justify-center gap-x-1.5 rounded-md  px-3 py-2 text-sm font-semibold shadow-xs inset-ring-1 inset-ring-gray-300 dark:shadow-none dark:inset-ring-white/5 ${defaultColor.bg} hover:${defaultColor.hoverBgLight} text-white`}>
         {props.title}
         <ChevronDownIcon
           aria-hidden="true"
