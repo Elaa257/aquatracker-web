@@ -1,14 +1,47 @@
 "use client";
 
-import { TableProps } from "@/types/basic_components/table";
+import { SortDirection, TableProps } from "@/types/basic_components/table";
 import Pagination from "./pagination";
 import { useState } from "react";
+import { ArrowDownIcon, ArrowUpIcon } from "@heroicons/react/16/solid";
 
 export default function Table(props: TableProps) {
   const data = props.data ?? [];
   const resultsPerPage = props.resultsPerPage ?? 20;
   const [page, setPage] = useState(1);
-  const pageData = data.slice(
+  const defaultSortIndex = props.columns.findIndex((col) => col.defaultSort);
+
+  const [sortColumn, setSortColumn] = useState<number | null>(
+    defaultSortIndex !== -1 ? defaultSortIndex : null,
+  );
+
+  const [sortDirection, setSortDirection] = useState<SortDirection>(
+    defaultSortIndex !== -1
+      ? props.columns[defaultSortIndex].defaultSort!
+      : "asc",
+  );
+
+  const sortedData = [...data].sort((a, b) => {
+    if (sortColumn === null) return 0;
+
+    const valA = a[sortColumn];
+    const valB = b[sortColumn];
+
+    // Try numeric comparison first
+    const numA = Number(valA);
+    const numB = Number(valB);
+
+    if (!isNaN(numA) && !isNaN(numB)) {
+      return sortDirection === "asc" ? numA - numB : numB - numA;
+    }
+
+    // Fallback to string comparison
+    return sortDirection === "asc"
+      ? String(valA).localeCompare(String(valB))
+      : String(valB).localeCompare(String(valA));
+  });
+
+  const pageData = sortedData.slice(
     resultsPerPage * (page - 1),
     resultsPerPage * page,
   );
@@ -36,9 +69,45 @@ export default function Table(props: TableProps) {
                       <th
                         key={i}
                         scope="col"
-                        className={`py-3.5 pr-3 pl-4 text-left text-sm font-semibold text-gray-900 sm:pl-6 dark:text-gray-200 ${value.screenReaderOnly && "sr-only"}`}
+                        onClick={() => {
+                          if (
+                            value.sortable == null ||
+                            value.sortable === false
+                          )
+                            return;
+
+                          setPage(1);
+
+                          if (sortColumn === i) {
+                            setSortDirection(
+                              sortDirection === "asc" ? "desc" : "asc",
+                            );
+                          } else {
+                            setSortColumn(i);
+                            setSortDirection("asc");
+                          }
+                        }}
+                        className={`
+                          ${value.sortable ? "cursor-pointer" : ""}
+                          select-none py-3.5 pr-3 pl-4 text-left text-sm font-semibold
+                          text-gray-900 sm:pl-6 dark:text-gray-200
+                          ${value.screenReaderOnly ? "sr-only" : ""}
+                        `}
                       >
-                        {value.title}
+                        <div className="flex items-center gap-2">
+                          <span>{value.title}</span>
+
+                          {value.sortable && (
+                            <span className="flex items-center">
+                              {sortColumn === i &&
+                                (sortDirection === "asc" ? (
+                                  <ArrowUpIcon className="size-4" />
+                                ) : (
+                                  <ArrowDownIcon className="size-4" />
+                                ))}
+                            </span>
+                          )}
+                        </div>
                       </th>
                     ))}
                   </tr>
@@ -58,7 +127,7 @@ export default function Table(props: TableProps) {
                   ))}
                 </tbody>
               </table>
-              <div className="p-4 flex flex-row justify-between w-full border-t-1 border-t-gray-200 dark:border-t-white/10 gap-2">
+              <div className="p-4 flex flex-row justify-between w-full border-t border-t-gray-200 dark:border-t-white/10 gap-2">
                 <Pagination
                   max={pageCount}
                   current={page}
