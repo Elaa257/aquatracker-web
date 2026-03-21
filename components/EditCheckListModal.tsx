@@ -32,7 +32,7 @@ export const EditCheckListModal = ({
     const newId = Date.now();
     setElements((prev) => [
       ...prev,
-      { id: newId, checkListElementId: newId, text: "" },
+      { id: newId, check_list_element_id: newId, text: "" },
     ]);
   };
 

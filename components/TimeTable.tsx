@@ -103,7 +103,7 @@ export const TimeTable = ({
               childId: 0,
               training: {
                 id: 0,
-                group_name: {} as TrainingGroup,
+                group_name: "",
                 times: formData.date,
               },
               competition: undefined,

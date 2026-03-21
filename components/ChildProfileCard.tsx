@@ -11,11 +11,13 @@ export const ChildProfileCard = ({
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const handleGroupChange = (index: number) => {
     const group = profile.groups[index];
-    setSelectedGroupId(group.id);
+    setSelectedGroupId(group.group_id);
     onTrainingsGroupSelect(group);
   };
 
-  const selectedGroup = profile.groups.find((g) => g.id === selectedGroupId);
+  const selectedGroup = profile.groups.find(
+    (g) => g.group_id === selectedGroupId,
+  );
 
   return (
     <>
@@ -40,7 +42,7 @@ export const ChildProfileCard = ({
         <TextInput
           type={TextInputType.TEXT}
           title="Trainer"
-          value={selectedGroup.trainer.displayName}
+          value={selectedGroup.trainer}
           readOnly
           disabled
         />
