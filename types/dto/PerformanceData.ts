@@ -14,8 +14,8 @@ export interface PerformanceData {
 
 export interface Training {
   id: number;
-  group: TrainingGroup;
-  date: string;
+  group_name: string;
+  times: string;
 }
 
 export interface Competition {

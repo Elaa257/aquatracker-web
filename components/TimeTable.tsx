@@ -59,7 +59,7 @@ export const TimeTable = ({
 
   const tableData = allData.map((row) => [
     ...(showName ? [row.memberName] : []),
-    row.training?.date ?? row.competition?.date,
+    row.training?.times ?? row.competition?.date,
     row.swimStyle,
     `${row.distanceM} m`,
     formatMilliseconds(row.timeMS),
@@ -103,8 +103,8 @@ export const TimeTable = ({
               childId: 0,
               training: {
                 id: 0,
-                group: {} as TrainingGroup,
-                date: formData.date,
+                group_name: {} as TrainingGroup,
+                times: formData.date,
               },
               competition: undefined,
               swimStyle: formData.swimStyle,
@@ -123,7 +123,7 @@ export const TimeTable = ({
         <Modal
           open={isModalOpen}
           setOpen={setIsModalOpen}
-          title={`Feedback vom ${selectedRow.training?.date ?? selectedRow.competition?.date}`}
+          title={`Feedback vom ${selectedRow.training?.times ?? selectedRow.competition?.date}`}
           colorVariant={ColorVariant.DEFAULT}
           customButtons={[
             {

@@ -8,12 +8,6 @@ import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 
 export default function Home() {
-  const { user } = useAuth();
-
-  useEffect(() => {
-    console.log("Current user from AuthContext:", user);
-  }, [user]);
-
   return (
     <div className="relative min-h-screen">
       <div

@@ -7,11 +7,12 @@ import Image from "next/image";
 import { Role } from "@/types/dto/UserProfile";
 import { CogIcon } from "@heroicons/react/20/solid";
 import { useModal } from "@/components/layout/ModalContext";
+import Button from "./basic/button";
 
 export default function Header() {
   const { isSignedIn, logout, user } = useAuth();
 
-  const { setIsEditProfileOpen } = useModal();
+  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 
   return (
     <header className="w-full px-6 py-5 bg-primary text-on-color-variant flex items-center justify-center">
@@ -34,13 +35,13 @@ export default function Header() {
         </button>
 
         {isSignedIn && user?.role !== Role.child && (
-          <button
+          <Button
             onClick={() => setIsEditProfileOpen(true)}
             className="p-2 rounded"
             title="Einstellungen"
           >
             <CogIcon className="h-6 w-6" />
-          </button>
+          </Button>
         )}
 
         {isSignedIn ? (

@@ -10,7 +10,7 @@ import { Club } from "@/types/dto/Club";
 import { TrainingGoal } from "@/types/dto/TrainingGoal";
 
 export const fakeClub: Club = {
-  id: 1,
+  club_id: 1,
   name: "Gießener Schwimmverein",
   email: "schwimmverein.gießen@gmail.com",
   phone: "0171 9977489",
@@ -27,48 +27,48 @@ export const fakeTrainer: TrainerProfile = {
 };
 
 const fakeChecklist: CheckList = {
-  id: 1,
-  groupId: 1,
+  check_list_id: 1,
+  group_id: 1,
   name: "Nicht vergessen",
   elements: [
-    { id: 1, checkListElementId: 1, text: "Badeanzug/Badehose" },
-    { id: 2, checkListElementId: 2, text: "Badekappe" },
-    { id: 3, checkListElementId: 3, text: "Handtuch" },
-    { id: 4, checkListElementId: 4, text: "Schwimmbrille" },
+    { id: 1, check_list_element_id: 1, text: "Badeanzug/Badehose" },
+    { id: 2, check_list_element_id: 2, text: "Badekappe" },
+    { id: 3, check_list_element_id: 3, text: "Handtuch" },
+    { id: 4, check_list_element_id: 4, text: "Schwimmbrille" },
   ],
 };
 
 const fakeChecklist2: CheckList = {
-  id: 2,
-  groupId: 1,
+  check_list_id: 2,
+  group_id: 1,
   name: "Trainingsregeln",
   elements: [
     {
       id: 5,
-      checkListElementId: 5,
+      check_list_element_id: 5,
       text: "Pünktlich am Beckenrand erscheinen",
     },
-    { id: 6, checkListElementId: 6, text: "Auf den Trainer hören" },
-    { id: 7, checkListElementId: 7, text: "Keine Handys am Beckenrand" },
-    { id: 8, checkListElementId: 8, text: "Duschen vor dem Einstieg" },
+    { id: 6, check_list_element_id: 6, text: "Auf den Trainer hören" },
+    { id: 7, check_list_element_id: 7, text: "Keine Handys am Beckenrand" },
+    { id: 8, check_list_element_id: 8, text: "Duschen vor dem Einstieg" },
   ],
 };
 
 export const fakeTrainingGroup1: TrainingGroup = {
-  id: 1,
+  group_id: 1,
   name: "Kinder 9-12 Jahre - Fortgeschritten",
-  trainer: fakeTrainer,
+  trainer: fakeTrainer.displayName,
   times: "Dienstag, 17:00 Uhr - 18:30 Uhr",
-  checkList: [fakeChecklist, fakeChecklist2],
+  check_list: [fakeChecklist, fakeChecklist2],
   members: [],
 };
 
 export const fakeTrainingGroup2: TrainingGroup = {
-  id: 2,
+  group_id: 2,
   name: "Kinder 6-8 Jahre - Anfänger",
-  trainer: fakeTrainer,
+  trainer: fakeTrainer.displayName,
   times: "Montag, 16:00 Uhr - 17:30 Uhr",
-  checkList: [fakeChecklist],
+  check_list: [fakeChecklist],
   members: [],
 };
 
@@ -139,26 +139,26 @@ export const fakeTrainingGoals2: TrainingGoal[] = [
 export const fakeTrainings1: Training[] = [
   {
     id: 1,
-    group: fakeTrainingGroup1,
-    date: "24.02.2026",
+    group_name: fakeTrainingGroup1.name,
+    times: "24.02.2026",
   },
   {
     id: 2,
-    group: fakeTrainingGroup1,
-    date: "25.02.2026",
+    group_name: fakeTrainingGroup1.name,
+    times: "25.02.2026",
   },
 ];
 
 export const fakeTrainings2: Training[] = [
   {
     id: 1,
-    group: fakeTrainingGroup2,
-    date: "24.02.2026",
+    group_name: fakeTrainingGroup2.name,
+    times: "24.02.2026",
   },
   {
     id: 2,
-    group: fakeTrainingGroup2,
-    date: "25.02.2026",
+    group_name: fakeTrainingGroup2.name,
+    times: "25.02.2026",
   },
 ];
 

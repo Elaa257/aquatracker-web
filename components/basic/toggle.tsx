@@ -8,8 +8,6 @@ export default function Toggle(props: ToggleProps) {
   const disabled = props.disabled ?? false;
   const color = VARIANT_COLORS[props.colorVariant ?? ColorVariant.DEFAULT];
 
-  console.log(props);
-
   return (
     <div className="flex flex-row gap-2">
       <div

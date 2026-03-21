@@ -39,7 +39,6 @@ const GroupModal = ({
     const match = groupData?.times.match(
       /^(\w+),\s*(\d{1,2}:\d{2})\s*Uhr\s*-\s*(\d{1,2}:\d{2})\s*Uhr$/,
     );
-    console.log("Parsed times:", match);
     return {
       weekday: match?.[1] ?? WEEKDAYS[0],
       from: match?.[2] ?? "",

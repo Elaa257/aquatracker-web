@@ -100,8 +100,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       const decoded = decodeToken(token);
       if (decoded) {
         setUser({
-          login_name: decoded.loginName,
-          display_name: decoded.displayName,
+          login_name: decoded.login_name,
+          display_name: decoded.display_name,
           userId: decoded.userId,
           role: decoded.role,
         });

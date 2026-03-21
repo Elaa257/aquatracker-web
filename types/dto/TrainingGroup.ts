@@ -2,13 +2,13 @@ import { ChildProfile, TrainerProfile } from "@/types/dto/UserProfile";
 
 export interface CheckListElement {
   id: number;
-  checkListElementId: number;
+  check_list_element_id: number;
   text: string;
 }
 
 export interface CheckList {
-  id: number;
-  groupId: number;
+  check_list_id: number;
+  group_id: number;
   name: string;
   elements: CheckListElement[];
 }
@@ -18,6 +18,6 @@ export interface TrainingGroup {
   trainer: string;
   name: string;
   times: string;
-  checkList: CheckList[];
+  check_list: CheckList[];
   members: ChildProfile[];
 }
