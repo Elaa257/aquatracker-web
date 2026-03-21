@@ -66,7 +66,7 @@ export const TrainerDashboard = ({
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 w-full">
       {selectedChild ? (
         <CardWithTabs
           tabs={[
@@ -80,7 +80,9 @@ export const TrainerDashboard = ({
                     memberName={selectedChild.displayName}
                   />
                 ) : (
-                  <p className="mt-4">Keine Trainingsdaten vorhanden</p>
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Trainingsdaten vorhanden
+                  </p>
                 ),
             },
             {
@@ -93,7 +95,9 @@ export const TrainerDashboard = ({
                     memberName={selectedChild.displayName}
                   />
                 ) : (
-                  <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Wettkampfdaten vorhanden
+                  </p>
                 ),
             },
             {
@@ -123,7 +127,9 @@ export const TrainerDashboard = ({
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
                   />
                 ) : (
-                  <p className="mt-4">Keine Trainingsdaten vorhanden</p>
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Trainingsdaten vorhanden
+                  </p>
                 ),
             },
             {
@@ -137,7 +143,9 @@ export const TrainerDashboard = ({
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
                   />
                 ) : (
-                  <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Wettkampfdaten vorhanden
+                  </p>
                 ),
             },
             {

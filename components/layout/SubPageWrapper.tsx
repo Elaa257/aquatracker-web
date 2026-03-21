@@ -9,7 +9,9 @@ export const SubPageWrapper = ({
   return (
     <div className="relative min-h-screen bg-gray-50 p-3 md:p-8 flex justify-center">
       <BlueWave />
-      <div className={`relative z-10 ${className}`}>{children}</div>
+      <div className={`relative z-10 w-full max-w-7xl ${className}`}>
+        {children}
+      </div>
     </div>
   );
 };
