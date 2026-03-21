@@ -11,8 +11,10 @@ import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
 import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
+import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
+import { useModal } from "@/components/layout/ModalContext";
 export default function ProfilePageClient({
   currentProfile,
 }: {
@@ -39,8 +41,9 @@ export default function ProfilePageClient({
     }
   };
 
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 
+  const [addChildOpen, setAddChildOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [selectedProfileId, setSelectedProfileId] = useState<number>();
@@ -61,6 +64,11 @@ export default function ProfilePageClient({
               selectedGroup={selectedGroup}
               onChildSelect={handleChildSelect}
               onTrainingsGroupSelect={setSelectedGroup}
+              onAddChild={
+                profile.role === Role.parent
+                  ? () => setAddChildOpen(true)
+                  : undefined
+              }
             />
           </Card>
 
@@ -134,6 +142,21 @@ export default function ProfilePageClient({
             if (refreshedProfile) {
               setProfile(refreshedProfile);
             }
+          }}
+        />
+      )}
+
+      {addChildOpen && profile.role === Role.parent && (
+        <AddChildModal
+          open={addChildOpen}
+          setOpen={setAddChildOpen}
+          parentId={profile.userId}
+          onChildAdded={(newChild) => {
+            setProfile({
+              ...profile,
+              children: [...(profile.children ?? []), newChild],
+            });
+            setAddChildOpen(false);
           }}
         />
       )}

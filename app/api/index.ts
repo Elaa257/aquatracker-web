@@ -12,3 +12,7 @@ export const getCurrentUserProfile = impl.getCurrentUserProfile;
 export const uploadProfileImage = impl.uploadProfileImage;
 export const updateProfile = impl.updateProfile;
 export const deleteProfile = impl.deleteProfile;
+export const createChild = impl.createChild;
+export const getGroups = impl.getGroups;
+export const joinGroup = impl.joinGroup;
+export const leaveGroup = impl.leaveGroup;

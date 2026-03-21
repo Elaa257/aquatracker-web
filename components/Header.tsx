@@ -43,6 +43,10 @@ export default function Header() {
           </button>
         )}
 
+        {isSignedIn && user?.role && (
+          <span className="text-sm capitalize opacity-80">{user.role}</span>
+        )}
+
         {isSignedIn ? (
           <button
             onClick={logout}
