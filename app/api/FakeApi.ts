@@ -93,8 +93,8 @@ export async function createChild(
   const newChild: ChildProfile = {
     userId: Date.now(),
     role: Role.child,
-    displayName: data.displayName,
-    loginName: data.loginName,
+    display_name: data.displayName,
+    login_name: data.loginName,
     groups: [],
     trainingData: [],
     competitionData: [],
@@ -120,7 +120,7 @@ export async function joinGroup(
 ): Promise<void> {
   await delay(200);
   const group = [fakeTrainingGroup1, fakeTrainingGroup2].find(
-    (g) => g.id === groupId,
+    (g) => g.group_id === groupId,
   );
   const child = [
     fakeChild1,
@@ -130,7 +130,8 @@ export async function joinGroup(
   if (!group || !child) return;
   if (!group.members.find((m) => m.userId === userId))
     group.members.push(child);
-  if (!child.groups.find((g) => g.id === groupId)) child.groups.push(group);
+  if (!child.groups.find((g) => g.group_id === groupId))
+    child.groups.push(group);
 }
 
 export async function leaveGroup(
@@ -139,7 +140,7 @@ export async function leaveGroup(
 ): Promise<void> {
   await delay(200);
   const group = [fakeTrainingGroup1, fakeTrainingGroup2].find(
-    (g) => g.id === groupId,
+    (g) => g.group_id === groupId,
   );
   const child = [
     fakeChild1,
@@ -148,7 +149,7 @@ export async function leaveGroup(
   ].find((c) => c.userId === userId);
   if (!group || !child) return;
   group.members = group.members.filter((m) => m.userId !== userId);
-  child.groups = child.groups.filter((g) => g.id !== groupId);
+  child.groups = child.groups.filter((g) => g.group_id !== groupId);
 }
 
 export async function deleteProfile(userId: number): Promise<boolean> {

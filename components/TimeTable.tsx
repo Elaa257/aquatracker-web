@@ -5,7 +5,6 @@ import {
   PerformanceData,
   PerformanceWithMember,
 } from "@/types/dto/PerformanceData";
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";

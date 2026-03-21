@@ -25,7 +25,6 @@ import {
 } from "@/lib/actions";
 import GroupModal from "@/components/GroupModal";
 import { useModal } from "@/components/layout/ModalContext";
-import { useModal } from "@/components/layout/ModalContext";
 export default function ProfilePageClient({
   currentProfile,
   clubs,
@@ -258,7 +257,6 @@ export default function ProfilePageClient({
         <AddChildModal
           open={addChildOpen}
           setOpen={setAddChildOpen}
-          parentId={profile.userId}
           onChildAdded={(newChild) => {
             setProfile({
               ...profile,

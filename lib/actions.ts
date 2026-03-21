@@ -208,15 +208,38 @@ export async function editGroup(groupId: number, name: string, times: string) {
 }
 
 export async function getCurrentUser() {
+  const token = await getToken();
   try {
     return await apiClient("/profile", {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${await getToken()}`,
+        Authorization: `Bearer ${token}`,
       },
     });
   } catch (error) {
     console.error("Get current user error:", error);
     return null;
+  }
+}
+
+export async function createChild(
+  login_name: string,
+  display_name: string,
+  password: string,
+) {
+  const token = await getToken();
+  try {
+    const res = await apiClient("/users/children", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ login_name, display_name, password }),
+    });
+    revalidatePath("/profile");
+    return res;
+  } catch (error) {
+    console.error("Create child error:", error);
+    throw error;
   }
 }
