@@ -15,8 +15,15 @@ import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import Dropdown from "@/components/basic/dropdown";
 import ClubModal from "@/components/ClubModal";
-import { createClub, createGroup, editClub, getCurrentUser, joinClub } from "@/lib/actions";
+import {
+  createClub,
+  createGroup,
+  editClub,
+  getCurrentUser,
+  joinClub,
+} from "@/lib/actions";
 import GroupModal from "@/components/GroupModal";
+import { useModal } from "@/components/layout/ModalContext";
 export default function ProfilePageClient({
   currentProfile,
   clubs,
@@ -44,12 +51,12 @@ export default function ProfilePageClient({
     }
   };
 
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
   const [isGroupModalOpen, setGroupModalOpen] = useState(false);
   const [isClubModalOpen, setIsClubModalOpen] = useState(false);
-  const [groupModalMode, setGroupModalMode] = useState<
-   "create" | "edit"
-  >("create");
+  const [groupModalMode, setGroupModalMode] = useState<"create" | "edit">(
+    "create",
+  );
   const [clubModalMode, setClubModalMode] = useState<
     "join" | "create" | "edit"
   >("join");

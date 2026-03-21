@@ -35,13 +35,13 @@ export default function Header() {
         </button>
 
         {isSignedIn && user?.role !== Role.child && (
-          <Button
+          <button
             onClick={() => setIsEditProfileOpen(true)}
             className="p-2 rounded"
             title="Einstellungen"
           >
             <CogIcon className="h-6 w-6" />
-          </Button>
+          </button>
         )}
 
         {isSignedIn ? (
