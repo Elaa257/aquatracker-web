@@ -12,7 +12,7 @@ export const CardWithTabs = ({
   const [selectedTab, setSelectedTab] = useState(defaultTab);
 
   return (
-    <Card className={`p-0 overflow-hidden ${className}`}>
+    <Card className={`p-0 overflow-hidden w-full lg:max-w-4xl ${className}`}>
       <TabBar
         tabs={tabs.map(({ name, icon }) => ({ name, icon }))}
         selectedTab={selectedTab}

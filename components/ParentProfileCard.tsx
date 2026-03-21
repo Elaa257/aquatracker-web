@@ -2,6 +2,7 @@ import Dropdown from "@/components/basic/dropdown";
 import { TextInputType } from "@/types/basic_components/text_input";
 import TextInput from "@/components/basic/text_input";
 import { ParentProfileCardProps } from "@/types/components/card_props";
+import Button from "@/components/basic/button";
 
 export const ParentProfileCard = ({
   profile,
@@ -9,6 +10,7 @@ export const ParentProfileCard = ({
   selectedChild,
   onChildSelect,
   selectedGroup,
+  onAddChild,
 }: ParentProfileCardProps) => {
   const options = profile.children
     ? profile.children.map((child) => `${child.display_name}`)
@@ -29,7 +31,14 @@ export const ParentProfileCard = ({
   return (
     <div>
       <div className="flex flex-col space-y-3">
-        <label className="text-sm">Kind auswählen</label>
+        <div className="flex items-center justify-between">
+          <label className="text-sm">Kind auswählen</label>
+          {onAddChild && (
+            <Button onClick={onAddChild} className="text-xs px-2 py-1">
+              + Kind hinzufügen
+            </Button>
+          )}
+        </div>
         <Dropdown
           title={
             selectedChild ? `${selectedChild.display_name}` : "Kind auswählen"
