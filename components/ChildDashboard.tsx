@@ -17,7 +17,7 @@ export const ChildDashboard = ({
         <Card>
           <Goals
             goals={profile.trainingGoals}
-            childName={isParent ? profile.displayName : undefined}
+            childName={isParent ? profile.display_name : undefined}
           />
         </Card>
       )}

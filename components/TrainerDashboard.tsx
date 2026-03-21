@@ -54,14 +54,14 @@ export const TrainerDashboard = ({
   const allTrainingData = group.members.flatMap((member) =>
     member.trainingData.map((data) => ({
       ...data,
-      memberName: member.displayName,
+      memberName: member.display_name,
     })),
   );
 
   const allCompetitionData = group.members.flatMap((member) =>
     member.competitionData.map((data) => ({
       ...data,
-      memberName: member.displayName,
+      memberName: member.display_name,
     })),
   );
 
@@ -77,7 +77,7 @@ export const TrainerDashboard = ({
                   <TimeTable
                     data={selectedChild.trainingData}
                     isTrainer={true}
-                    memberName={selectedChild.displayName}
+                    memberName={selectedChild.display_name}
                   />
                 ) : (
                   <p className="mt-4">Keine Trainingsdaten vorhanden</p>
@@ -90,7 +90,7 @@ export const TrainerDashboard = ({
                   <TimeTable
                     data={selectedChild.competitionData}
                     isTrainer={true}
-                    memberName={selectedChild.displayName}
+                    memberName={selectedChild.display_name}
                   />
                 ) : (
                   <p className="mt-4">Keine Wettkampfdaten vorhanden</p>

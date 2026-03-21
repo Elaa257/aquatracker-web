@@ -15,7 +15,7 @@ export const TrainerProfileCard = ({
   const memberOptions = selectedGroup?.members
     ? [
         "-- Gruppenmitglied auswählen --",
-        ...selectedGroup.members.map((child) => child.displayName),
+        ...selectedGroup.members.map((child) => child.display_name),
       ]
     : ["Keine Optionen verfügbar"];
 
@@ -57,7 +57,7 @@ export const TrainerProfileCard = ({
             <Dropdown
               title={
                 selectedChild
-                  ? `${selectedChild.displayName}`
+                  ? `${selectedChild.display_name}`
                   : "-- Gruppenmitglied auswählen --"
               }
               values={memberOptions}

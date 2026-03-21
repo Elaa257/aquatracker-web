@@ -11,7 +11,7 @@ export const ParentProfileCard = ({
   selectedGroup,
 }: ParentProfileCardProps) => {
   const options = profile.children
-    ? profile.children.map((child) => `${child.displayName}`)
+    ? profile.children.map((child) => `${child.display_name}`)
     : ["Keine Optionen verfügbar"];
 
   const handleChildChange = (index: number) => {
@@ -32,7 +32,7 @@ export const ParentProfileCard = ({
         <label className="text-sm">Kind auswählen</label>
         <Dropdown
           title={
-            selectedChild ? `${selectedChild.displayName}` : "Kind auswählen"
+            selectedChild ? `${selectedChild.display_name}` : "Kind auswählen"
           }
           values={options}
           onSelect={handleChildChange}

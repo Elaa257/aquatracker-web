@@ -21,9 +21,9 @@ export const fakeTrainer: TrainerProfile = {
   club: fakeClub,
   role: Role.trainer,
   groups: [],
-  displayName: "Rolanda Hooch",
-  loginName: "Rolanda20",
-  imagePath: "/patrick.png",
+  display_name: "Rolanda Hooch",
+  login_name: "Rolanda20",
+  image_path: "/patrick.png",
 };
 
 const fakeChecklist: CheckList = {
@@ -57,7 +57,7 @@ const fakeChecklist2: CheckList = {
 export const fakeTrainingGroup1: TrainingGroup = {
   group_id: 1,
   name: "Kinder 9-12 Jahre - Fortgeschritten",
-  trainer: fakeTrainer.displayName,
+  trainer: fakeTrainer.display_name,
   times: "Dienstag, 17:00 Uhr - 18:30 Uhr",
   check_list: [fakeChecklist, fakeChecklist2],
   members: [],
@@ -66,7 +66,7 @@ export const fakeTrainingGroup1: TrainingGroup = {
 export const fakeTrainingGroup2: TrainingGroup = {
   group_id: 2,
   name: "Kinder 6-8 Jahre - Anfänger",
-  trainer: fakeTrainer.displayName,
+  trainer: fakeTrainer.display_name,
   times: "Montag, 16:00 Uhr - 17:30 Uhr",
   check_list: [fakeChecklist],
   members: [],
@@ -211,9 +211,9 @@ export const fakePerformances2: PerformanceData[] = [
 export const fakeChild1: ChildProfile = {
   userId: 2,
   role: Role.child,
-  displayName: "Ron Weasley",
-  loginName: "Ron4",
-  imagePath: "/patrick.png",
+  display_name: "Ron Weasley",
+  login_name: "Ron4",
+  image_path: "/patrick.png",
   club: fakeClub,
   groups: [fakeTrainingGroup1, fakeTrainingGroup2],
   trainingData: fakePerformances1,
@@ -224,9 +224,9 @@ export const fakeChild1: ChildProfile = {
 export const fakeChild2: ChildProfile = {
   userId: 3,
   role: Role.child,
-  displayName: "Ginny Weasley",
-  loginName: "Ginny",
-  imagePath: "/patrick.png",
+  display_name: "Ginny Weasley",
+  login_name: "Ginny",
+  image_path: "/patrick.png",
   club: fakeClub,
   groups: [fakeTrainingGroup2],
   trainingData: fakePerformances2,
@@ -238,9 +238,9 @@ export const fakeParentProfile: ParentProfile = {
   userId: 4,
   role: Role.parent,
   club: fakeClub,
-  displayName: "Arthur Weasley",
-  loginName: "Arthur3",
-  imagePath: "/patrick.png",
+  display_name: "Arthur Weasley",
+  login_name: "Arthur3",
+  image_path: "/patrick.png",
   children: [fakeChild1, fakeChild2],
 };
 

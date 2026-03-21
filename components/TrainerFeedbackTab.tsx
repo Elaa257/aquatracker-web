@@ -128,7 +128,7 @@ export const TrainerFeedbackTab = ({
       ) : (
         <p className="text-sm text-gray-500">
           {selectedChild
-            ? `Noch kein Feedback für ${selectedChild.displayName} eingetragen.`
+            ? `Noch kein Feedback für ${selectedChild.display_name} eingetragen.`
             : "Bitte wähle zuerst ein Gruppenmitglied aus."}
         </p>
       )}

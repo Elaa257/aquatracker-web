@@ -11,9 +11,9 @@ export enum Role {
 
 export interface UserProfile {
   userId: number;
-  displayName: string;
-  loginName: string;
-  imagePath?: string;
+  display_name: string;
+  login_name: string;
+  image_path?: string;
   club?: Club;
   role: Role;
 }

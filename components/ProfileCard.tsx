@@ -21,9 +21,9 @@ export const ProfileCard = ({
       <div className="flex justify-center">
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           {/*TODO: default placeholder image*/}
-          {profile.imagePath && (
+          {profile.image_path && (
             <Image
-              src={profile.imagePath}
+              src={profile.image_path}
               alt={"Profilbild"}
               width={170}
               height={170}
@@ -37,7 +37,7 @@ export const ProfileCard = ({
         <TextInput
           type={TextInputType.TEXT}
           title="Name"
-          value={profile.displayName}
+          value={profile.display_name}
           readOnly
           disabled
         />

@@ -24,14 +24,14 @@ export const EditProfileModal = ({
 
   const [selectedProfile, setSelectedProfile] = useState<ProfileType>(profile);
 
-  const [displayName, setDisplayName] = useState(selectedProfile.displayName);
+  const [displayName, setDisplayName] = useState(selectedProfile.display_name);
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
-  const [profileImg, setProfileImg] = useState(selectedProfile.imagePath);
+  const [profileImg, setProfileImg] = useState(selectedProfile.image_path);
 
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
 
@@ -42,17 +42,17 @@ export const EditProfileModal = ({
     setPassword("");
     setPasswordConfirm("");
     setSelectedProfile(selectedProfile);
-    setDisplayName(selectedProfile.displayName);
-    setProfileImg(selectedProfile.imagePath);
+    setDisplayName(selectedProfile.display_name);
+    setProfileImg(selectedProfile.image_path);
   };
 
   const handleSelectedProfileChange = (index: number) => {
     const selected = profileOptions[index];
     if (!selected) return;
     setSelectedProfile(selected);
-    setDisplayName(selected.displayName);
+    setDisplayName(selected.display_name);
     setPassword("");
-    setProfileImg(selected.imagePath);
+    setProfileImg(selected.image_path);
   };
 
   const handleDeleteProfileImage = () => {
@@ -77,7 +77,7 @@ export const EditProfileModal = ({
     try {
       let uploadedUrl = profileImg;
 
-      if (selectedProfile.imagePath !== profileImg && fileToUpload) {
+      if (selectedProfile.image_path !== profileImg && fileToUpload) {
         uploadedUrl = await uploadProfileImage(fileToUpload);
       }
 
@@ -147,8 +147,8 @@ export const EditProfileModal = ({
                   Kinder bearbeiten möchtest.
                 </label>
                 <Dropdown
-                  title={selectedProfile.loginName}
-                  values={profileOptions.map((p) => p.loginName)}
+                  title={selectedProfile.login_name}
+                  values={profileOptions.map((p) => p.login_name)}
                   onSelect={(index) => handleSelectedProfileChange(index)}
                 />
               </div>

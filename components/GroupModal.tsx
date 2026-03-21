@@ -6,6 +6,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { toast } from "sonner";
+import { TrashIcon } from "@heroicons/react/20/solid";
 
 interface GroupModalProps {
   open: boolean;
@@ -59,6 +60,124 @@ const GroupModal = ({
     setOpen(false);
   };
 
+  let modalContent;
+  if (mode === "create") {
+    modalContent = (
+      <div className="flex flex-col gap-4">
+        <TextInput
+          title="Gruppenname"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          type={TextInputType.TEXT}
+        />
+        <div className="flex flex-col gap-2">
+          <span className="text-sm text-on-surface">Trainingszeit</span>
+          <div className="flex flex-row gap-2">
+            <select
+              value={times.weekday}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, weekday: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              {WEEKDAYS.map((day) => (
+                <option key={day} value={day}>
+                  {day}
+                </option>
+              ))}
+            </select>
+            <input
+              type="time"
+              value={times.from}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, from: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <span className="text-sm text-on-surface">bis</span>
+            <input
+              type="time"
+              value={times.to}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, to: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  } else if (mode === "edit") {
+    modalContent = (
+      <div className="flex flex-col gap-4">
+        <TextInput
+          title="Gruppenname"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          type={TextInputType.TEXT}
+        />
+        <div className="flex flex-col gap-2">
+          <span className="text-sm text-on-surface">Trainingszeit</span>
+          <div className="flex flex-row gap-2">
+            <select
+              value={times.weekday}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, weekday: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              {WEEKDAYS.map((day) => (
+                <option key={day} value={day}>
+                  {day}
+                </option>
+              ))}
+            </select>
+            <input
+              type="time"
+              value={times.from}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, from: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+            <span className="text-sm text-on-surface">bis</span>
+            <input
+              type="time"
+              value={times.to}
+              onChange={(e) =>
+                setTimes((prev) => ({ ...prev, to: e.target.value }))
+              }
+              className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+        </div>
+        {groupData?.members && groupData.members.length > 0 && (
+          <div className="flex flex-col gap-2 mt-4">
+            <span className="text-sm text-on-surface font-semibold">
+              Mitglieder
+            </span>
+            <ul className="list-disc list-inside text-on-surface text-sm">
+              {groupData.members.map((member) => (
+                <li key={member.userId} className="flex flex-row gap-2">
+                  <span>{member.display_name}</span>
+                  <button
+                    onClick={() =>
+                      // TODO: implement member removal
+                      toast("Mitglied entfernen: " + member.display_name)
+                    }
+                    className="text-red-500 hover:text-red-700 text-sm"
+                  >
+                    <TrashIcon className="h-4 w-4" color="red" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <Modal
       open={open}
@@ -68,64 +187,9 @@ const GroupModal = ({
       onSubmit={handleSubmit}
       cancelText="Abbrechen"
       submitText={mode === "edit" ? "Speichern" : "Erstellen"}
+      colorVariant={ColorVariant.DEFAULT}
     >
-      <div className="flex flex-col gap-4">
-        <TextInput
-          title="Gruppenname"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          type={TextInputType.TEXT}
-        />
-
-        <div className="flex flex-col gap-3 mt-2">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Wochentag
-            </label>
-            <select
-              value={times.weekday}
-              onChange={(e) =>
-                setTimes((t) => ({ ...t, weekday: e.target.value }))
-              }
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-            >
-              {WEEKDAYS.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex gap-3">
-            <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Von
-              </label>
-              <input
-                type="time"
-                value={times.from}
-                onChange={(e) =>
-                  setTimes((t) => ({ ...t, from: e.target.value }))
-                }
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-              />
-            </div>
-            <div className="flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Bis
-              </label>
-              <input
-                type="time"
-                value={times.to}
-                onChange={(e) =>
-                  setTimes((t) => ({ ...t, to: e.target.value }))
-                }
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      {modalContent}
     </Modal>
   );
 };
