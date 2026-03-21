@@ -1,4 +1,3 @@
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { Club } from "@/types/dto/Club";
 
 export interface PerformanceData {

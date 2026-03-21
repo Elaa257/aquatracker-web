@@ -4,8 +4,6 @@ import { CardWithHeading } from "@/components/CardWithHeading";
 import Image from "next/image";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
 
 export default function Home() {
   return (

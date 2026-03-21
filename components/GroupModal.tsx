@@ -1,6 +1,5 @@
 import Modal from "./basic/modal";
 import TextInput from "./basic/text_input";
-import Button from "./basic/button";
 import { useState } from "react";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { TextInputType } from "@/types/basic_components/text_input";
@@ -47,7 +46,6 @@ const GroupModal = ({
     };
   });
 
-  const handleSave = () => {};
   const handleSubmit = () => {
     if (times.from >= times.to) {
       toast.error("Die Endzeit muss nach der Startzeit liegen");

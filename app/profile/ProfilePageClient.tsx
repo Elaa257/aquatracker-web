@@ -216,7 +216,7 @@ export default function ProfilePageClient({
           mode={groupModalMode}
           groupData={selectedGroup || undefined}
           onCreate={async (name, times) => {
-            const res = await createGroup(name, times);
+            await createGroup(name, times);
             const refreshedProfile = await getCurrentUser();
             if (refreshedProfile) {
               setProfile(refreshedProfile);

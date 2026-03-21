@@ -1,4 +1,4 @@
-import { ChildProfile, TrainerProfile } from "@/types/dto/UserProfile";
+import { ChildProfile } from "@/types/dto/UserProfile";
 
 export interface CheckListElement {
   id: number;

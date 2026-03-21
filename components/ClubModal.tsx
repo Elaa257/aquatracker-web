@@ -1,7 +1,6 @@
 import Modal from "./basic/modal";
 import TextInput from "./basic/text_input";
 import Dropdown from "./basic/dropdown";
-import Button from "./basic/button";
 import { useState } from "react";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
@@ -31,8 +30,13 @@ const ClubModal = ({
   const [name, setName] = useState(clubData?.name || "");
   const [email, setEmail] = useState(clubData?.email || "");
   const [phone, setPhone] = useState(clubData?.phone || "");
-  const [search, setSearch] = useState("");
-  const [selectedClub, setSelectedClub] = useState<{ name: string; email: string; phone: string; club_id: number } | null>(null);
+  const [search] = useState("");
+  const [selectedClub, setSelectedClub] = useState<{
+    name: string;
+    email: string;
+    phone: string;
+    club_id: number;
+  } | null>(null);
   // Filter clubs for join mode
   const filteredClubs = clubsList.filter((club) =>
     club.name.toLowerCase().includes(search.toLowerCase()),

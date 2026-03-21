@@ -1,4 +1,3 @@
-import { getCurrentUserProfile } from "@/app/api";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
 import { getClubs, getCurrentUser } from "@/lib/actions";
