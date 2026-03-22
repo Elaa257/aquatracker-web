@@ -6,7 +6,7 @@ import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { ChildProfile } from "@/types/dto/UserProfile";
-import { createChild } from "@/app/api";
+import { api } from "@/lib/api";
 
 interface AddChildModalProps {
   open: boolean;
@@ -49,7 +49,7 @@ export const AddChildModal = ({
     }
 
     try {
-      const newChild = await createChild(parentId, {
+      const newChild = await api.users.createChild(parentId, {
         loginName,
         displayName,
         password,

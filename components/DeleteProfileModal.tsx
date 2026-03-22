@@ -1,7 +1,7 @@
 import { ColorVariant } from "@/types/theme/color_variants";
 import Modal from "@/components/basic/modal";
 import { useState } from "react";
-import { deleteProfile, getCurrentUserProfile } from "@/app/api";
+import { api } from "@/lib/api";
 import { ParentProfile, Role } from "@/types/dto/UserProfile";
 import { DeleteProfileModalProps } from "@/types/components/profile_modal";
 
@@ -19,13 +19,13 @@ export const DeleteProfileModal = ({
       if (selectedProfileId) {
         const tmpUser = currentUser;
 
-        await deleteProfile(selectedProfileId);
+        await api.users.delete(selectedProfileId);
 
         if (
           tmpUser.role === Role.parent &&
           selectedProfileId !== tmpUser.userId
         ) {
-          const updatedProfile = await getCurrentUserProfile();
+          const updatedProfile = await api.auth.getProfile();
           if (updatedProfile) {
             onDeleteChildProfile(updatedProfile as ParentProfile);
           }
