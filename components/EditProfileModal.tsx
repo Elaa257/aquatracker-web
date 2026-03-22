@@ -6,7 +6,8 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { getGroups, addGroupMember, removeGroupMember } from "@/lib/api/groups/actions";
+import { updateUser, uploadProfileImage } from "@/lib/api/users/actions";
 import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
@@ -46,7 +47,7 @@ export const EditProfileModal = ({
   useEffect(() => {
     if (selectedProfile.role === Role.child) {
       const profileGroups = (selectedProfile as ChildProfile).groups;
-      api.groups.getAll().then((fetchedGroups) => {
+      getGroups().then((fetchedGroups) => {
         setAllGroups(fetchedGroups);
         setChildGroups(profileGroups);
       });
@@ -54,12 +55,12 @@ export const EditProfileModal = ({
   }, [selectedProfile]);
 
   const handleJoin = async (group: TrainingGroup) => {
-    await api.groups.addMember(group.id, selectedProfile.userId);
+    await addGroupMember(group.id, selectedProfile.userId);
     setChildGroups((prev) => [...prev, group]);
   };
 
   const handleLeave = async (group: TrainingGroup) => {
-    await api.groups.removeMember(group.id, selectedProfile.userId);
+    await removeGroupMember(group.id, selectedProfile.userId);
     setChildGroups((prev) => prev.filter((g) => g.id !== group.id));
   };
 
@@ -106,7 +107,7 @@ export const EditProfileModal = ({
       let uploadedUrl = profileImg;
 
       if (selectedProfile.imagePath !== profileImg && fileToUpload) {
-        uploadedUrl = await api.users.uploadProfileImage(fileToUpload);
+        uploadedUrl = await uploadProfileImage(fileToUpload);
       }
 
       const updatedProfile = {
@@ -116,7 +117,7 @@ export const EditProfileModal = ({
         ...(password ? { password } : {}),
       };
 
-      const savedProfile = await api.users.update(
+      const savedProfile = await updateUser(
         selectedProfile.userId,
         updatedProfile,
         currentPassword,

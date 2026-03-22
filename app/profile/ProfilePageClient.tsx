@@ -9,7 +9,7 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
-import { api } from "@/lib/api";
+import { getProfile } from "@/lib/api/auth/actions";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
@@ -132,7 +132,7 @@ export default function ProfilePageClient({
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
           onSave={async (updatedProfile) => {
-            const refreshedProfile = await api.auth.getProfile();
+            const refreshedProfile = await getProfile();
             if (
               profile.role === Role.parent &&
               updatedProfile.role === Role.child

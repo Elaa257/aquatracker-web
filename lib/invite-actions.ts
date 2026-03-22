@@ -1,6 +1,6 @@
 "use server";
 
-import { api } from "@/lib/api";
+import { getProfile } from "@/lib/api/auth/actions";
 import { apiClient } from "@/lib/actions";
 import { getToken } from "@/lib/sessions";
 import { Role } from "@/types/dto/UserProfile";
@@ -9,11 +9,11 @@ import { TrainingGroup } from "@/types/dto/TrainingGroup";
 export async function getTrainerGroups(): Promise<TrainingGroup[]> {
   if (process.env.USE_FAKE_API === "true") {
     await new Promise((res) => setTimeout(res, 200));
-    const { fakeTrainer } = await import("@/lib/api/fake/testData");
+    const { fakeTrainer } = await import("@/lib/api/testData");
     return fakeTrainer.groups;
   }
 
-  const profile = await api.auth.getProfile();
+  const profile = await getProfile();
   if (profile?.role !== Role.trainer) return [];
   return profile.groups ?? [];
 }
@@ -24,7 +24,7 @@ export async function createInviteAction(): Promise<{ inviteToken: string }> {
     return { inviteToken: "dev-fake-invite-token-abc123" };
   }
 
-  const profile = await api.auth.getProfile();
+  const profile = await getProfile();
   const clubId = profile?.club?.id;
   if (!clubId) throw new Error("Club ID nicht gefunden");
 
