@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Role } from "@/types/dto/UserProfile";
 import { CogIcon } from "@heroicons/react/20/solid";
 import { useModal } from "@/components/layout/ModalContext";
+import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 
 export default function Header() {
   const { isSignedIn, logout, user } = useAuth();
@@ -32,6 +33,8 @@ export default function Header() {
         >
           <MoonIcon className="h-6 w-6" />
         </button>
+
+        {isSignedIn && user?.role === Role.trainer && <TrainerInviteButton />}
 
         {isSignedIn && user?.role !== Role.child && (
           <button
