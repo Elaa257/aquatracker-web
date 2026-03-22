@@ -12,7 +12,10 @@ async function authHeader() {
 
 export const groups: GroupsApi = {
   async getAll(): Promise<TrainingGroup[]> {
-    return await apiClient("/groups", { method: "GET", headers: await authHeader() });
+    return await apiClient("/groups", {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
 
   async create(_data): Promise<TrainingGroup> {
@@ -20,7 +23,10 @@ export const groups: GroupsApi = {
   },
 
   async get(groupId): Promise<TrainingGroup> {
-    return await apiClient(`/groups/${groupId}`, { method: "GET", headers: await authHeader() });
+    return await apiClient(`/groups/${groupId}`, {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
 
   async update(_groupId, _data): Promise<TrainingGroup> {
@@ -32,7 +38,10 @@ export const groups: GroupsApi = {
   },
 
   async getMembers(groupId): Promise<ChildProfile[]> {
-    return await apiClient(`/groups/${groupId}/members`, { method: "GET", headers: await authHeader() });
+    return await apiClient(`/groups/${groupId}/members`, {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
 
   async addMember(groupId, userId): Promise<void> {
@@ -44,7 +53,10 @@ export const groups: GroupsApi = {
   },
 
   async removeMember(groupId, userId): Promise<void> {
-    await apiClient(`/groups/${groupId}/members/${userId}`, { method: "DELETE", headers: await authHeader() });
+    await apiClient(`/groups/${groupId}/members/${userId}`, {
+      method: "DELETE",
+      headers: await authHeader(),
+    });
   },
 
   async getTrainings(_groupId): Promise<Training[]> {
@@ -56,6 +68,9 @@ export const groups: GroupsApi = {
   },
 
   async getPerformances(groupId): Promise<PerformanceData[]> {
-    return await apiClient(`/groups/${groupId}/performances`, { method: "GET", headers: await authHeader() });
+    return await apiClient(`/groups/${groupId}/performances`, {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
 };

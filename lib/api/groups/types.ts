@@ -6,7 +6,10 @@ export interface GroupsApi {
   getAll(): Promise<TrainingGroup[]>;
   create(data: { name: string; times: string }): Promise<TrainingGroup>;
   get(groupId: number): Promise<TrainingGroup>;
-  update(groupId: number, data: { name: string; times: string }): Promise<TrainingGroup>;
+  update(
+    groupId: number,
+    data: { name: string; times: string },
+  ): Promise<TrainingGroup>;
   delete(groupId: number): Promise<void>;
   getMembers(groupId: number): Promise<ChildProfile[]>;
   addMember(groupId: number, userId: number): Promise<void>;
