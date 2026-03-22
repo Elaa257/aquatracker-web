@@ -6,7 +6,11 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { useEffect, useState } from "react";
-import { getGroups, addGroupMember, removeGroupMember } from "@/lib/api/groups/actions";
+import {
+  getGroups,
+  addGroupMember,
+  removeGroupMember,
+} from "@/lib/api/groups/actions";
 import { updateUser, uploadProfileImage } from "@/lib/api/users/actions";
 import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";

@@ -6,8 +6,15 @@ export interface ChecklistsApi {
   update(id: number, data: { name: string }): Promise<CheckList>;
   delete(id: number): Promise<void>;
   getElements(id: number): Promise<CheckListElement[]>;
-  createElement(data: { checklistId: number; text: string }): Promise<CheckListElement>;
+  createElement(data: {
+    checklistId: number;
+    text: string;
+  }): Promise<CheckListElement>;
   getElement(id: number, elementId: number): Promise<CheckListElement>;
-  updateElement(id: number, elementId: number, data: { text: string }): Promise<CheckListElement>;
+  updateElement(
+    id: number,
+    elementId: number,
+    data: { text: string },
+  ): Promise<CheckListElement>;
   deleteElement(id: number, elementId: number): Promise<void>;
 }

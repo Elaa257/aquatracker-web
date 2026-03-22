@@ -1,10 +1,20 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { PerformanceData } from "@/types/dto/PerformanceData";
-import { fakeChild1, fakeChild2, fakeParentProfile, fakeTrainer } from "../testData";
+import {
+  fakeChild1,
+  fakeChild2,
+  fakeParentProfile,
+  fakeTrainer,
+} from "../testData";
 import { UsersApi } from "./types";
 
-const allProfiles: ProfileType[] = [fakeTrainer, fakeChild1, fakeChild2, fakeParentProfile];
+const allProfiles: ProfileType[] = [
+  fakeTrainer,
+  fakeChild1,
+  fakeChild2,
+  fakeParentProfile,
+];
 
 const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
@@ -25,16 +35,28 @@ export const users: UsersApi = {
     throw new Error("Not implemented");
   },
 
-  async update(userId, updatedProfile, _currentPassword): Promise<ProfileType | undefined> {
+  async update(
+    userId,
+    updatedProfile,
+    _currentPassword,
+  ): Promise<ProfileType | undefined> {
     await delay(500);
     const index = allProfiles.findIndex((p) => p.userId === userId);
     if (index === -1) return undefined;
     allProfiles[index] = { ...allProfiles[index], ...updatedProfile };
     switch (allProfiles[index].userId) {
-      case fakeChild1.userId: Object.assign(fakeChild1, updatedProfile); break;
-      case fakeChild2.userId: Object.assign(fakeChild2, updatedProfile); break;
-      case fakeParentProfile.userId: Object.assign(fakeParentProfile, updatedProfile); break;
-      case fakeTrainer.userId: Object.assign(fakeTrainer, updatedProfile); break;
+      case fakeChild1.userId:
+        Object.assign(fakeChild1, updatedProfile);
+        break;
+      case fakeChild2.userId:
+        Object.assign(fakeChild2, updatedProfile);
+        break;
+      case fakeParentProfile.userId:
+        Object.assign(fakeParentProfile, updatedProfile);
+        break;
+      case fakeTrainer.userId:
+        Object.assign(fakeTrainer, updatedProfile);
+        break;
     }
     return allProfiles[index];
   },
@@ -46,7 +68,9 @@ export const users: UsersApi = {
     const profileToDelete = allProfiles[index];
     allProfiles.splice(index, 1);
     if (profileToDelete.role === "child" && fakeParentProfile.children) {
-      fakeParentProfile.children = fakeParentProfile.children.filter((c) => c.userId !== userId);
+      fakeParentProfile.children = fakeParentProfile.children.filter(
+        (c) => c.userId !== userId,
+      );
     }
     return true;
   },
