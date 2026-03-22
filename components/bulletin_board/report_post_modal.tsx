@@ -4,8 +4,14 @@ import { ExclamationTriangleIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Post from "./post";
 import CheckboxList from "../basic/checkbox_list";
+import TextInput from "../basic/text_input";
+import { useState } from "react";
+import { report } from "process";
 
 export default function ReportPostModal(props: ReportPostModalProps) {
+  const [reportReason, setReportReason] = useState("");
+  const [reportAnnotation, setReportAnnotation] = useState("");
+
   return (
     <Modal
       open={props.open}
@@ -14,7 +20,12 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       icon={ExclamationTriangleIcon}
       colorVariant={ColorVariant.WARNING}
       submitText="Melden"
-      onSubmit={() => {}} // TODO: actually report the post
+      autoCloseOnSubmit={false}
+      onSubmit={() => {
+        if (!reportReason) setReportAnnotation("Bitte trage einen Grund ein");
+        else props.setOpen(false);
+        // TODO: actually report the post
+      }}
     >
       <Post
         title={props.post.title}
@@ -38,6 +49,18 @@ export default function ReportPostModal(props: ReportPostModalProps) {
           </div>
         )}
       </Post>
+      <div className="mt-2" />
+      <TextInput
+        highlight={reportAnnotation != ""}
+        annotation={reportAnnotation}
+        value={reportReason}
+        onChange={(e) => {
+          setReportReason(e.target.value);
+          setReportAnnotation("");
+        }}
+        title="Grund der Meldung"
+        placeholder="z.B. Spam, Hassbeitrag, etc."
+      />
     </Modal>
   );
 }
