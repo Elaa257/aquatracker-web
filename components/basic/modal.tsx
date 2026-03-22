@@ -83,7 +83,11 @@ export default function Modal(props: ModalProps) {
                   <>
                     <Button
                       onClick={() => {
-                        if(props.autoCloseOnSubmit || props.autoCloseOnSubmit == undefined) props.setOpen(false);
+                        if (
+                          props.autoCloseOnSubmit ||
+                          props.autoCloseOnSubmit == undefined
+                        )
+                          props.setOpen(false);
                         props.onSubmit?.();
                       }}
                       className="sm:ml-3 sm:w-auto w-full"
