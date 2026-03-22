@@ -2,7 +2,6 @@
 
 import { clubs as real } from "./real";
 import { clubs as fake } from "./fake";
-import { Club } from "@/types/dto/Club";
 
 const impl = process.env.USE_FAKE_API === "true" ? fake : real;
 
