@@ -9,8 +9,21 @@ async function authHeader() {
 }
 
 export const trainings: TrainingsApi = {
-  async create(_data): Promise<Training> {
-    throw new Error("Not implemented: no backend endpoint");
+  async create(data): Promise<Training> {
+    const raw = await apiFetch<{
+      training_id: number;
+      group_id: number;
+      date: string;
+    }>("/trainings", {
+      method: "POST",
+      headers: await authHeader(),
+      body: JSON.stringify({ group_id: data.groupId, date: data.date }),
+    });
+    return {
+      id: raw.training_id,
+      group: { id: raw.group_id } as never,
+      date: raw.date,
+    };
   },
 
   async get(trainingId): Promise<Training> {

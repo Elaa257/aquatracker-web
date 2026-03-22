@@ -27,3 +27,18 @@ export async function createTrainingPerformance(
 ) {
   return impl.createPerformance(id, data);
 }
+
+export async function createTrainingWithPerformance(
+  groupId: number,
+  childId: number,
+  data: { swimStyle: string; distanceM: number; date: string; timeMS: number; feedback: string },
+): Promise<PerformanceData> {
+  const training = await impl.create({ groupId, date: data.date });
+  return impl.createPerformance(training.id, {
+    childId,
+    swimStyle: data.swimStyle,
+    distanceM: data.distanceM,
+    timeMS: data.timeMS,
+    feedback: data.feedback,
+  });
+}

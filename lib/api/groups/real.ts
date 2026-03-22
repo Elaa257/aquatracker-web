@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { ChildProfile, ProfileType } from "@/types/dto/UserProfile";
+import { ChildProfile, Role } from "@/types/dto/UserProfile";
 import { TrainingGroup, CheckList } from "@/types/dto/TrainingGroup";
 import { PerformanceData, Training } from "@/types/dto/PerformanceData";
 import { getToken } from "@/lib/sessions";
@@ -10,44 +10,92 @@ async function authHeader() {
   return { Authorization: `Bearer ${await getToken()}` };
 }
 
+type RawGroup = {
+  group_id: number;
+  name: string;
+  times?: string | null;
+  trainer_id?: number | null;
+};
+
+type RawUser = {
+  user_id: number;
+  login_name: string;
+  display_name: string;
+  image_path?: string | null;
+  role?: string | null;
+  club_id?: number | null;
+};
+
+function mapGroup(raw: RawGroup): TrainingGroup {
+  return {
+    id: raw.group_id,
+    name: raw.name,
+    times: raw.times ?? "",
+    trainer: undefined as never,
+    checkList: [],
+    members: [],
+  };
+}
+
+function mapMember(raw: RawUser): ChildProfile {
+  return {
+    userId: raw.user_id,
+    loginName: raw.login_name,
+    displayName: raw.display_name,
+    imagePath: raw.image_path ?? undefined,
+    role: Role.child,
+    groups: [],
+    trainingData: [],
+    competitionData: [],
+    trainingGoals: [],
+  };
+}
+
 export const groups: GroupsApi = {
   async getAll(): Promise<TrainingGroup[]> {
-    return apiFetch("/groups", { method: "GET", headers: await authHeader() });
+    const raw = await apiFetch<RawGroup[]>("/groups", {
+      method: "GET",
+      headers: await authHeader(),
+    });
+    return raw.map(mapGroup);
   },
 
   async create(data): Promise<TrainingGroup> {
-    const profile = await apiFetch<ProfileType>("/auth/profile", {
-      method: "GET",
-      headers: await authHeader(),
-    });
-    return apiFetch("/groups", {
+    const { user } = await apiFetch<{ user: { userId: number } }>(
+      "/auth/profile",
+      { method: "GET", headers: await authHeader() },
+    );
+    const raw = await apiFetch<RawGroup>("/groups", {
       method: "POST",
       headers: await authHeader(),
-      body: JSON.stringify({ trainer_id: profile.userId, name: data.name }),
+      body: JSON.stringify({ trainer_id: user.userId, name: data.name }),
     });
+    return mapGroup(raw);
   },
 
   async get(groupId): Promise<TrainingGroup> {
-    return apiFetch(`/groups/${groupId}`, {
+    const raw = await apiFetch<RawGroup>(`/groups/${groupId}`, {
       method: "GET",
       headers: await authHeader(),
     });
+    return mapGroup(raw);
   },
 
   async update(groupId, data): Promise<TrainingGroup> {
-    const profile = await apiFetch<ProfileType>("/auth/profile", {
-      method: "GET",
-      headers: await authHeader(),
-    });
+    const { user } = await apiFetch<{ user: { userId: number } }>(
+      "/auth/profile",
+      { method: "GET", headers: await authHeader() },
+    );
     await apiFetch(`/groups/${groupId}`, {
       method: "PUT",
       headers: await authHeader(),
-      body: JSON.stringify({ trainer_id: profile.userId, name: data.name }),
+      body: JSON.stringify({ trainer_id: user.userId, name: data.name }),
     });
-    return apiFetch(`/groups/${groupId}`, {
+    const raw = await apiFetch<RawGroup>(`/groups/${groupId}`, {
       method: "GET",
       headers: await authHeader(),
     });
+    return mapGroup(raw);
   },
 
   async delete(groupId): Promise<void> {
@@ -58,10 +106,11 @@ export const groups: GroupsApi = {
   },
 
   async getMembers(groupId): Promise<ChildProfile[]> {
-    return apiFetch(`/groups/${groupId}/members`, {
+    const raw = await apiFetch<RawUser[]>(`/groups/${groupId}/members`, {
       method: "GET",
       headers: await authHeader(),
     });
+    return raw.map(mapMember);
   },
 
   async addMember(groupId, userId): Promise<void> {
