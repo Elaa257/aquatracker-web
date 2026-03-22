@@ -1,21 +1,56 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Club } from "@/types/dto/Club";
+import { getToken } from "@/lib/sessions";
+import { apiFetch } from "@/lib/api/client";
 import { ClubsApi } from "./types";
+
+async function authHeader() {
+  return { Authorization: `Bearer ${await getToken()}` };
+}
 
 export const clubs: ClubsApi = {
   async getAll(): Promise<Club[]> {
-    throw new Error("Not implemented");
+    return apiFetch("/clubs", { method: "GET", headers: await authHeader() });
   },
-  async create(_data): Promise<Club> {
-    throw new Error("Not implemented");
+
+  async create(data): Promise<Club> {
+    return apiFetch("/clubs", {
+      method: "POST",
+      headers: await authHeader(),
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone ?? null,
+      }),
+    });
   },
-  async get(_id): Promise<Club> {
-    throw new Error("Not implemented");
+
+  async get(id): Promise<Club> {
+    return apiFetch(`/clubs/${id}`, {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
-  async update(_id, _data): Promise<Club> {
-    throw new Error("Not implemented");
+
+  async update(id, data): Promise<Club> {
+    await apiFetch(`/clubs/${id}`, {
+      method: "PUT",
+      headers: await authHeader(),
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone ?? null,
+      }),
+    });
+    return apiFetch(`/clubs/${id}`, {
+      method: "GET",
+      headers: await authHeader(),
+    });
   },
-  async delete(_id): Promise<void> {
-    throw new Error("Not implemented");
+
+  async delete(id): Promise<void> {
+    return apiFetch(`/clubs/${id}`, {
+      method: "DELETE",
+      headers: await authHeader(),
+    });
   },
 };
