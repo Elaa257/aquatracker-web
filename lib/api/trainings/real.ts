@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { PerformanceData, Training } from "@/types/dto/PerformanceData";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/api/client";

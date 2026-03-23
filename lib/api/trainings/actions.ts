@@ -31,7 +31,13 @@ export async function createTrainingPerformance(
 export async function createTrainingWithPerformance(
   groupId: number,
   childId: number,
-  data: { swimStyle: string; distanceM: number; date: string; timeMS: number; feedback: string },
+  data: {
+    swimStyle: string;
+    distanceM: number;
+    date: string;
+    timeMS: number;
+    feedback: string;
+  },
 ): Promise<PerformanceData> {
   const training = await impl.create({ groupId, date: data.date });
   return impl.createPerformance(training.id, {
