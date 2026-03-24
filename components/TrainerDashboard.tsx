@@ -72,27 +72,39 @@ export const TrainerDashboard = ({
           tabs={[
             {
               name: "Training",
-              content: (
-                <TimeTable
-                  data={selectedChild.trainingData}
-                  isTrainer={true}
-                  memberName={selectedChild.displayName}
-                  groupId={group.id}
-                  childId={selectedChild.userId}
-                />
-              ),
+              content:
+                selectedChild.trainingData.length > 0 ? (
+                  <TimeTable
+                    data={selectedChild.trainingData}
+                    isTrainer={true}
+                    memberName={selectedChild.displayName}
+                  />
+                ) : (
+                    <TimeTable
+                        data={undefined}
+                        isTrainer={true}
+                        memberName={selectedChild.displayName}
+                    />
+                    /*
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Trainingsdaten vorhanden
+                  </p>*/
+                ),
             },
             {
               name: "Wettkampf",
-              content: (
-                <TimeTable
-                  data={selectedChild.competitionData}
-                  isTrainer={true}
-                  memberName={selectedChild.displayName}
-                  groupId={group.id}
-                  childId={selectedChild.userId}
-                />
-              ),
+              content:
+                selectedChild.competitionData.length > 0 ? (
+                  <TimeTable
+                    data={selectedChild.competitionData}
+                    isTrainer={true}
+                    memberName={selectedChild.displayName}
+                  />
+                ) : (
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Wettkampfdaten vorhanden
+                  </p>
+                ),
             },
             {
               name: "Feedback",
@@ -112,25 +124,35 @@ export const TrainerDashboard = ({
           tabs={[
             {
               name: "Training",
-              content: (
-                <TimeTable
-                  data={allTrainingData}
-                  showName={true}
-                  isTrainer={true}
-                  addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                />
-              ),
+              content:
+                allTrainingData.length > 0 ? (
+                  <TimeTable
+                    data={allTrainingData}
+                    showName={true}
+                    isTrainer={true}
+                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                  />
+                ) : (
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Trainingsdaten vorhanden
+                  </p>
+                ),
             },
             {
               name: "Wettkampf",
-              content: (
-                <TimeTable
-                  data={allCompetitionData}
-                  showName={true}
-                  isTrainer={true}
-                  addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                />
-              ),
+              content:
+                allCompetitionData.length > 0 ? (
+                  <TimeTable
+                    data={allCompetitionData}
+                    showName={true}
+                    isTrainer={true}
+                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                  />
+                ) : (
+                  <p className="p-4 sm:p-6 text-sm text-gray-500">
+                    Keine Wettkampfdaten vorhanden
+                  </p>
+                ),
             },
             {
               name: "Feedback",

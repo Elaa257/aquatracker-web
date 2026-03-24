@@ -9,5 +9,7 @@ export default async function ProfilePage() {
     notFound();
   }
 
+  console.log(profile)
+
   return <ProfilePageClient currentProfile={profile} />;
 }

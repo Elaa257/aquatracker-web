@@ -25,7 +25,7 @@ export const TimeTable = ({
   groupId,
   childId,
 }: {
-  data: PerformanceWithMember[];
+  data?: PerformanceWithMember[];
   showName?: boolean;
   isTrainer?: boolean;
   addDisabledReason?: string;
@@ -38,7 +38,7 @@ export const TimeTable = ({
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
 
-  const allData = [...data, ...localEntries];
+  const allData = data ? [...data, ...localEntries] : undefined;
 
   const openModal = (row: PerformanceData) => {
     setSelectedRow(row);
@@ -62,7 +62,7 @@ export const TimeTable = ({
     { title: "Feedback", screenReaderOnly: true },
   ];
 
-  const tableData = allData.map((row) => [
+  const tableData = allData ? allData.map((row) => [
     ...(showName ? [row.memberName] : []),
     row.training?.date ?? row.competition?.date,
     row.swimStyle,
@@ -75,7 +75,7 @@ export const TimeTable = ({
     >
       Feedback anzeigen
     </span>,
-  ]);
+  ]) : undefined;
 
   return (
     <div>
