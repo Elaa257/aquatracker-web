@@ -140,18 +140,22 @@ export default function ProfilePageClient({
         </div>
 
         <div className="pt-2 flex flex-col gap-2">
-          <div className="flex flex-row gap-4 self-end">
-            <Dropdown
-              onSelect={handleClubSelect}
-              title={"Verein"}
-              values={["Beitreten", "Erstellen", "Bearbeiten"]}
-            />
-            <Dropdown
-              onSelect={handleGroupSelect}
-              title={"Gruppe"}
-              values={["Erstellen", "Bearbeiten"]}
-            />
-          </div>
+          {
+            profile.role === Role.trainer && (
+              <div className="flex flex-row gap-4 self-end">
+                <Dropdown
+                  onSelect={handleClubSelect}
+                  title={"Verein"}
+                  values={["Beitreten", "Erstellen", "Bearbeiten"]}
+                />
+                <Dropdown
+                  onSelect={handleGroupSelect}
+                  title={"Gruppe"}
+                  values={["Erstellen", "Bearbeiten"]}
+                />
+              </div>
+            )
+          }
           {profile.role === Role.child ? (
             <ChildDashboard profile={profile} isParent={false} />
           ) : profile.role === Role.parent && selectedChild ? (
