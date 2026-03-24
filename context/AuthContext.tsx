@@ -46,8 +46,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       const user = await loginUser(login_name, password);
       setUser(user);
       setIsSignedIn(true);
-    } catch {
-      setError("Login failed. Please check your credentials.");
+    } catch (e) {
+      console.error("[LOGIN] failed:", e);
+      if (e instanceof TypeError && e.message.includes("fetch")) {
+        setError("Server nicht erreichbar. Bitte später erneut versuchen.");
+      } else if (e instanceof Error && e.message.includes("[401]")) {
+        setError("Benutzername oder Passwort falsch.");
+      } else {
+        setError("Anmeldung fehlgeschlagen. Bitte erneut versuchen.");
+      }
     } finally {
       setLoading(false);
     }

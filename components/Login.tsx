@@ -6,7 +6,7 @@ import { SubmitEvent } from "react";
 import TextInput from "./basic/text_input";
 
 export default function LoginForm() {
-  const { login, isSignedIn } = useAuth();
+  const { login, isSignedIn, error } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -52,6 +52,7 @@ export default function LoginForm() {
             required
           />
         </div>
+        {error && <p className="text-red-600 text-sm text-center">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"

@@ -10,7 +10,7 @@ export default function ProfileImageUpload({
   alt,
   onChange,
 }: ProfileImageUploadProps) {
-  const [preview, setPreview] = useState<string | undefined>(src);
+  const [preview, setPreview] = useState<string>(src || "/default-avatar.svg");
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -27,16 +27,13 @@ export default function ProfileImageUpload({
 
   return (
     <label className="relative w-30 h-30 rounded-full overflow-hidden cursor-pointer">
-      {preview && (
-        <Image
-          src={preview}
-          alt={alt}
-          width={170}
-          height={170}
-          className="object-cover w-full h-full rounded-full"
-        />
-      )}
-      {/*TODO: default placeholder image*/}
+      <Image
+        src={preview}
+        alt={alt}
+        width={170}
+        height={170}
+        className="object-cover w-full h-full rounded-full"
+      />
 
       <input
         type="file"
