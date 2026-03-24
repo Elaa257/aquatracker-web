@@ -122,7 +122,7 @@ export const AddChildModal = ({
           placeholder="Passwort wiederholen"
           annotation={error ?? undefined}
         />
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && <p className="text-sm text-error">{error}</p>}
       </div>
     </Modal>
   );
