@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   PerformanceData,
   PerformanceWithMember,
@@ -21,9 +21,7 @@ export const TimeTable = ({
   showName,
   isTrainer,
   addDisabledReason,
-  memberName,
-  groupId,
-  childId,
+  onAddClick,
 }: {
   data?: PerformanceWithMember[];
   showName?: boolean;
@@ -32,13 +30,14 @@ export const TimeTable = ({
   memberName?: string;
   groupId?: number;
   childId?: number;
+  onAddClick?: () => void;
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
 
-  const allData = data ? [...data, ...localEntries] : undefined;
+  //const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
+
+  //const allData = data ? [...data, ...localEntries] : undefined;
 
   const openModal = (row: PerformanceData) => {
     setSelectedRow(row);
@@ -50,7 +49,7 @@ export const TimeTable = ({
       toast.warning(addDisabledReason);
       return;
     }
-    setIsAddModalOpen(true);
+    onAddClick?.();
   };
 
   const columns = [
@@ -62,20 +61,22 @@ export const TimeTable = ({
     { title: "Feedback", screenReaderOnly: true },
   ];
 
-  const tableData = allData ? allData.map((row) => [
-    ...(showName ? [row.memberName] : []),
-    row.training?.date ?? row.competition?.date,
-    row.swimStyle,
-    `${row.distanceM} m`,
-    formatMilliseconds(row.timeMS),
-    <span
-      key={row.id}
-      className="text-primary cursor-pointer hover:underline"
-      onClick={() => openModal(row)}
-    >
-      Feedback anzeigen
-    </span>,
-  ]) : undefined;
+  const tableData = data
+    ? data.map((row) => [
+        ...(showName ? [row.memberName] : []),
+        row.training?.date ?? row.competition?.date,
+        row.swimStyle,
+        `${row.distanceM} m`,
+        formatMilliseconds(row.timeMS),
+        <span
+          key={row.id}
+          className="text-primary cursor-pointer hover:underline"
+          onClick={() => openModal(row)}
+        >
+          Feedback anzeigen
+        </span>,
+      ])
+    : undefined;
 
   return (
     <div>
@@ -96,54 +97,6 @@ export const TimeTable = ({
           ) : undefined
         }
       />
-
-      {isAddModalOpen && (
-        <AddPerformanceModal
-          open={isAddModalOpen}
-          setOpen={setIsAddModalOpen}
-          onAdd={async (formData) => {
-            if (groupId != null && childId != null) {
-              try {
-                const performance = await createTrainingWithPerformance({
-                  groupId,
-                  childId,
-                  swimStyle: formData.swimStyle,
-                  distanceM: formData.distanceM,
-                  date: formData.date,
-                  timeMS: formData.timeMS,
-                  feedback: formData.feedback,
-                });
-                const newEntry: PerformanceWithMember = {
-                  ...performance,
-                  memberName,
-                };
-                setLocalEntries((prev) => [...prev, newEntry]);
-              } catch {
-                toast.error("Leistung konnte nicht gespeichert werden.");
-              }
-            } else {
-              // Fallback: local-only entry (no groupId/childId available)
-              const newEntry: PerformanceWithMember = {
-                id: Date.now(),
-                childId: 0,
-                training: {
-                  id: 0,
-                  group: {} as TrainingGroup,
-                  date: formData.date,
-                },
-                competition: undefined,
-                swimStyle: formData.swimStyle,
-                distanceM: formData.distanceM,
-                timeMS: formData.timeMS,
-                feedback: formData.feedback,
-                memberName,
-              };
-              setLocalEntries((prev) => [...prev, newEntry]);
-            }
-            setIsAddModalOpen(false);
-          }}
-        />
-      )}
 
       {isModalOpen && selectedRow && (
         <Modal

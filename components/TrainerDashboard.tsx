@@ -7,6 +7,14 @@ import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { ChildProfile } from "@/types/dto/UserProfile";
 import { TrainingGoal } from "@/types/dto/TrainingGoal";
 import { TrainerFeedbackTab } from "@/components/TrainerFeedbackTab";
+import { ColorVariant } from "@/types/theme/color_variants";
+import { PlusIcon } from "@heroicons/react/20/solid";
+import Button from "@/components/basic/button";
+import Modal from "@/components/basic/modal";
+import { AddPerformanceModal } from "@/components/AddPerformanceModal";
+import { createTrainingWithPerformance } from "@/lib/clientApi";
+import { PerformanceWithMember } from "@/types/dto/PerformanceData";
+import { toast } from "sonner";
 
 export const TrainerDashboard = ({
   group,
@@ -15,6 +23,13 @@ export const TrainerDashboard = ({
   group: TrainingGroup;
   selectedChild: ChildProfile | null;
 }) => {
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [entries, setEntries] = useState<PerformanceWithMember[]>([]);
+
+  const handleOpenAddModal = () => {
+    setIsAddModalOpen(true);
+  };
+
   // TODO: connect to backend
   const [localGoalsByChildId, setLocalGoalsByChildId] = useState<
     Record<number, TrainingGoal[]>
@@ -75,20 +90,18 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.trainingData.length > 0 ? (
                   <TimeTable
-                    data={selectedChild.trainingData}
+                      data={[
+                          ...(selectedChild.trainingData),
+                          ...entries,
+                      ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
+                    onAddClick={handleOpenAddModal}
                   />
                 ) : (
-                    <TimeTable
-                        data={undefined}
-                        isTrainer={true}
-                        memberName={selectedChild.displayName}
-                    />
-                    /*
                   <p className="p-4 sm:p-6 text-sm text-gray-500">
                     Keine Trainingsdaten vorhanden
-                  </p>*/
+                  </p>
                 ),
             },
             {
@@ -96,9 +109,13 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.competitionData.length > 0 ? (
                   <TimeTable
-                    data={selectedChild.competitionData}
+                      data={[
+                          ...(selectedChild.competitionData),
+                          ...entries,
+                      ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
+                    onAddClick={handleOpenAddModal}
                   />
                 ) : (
                   <p className="p-4 sm:p-6 text-sm text-gray-500">
@@ -131,11 +148,21 @@ export const TrainerDashboard = ({
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                    onAddClick={handleOpenAddModal}
                   />
                 ) : (
-                  <p className="p-4 sm:p-6 text-sm text-gray-500">
-                    Keine Trainingsdaten vorhanden
-                  </p>
+                  <div>
+                    <p className="p-4 sm:p-6 text-sm text-gray-500">
+                      Keine Trainingsdaten vorhanden
+                    </p>
+                    <Button
+                      colorVariant={ColorVariant.DEFAULT}
+                      isIconButton
+                      onClick={handleOpenAddModal}
+                    >
+                      <PlusIcon className="size-6" />
+                    </Button>
+                  </div>
                 ),
             },
             {
@@ -147,6 +174,7 @@ export const TrainerDashboard = ({
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                    onAddClick={handleOpenAddModal}
                   />
                 ) : (
                   <p className="p-4 sm:p-6 text-sm text-gray-500">
@@ -166,6 +194,53 @@ export const TrainerDashboard = ({
               ),
             },
           ]}
+        />
+      )}
+
+      {isAddModalOpen && (
+        <AddPerformanceModal
+          open={isAddModalOpen}
+          setOpen={setIsAddModalOpen}
+          onAdd={async (formData) => {
+            if (selectedChild) {
+              try {
+                const performance = await createTrainingWithPerformance({
+                  groupId: group.id,
+                  childId: selectedChild.userId,
+                  swimStyle: formData.swimStyle,
+                  distanceM: formData.distanceM,
+                  date: formData.date,
+                  timeMS: formData.timeMS,
+                  feedback: formData.feedback,
+                });
+                const newEntry: PerformanceWithMember = {
+                  ...performance,
+                  memberName: selectedChild.displayName,
+                };
+                setEntries((prev) => [...prev, newEntry]);
+              } catch {
+                toast.error("Leistung konnte nicht gespeichert werden.");
+              }
+            } else {
+              // Fallback: local-only entry (no groupId/childId available)
+              const newEntry: PerformanceWithMember = {
+                id: Date.now(),
+                childId: 0,
+                training: {
+                  id: 0,
+                  group: {} as TrainingGroup,
+                  date: formData.date,
+                },
+                competition: undefined,
+                swimStyle: formData.swimStyle,
+                distanceM: formData.distanceM,
+                timeMS: formData.timeMS,
+                feedback: formData.feedback,
+              };
+              setEntries((prev) => [...prev, newEntry]);
+            }
+            setIsAddModalOpen(false);
+          }}
         />
       )}
     </div>
