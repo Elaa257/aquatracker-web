@@ -38,7 +38,7 @@ export async function create(data: {
     method: "GET",
     headers: await authHeader(),
   });
-  const created = all.find((u) => u.loginName === data.loginName);
+  const created = all.find((u) => u.login_name === data.loginName);
   if (!created) throw new Error("User created but could not be retrieved");
   return created;
 }
@@ -51,11 +51,11 @@ export async function update(
     method: "PUT",
     headers: await authHeader(),
     body: JSON.stringify({
-      login_name: data.loginName,
-      display_name: data.displayName,
-      image_path: data.profileImg ?? data.imagePath,
+      login_name: data.login_name,
+      display_name: data.display_name,
+      image_path: data.profileImg ?? data.image_path,
       role: data.role,
-      club_id: data.club?.id,
+      club_id: data.club?.club_id,
       hasAccepted: true,
       ...(data.password ? { password: data.password } : {}),
     }),
@@ -82,10 +82,9 @@ export async function getChildren(id: number): Promise<ChildProfile[]> {
 }
 
 export async function createChild(
-  parentId: number,
   data: { loginName: string; displayName: string; password: string },
-): Promise<ChildProfile> {
-  await apiFetch(`/users/${parentId}/children`, {
+): Promise<boolean> {
+  await apiFetch(`/users/children`, {
     method: "POST",
     headers: await authHeader(),
     body: JSON.stringify({
@@ -94,16 +93,7 @@ export async function createChild(
       password: data.password,
     }),
   });
-  const children = await apiFetch<ChildProfile[]>(
-    `/users/${parentId}/children`,
-    {
-      method: "GET",
-      headers: await authHeader(),
-    },
-  );
-  const created = children.find((c) => c.loginName === data.loginName);
-  if (!created) throw new Error("Child created but could not be retrieved");
-  return created;
+  return true;
 }
 
 export async function getPerformances(id: number): Promise<PerformanceData[]> {

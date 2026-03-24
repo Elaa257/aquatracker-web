@@ -40,10 +40,9 @@ export function updateUser(userId: number, data: object) {
 }
 
 export function createChild(
-  parentId: number,
   data: { loginName: string; displayName: string; password: string },
 ) {
-  return apiFetch(`/api/users/${parentId}/children`, {
+  return apiFetch(`/api/users/children`, {
     method: "POST",
     body: JSON.stringify(data),
   });

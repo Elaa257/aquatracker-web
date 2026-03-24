@@ -26,7 +26,7 @@ export const ProfileCard = ({
       <div className="flex justify-center">
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           <Image
-            src={profile.imagePath || "/default-avatar.svg"}
+            src={profile.image_path || "/default-avatar.svg"}
             alt={"Profilbild"}
             width={170}
             height={170}

@@ -38,11 +38,11 @@ type RawChecklist = {
 
 function mapGroup(raw: RawGroup): TrainingGroup {
   return {
-    id: raw.groupId,
+    group_id: raw.groupId,
     name: raw.name,
     times: raw.times ?? "",
     trainer: undefined as never,
-    checkList: [],
+    check_list: [],
     members: [],
   };
 }
@@ -50,9 +50,9 @@ function mapGroup(raw: RawGroup): TrainingGroup {
 function mapMember(raw: RawUser): ChildProfile {
   return {
     userId: raw.user_id,
-    loginName: raw.login_name,
-    displayName: raw.display_name,
-    imagePath: raw.image_path ?? undefined,
+    login_name: raw.login_name,
+    display_name: raw.display_name,
+    image_path: raw.image_path ?? undefined,
     role: Role.child,
     groups: [],
     trainingData: [],

@@ -14,17 +14,3 @@ export async function GET(
     return handleError(e);
   }
 }
-
-export async function POST(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
-  try {
-    const { id } = await params;
-    const body = await req.json();
-    const data = await createChild(Number(id), body);
-    return NextResponse.json(data, { status: 201 });
-  } catch (e) {
-    return handleError(e);
-  }
-}

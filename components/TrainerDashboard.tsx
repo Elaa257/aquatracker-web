@@ -76,8 +76,8 @@ export const TrainerDashboard = ({
                 <TimeTable
                   data={selectedChild.trainingData}
                   isTrainer={true}
-                  memberName={selectedChild.displayName}
-                  groupId={group.id}
+                  memberName={selectedChild.display_name}
+                  groupId={group.group_id}
                   childId={selectedChild.userId}
                 />
               ),
@@ -88,8 +88,8 @@ export const TrainerDashboard = ({
                 <TimeTable
                   data={selectedChild.competitionData}
                   isTrainer={true}
-                  memberName={selectedChild.displayName}
-                  groupId={group.id}
+                  memberName={selectedChild.display_name}
+                  groupId={group.group_id}
                   childId={selectedChild.userId}
                 />
               ),

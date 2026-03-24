@@ -127,8 +127,8 @@ export const TimeTable = ({
                 childId: 0,
                 training: {
                   id: 0,
-                  group: {} as TrainingGroup,
-                  date: formData.date,
+                  group_name: "",
+                  times: formData.date
                 },
                 competition: undefined,
                 swimStyle: formData.swimStyle,

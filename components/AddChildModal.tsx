@@ -47,7 +47,7 @@ export const AddChildModal = ({
     }
 
     try {
-      const newChild = (await createChild(parentId, {
+      const newChild = (await createChild({
         loginName,
         displayName,
         password,

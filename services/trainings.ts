@@ -9,7 +9,7 @@ async function authHeader() {
 export async function create(data: {
   groupId: number;
   date: string;
-}): Promise<Training> {
+}): Promise<{ id: number }> {
   const raw = await apiFetch<{ trainingsId: number }>("/trainings", {
     method: "POST",
     headers: await authHeader(),
@@ -17,8 +17,6 @@ export async function create(data: {
   });
   return {
     id: raw.trainingsId,
-    group: { id: data.groupId } as never,
-    date: data.date,
   };
 }
 

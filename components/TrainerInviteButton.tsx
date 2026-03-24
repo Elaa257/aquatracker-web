@@ -56,7 +56,7 @@ export const TrainerInviteButton = () => {
       const { inviteToken } = await createInviteAction();
       const base = process.env.NEXT_PUBLIC_APP_URL ?? "";
       setInviteUrl(
-        `${base}/register/parent?invite=${inviteToken}&group=${selectedGroup.id}`,
+        `${base}/register/parent?invite=${inviteToken}&group=${selectedGroup.group_id}`,
       );
       setInviteRole("parent");
       setGroupStepOpen(false);
@@ -176,7 +176,7 @@ export const TrainerInviteButton = () => {
                         </span>
                       ) : (
                         groups.map((group) => (
-                          <MenuItem key={group.id}>
+                          <MenuItem key={group.group_id}>
                             <span
                               onClick={() => setSelectedGroup(group)}
                               className="cursor-pointer block px-4 py-2 text-sm text-gray-700 data-focus:bg-card data-focus:text-gray-900 dark:text-gray-300 dark:data-focus:text-white"
