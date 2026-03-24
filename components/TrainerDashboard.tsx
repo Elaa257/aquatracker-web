@@ -66,35 +66,33 @@ export const TrainerDashboard = ({
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 w-full">
       {selectedChild ? (
         <CardWithTabs
           tabs={[
             {
               name: "Training",
-              content:
-                selectedChild.trainingData.length > 0 ? (
-                  <TimeTable
-                    data={selectedChild.trainingData}
-                    isTrainer={true}
-                    memberName={selectedChild.displayName}
-                  />
-                ) : (
-                  <p className="mt-4">Keine Trainingsdaten vorhanden</p>
-                ),
+              content: (
+                <TimeTable
+                  data={selectedChild.trainingData}
+                  isTrainer={true}
+                  memberName={selectedChild.displayName}
+                  groupId={group.id}
+                  childId={selectedChild.userId}
+                />
+              ),
             },
             {
               name: "Wettkampf",
-              content:
-                selectedChild.competitionData.length > 0 ? (
-                  <TimeTable
-                    data={selectedChild.competitionData}
-                    isTrainer={true}
-                    memberName={selectedChild.displayName}
-                  />
-                ) : (
-                  <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
-                ),
+              content: (
+                <TimeTable
+                  data={selectedChild.competitionData}
+                  isTrainer={true}
+                  memberName={selectedChild.displayName}
+                  groupId={group.id}
+                  childId={selectedChild.userId}
+                />
+              ),
             },
             {
               name: "Feedback",
@@ -114,31 +112,25 @@ export const TrainerDashboard = ({
           tabs={[
             {
               name: "Training",
-              content:
-                allTrainingData.length > 0 ? (
-                  <TimeTable
-                    data={allTrainingData}
-                    showName={true}
-                    isTrainer={true}
-                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                  />
-                ) : (
-                  <p className="mt-4">Keine Trainingsdaten vorhanden</p>
-                ),
+              content: (
+                <TimeTable
+                  data={allTrainingData}
+                  showName={true}
+                  isTrainer={true}
+                  addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                />
+              ),
             },
             {
               name: "Wettkampf",
-              content:
-                allCompetitionData.length > 0 ? (
-                  <TimeTable
-                    data={allCompetitionData}
-                    showName={true}
-                    isTrainer={true}
-                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                  />
-                ) : (
-                  <p className="mt-4">Keine Wettkampfdaten vorhanden</p>
-                ),
+              content: (
+                <TimeTable
+                  data={allCompetitionData}
+                  showName={true}
+                  isTrainer={true}
+                  addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
+                />
+              ),
             },
             {
               name: "Feedback",

@@ -1,30 +1,65 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { clearSession } from "./sessions";
-import { api } from "@/lib/api";
-import type { RegisterInput } from "@/lib/api";
-import type { ProfileType } from "@/types/dto/UserProfile";
+import { clearSession, getToken } from "./sessions";
 
-async function setSessionCookies(token: string) {
-  const cookieStore = await cookies();
-  cookieStore.set("session", token, {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+export async function apiClient(endpoint: string, options: RequestInit) {
+  const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
+  const res = await fetch(`${url}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
   });
-  cookieStore.set("client", token, {
-    httpOnly: false,
-    secure: false,
-    sameSite: "lax",
-  });
+
+  if (!res.ok) {
+    const rawText = await res.text();
+    let errorData: { error?: string } = {};
+    try {
+      errorData = JSON.parse(rawText);
+    } catch {
+      /* not json */
+    }
+    throw new Error(
+      `[${res.status}] ${res.url} → ${errorData.error || rawText || "API request failed"}`,
+    );
+  }
+
+  return res.json();
 }
 
-export async function registerUser(data: RegisterInput) {
+export async function registerUser(data: {
+  login_name: string;
+  display_name: string;
+  password: string;
+  role: string;
+  hasAccepted: boolean;
+}) {
   try {
-    const { token, user } = await api.register(data);
-    await setSessionCookies(token);
-    return user;
+    const response = await apiClient(`/auth/register/${data.role}`, {
+      method: "POST",
+      body: JSON.stringify({
+        login_name: data.login_name,
+        display_name: data.display_name,
+        password: data.password,
+        hasAccepted: data.hasAccepted,
+      }),
+    });
+
+    const cookieStore = await cookies();
+    cookieStore.set("session", response.token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    cookieStore.set("client", response.token, {
+      httpOnly: false,
+      secure: false,
+      sameSite: "lax",
+    });
+    return response.user;
   } catch (error) {
     console.error("Registration error:", error);
     throw error;
@@ -33,9 +68,32 @@ export async function registerUser(data: RegisterInput) {
 
 export async function loginUser(login_name: string, password: string) {
   try {
-    const { token, user } = await api.login(login_name, password);
-    await setSessionCookies(token);
-    return user;
+    console.log(
+      "[LOGIN] attempting login for:",
+      login_name,
+      "| API_BASE_URL:",
+      process.env.API_BASE_URL || "https://dev.aquatracker.tech/api",
+    );
+    const response = await apiClient("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ login_name, password }),
+    });
+    console.log("[LOGIN] response:", JSON.stringify(response, null, 2));
+
+    const cookieStore = await cookies();
+    cookieStore.set("session", response.token, {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    cookieStore.set("client", response.token, {
+      httpOnly: false,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    return response.user;
   } catch (error) {
     console.error("Login error:", error);
     throw error;

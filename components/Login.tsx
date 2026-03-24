@@ -1,15 +1,19 @@
 "use client";
 import { useAuth } from "@/hooks/useAuth";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { SubmitEvent } from "react";
 import TextInput from "./basic/text_input";
 
 export default function LoginForm() {
-  const { login, error, isSignedIn } = useAuth();
+  const { login, isSignedIn, error } = useAuth();
+  const router = useRouter();
 
-  if (isSignedIn) {
-    redirect("/profile");
-  }
+  useEffect(() => {
+    if (isSignedIn) {
+      router.replace("/profile");
+    }
+  }, [isSignedIn, router]);
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,9 +23,6 @@ export default function LoginForm() {
       password: formData.get("password") as string,
     };
     await login(data.login_name, data.password);
-    if (!error) {
-      redirect("/profile");
-    }
   };
 
   return (
@@ -51,6 +52,7 @@ export default function LoginForm() {
             required
           />
         </div>
+        {error && <p className="text-red-600 text-sm text-center">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"

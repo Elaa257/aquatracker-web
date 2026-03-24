@@ -1,22 +1,41 @@
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
+"use client";
+
+import { useState } from "react";
+import { CheckList, TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PencilIcon } from "@heroicons/react/16/solid";
+import { EditCheckListModal } from "@/components/EditCheckListModal";
 
 export const TrainingCheckList = ({
   group,
   isTrainer,
+  onGroupUpdate,
 }: {
   group: TrainingGroup;
   isTrainer?: boolean;
+  onGroupUpdate?: (group: TrainingGroup) => void;
 }) => {
+  const [editingList, setEditingList] = useState<CheckList | null>(null);
+
+  const handleSave = (
+    checkListId: number,
+    updatedElements: CheckList["elements"],
+  ) => {
+    // TODO: connect to backend
+    const updatedCheckList = (group.checkList ?? []).map((cl) =>
+      cl.id === checkListId ? { ...cl, elements: updatedElements } : cl,
+    );
+    onGroupUpdate?.({ ...group, checkList: updatedCheckList });
+  };
+
   return (
     <div className="space-y-3">
-      {group.checkList.map((list, index) => (
+      {(group.checkList ?? []).map((list, index) => (
         <div className="space-y-3" key={index}>
           <div className="flex items-center justify-between">
             <h2 className="text-md font-semibold text-gray-900">{list.name}</h2>
             {isTrainer && (
               <button
-                onClick={() => {} /*TODO*/}
+                onClick={() => setEditingList(list)}
                 className="p-2 rounded hover:bg-gray-200"
                 title="Bearbeiten"
               >
@@ -29,16 +48,23 @@ export const TrainingCheckList = ({
             {list.elements.map((element, index) => (
               <li
                 key={index}
-                className="flex items-center gap-2 rounded-lg bg-white border border-sky-100 px-2 py-2 text-sm"
+                className="rounded-lg bg-white border border-sky-100 px-2 py-2 text-sm"
               >
-                <div className="flex flex-col">
-                  <span>{element.text}</span>
-                </div>
+                {element.text}
               </li>
             ))}
           </ul>
         </div>
       ))}
+
+      {editingList && (
+        <EditCheckListModal
+          checkList={editingList}
+          open={true}
+          setOpen={(open) => !open && setEditingList(null)}
+          onSave={(elements) => handleSave(editingList.id, elements)}
+        />
+      )}
     </div>
   );
 };

@@ -50,7 +50,7 @@ export const AddPerformanceModal = ({
     onAdd({
       swimStyle,
       distanceM: typeof distanceM === "number" ? distanceM : 0,
-      date: selectedDate ? format(selectedDate, "dd.MM.yyyy") : "",
+      date: selectedDate ? format(selectedDate, "yyyy-MM-dd") : "",
       timeMS: seconds * 1000 + milliseconds,
       feedback,
     });

@@ -4,11 +4,12 @@ import ProfileImageUpload from "@/components/ProfileImageUpload";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
-import { ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
-import { updateProfile, uploadProfileImage } from "@/lib/actions";
+import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
+import { useEffect, useState } from "react";
 import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";
+import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import { getGroups, joinGroup, leaveGroup, updateUser } from "@/lib/clientApi";
 
 export const EditProfileModal = ({
   open,
@@ -35,15 +36,45 @@ export const EditProfileModal = ({
 
   const [fileToUpload, setFileToUpload] = useState<File | null>(null);
 
+  const [allGroups, setAllGroups] = useState<TrainingGroup[]>([]);
+  const [childGroups, setChildGroups] = useState<TrainingGroup[]>(
+    selectedProfile.role === Role.child
+      ? (selectedProfile as ChildProfile).groups
+      : [],
+  );
+
+  useEffect(() => {
+    if (selectedProfile.role === Role.child) {
+      const profileGroups = (selectedProfile as ChildProfile).groups;
+      getGroups().then((fetchedGroups) => {
+        setAllGroups(fetchedGroups);
+        setChildGroups(profileGroups);
+      });
+    }
+  }, [selectedProfile]);
+
+  const handleJoin = async (group: TrainingGroup) => {
+    await joinGroup(group.id, selectedProfile.userId);
+    setChildGroups((prev) => [...prev, group]);
+  };
+
+  const handleLeave = async (group: TrainingGroup) => {
+    await leaveGroup(group.id, selectedProfile.userId);
+    setChildGroups((prev) => prev.filter((g) => g.id !== group.id));
+  };
+
   const [error, setError] = useState<string | null>(null);
 
   const reset = () => {
     setPasswordError("");
     setPassword("");
     setPasswordConfirm("");
-    setSelectedProfile(selectedProfile);
-    setDisplayName(selectedProfile.displayName);
-    setProfileImg(selectedProfile.imagePath);
+    setCurrentPassword("");
+    setFileToUpload(null);
+    setError(null);
+    setSelectedProfile(profile);
+    setDisplayName(profile.displayName);
+    setProfileImg(profile.imagePath);
   };
 
   const handleSelectedProfileChange = (index: number) => {
@@ -59,6 +90,7 @@ export const EditProfileModal = ({
     setProfileImg("");
     setFileToUpload(null);
   };
+
   const handleSave = async (): Promise<boolean> => {
     setError(null);
 
@@ -78,7 +110,8 @@ export const EditProfileModal = ({
       let uploadedUrl = profileImg;
 
       if (selectedProfile.imagePath !== profileImg && fileToUpload) {
-        uploadedUrl = await uploadProfileImage(fileToUpload);
+        // uploadProfileImage not available via API; keep local URL
+        uploadedUrl = URL.createObjectURL(fileToUpload);
       }
 
       const updatedProfile = {
@@ -86,15 +119,19 @@ export const EditProfileModal = ({
         displayName,
         profileImg: uploadedUrl,
         ...(password ? { password } : {}),
+        currentPassword,
       };
 
-      const savedProfile = await updateProfile(updatedProfile, currentPassword);
+      const savedProfile = await updateUser(
+        selectedProfile.userId,
+        updatedProfile,
+      );
 
-      if (savedProfile) {
-        onSave(savedProfile);
-      }
-
-      reset();
+      const profileToPropagate =
+        selectedProfile.role === Role.child
+          ? ({ ...selectedProfile, groups: childGroups } as ChildProfile)
+          : (savedProfile ?? selectedProfile);
+      onSave(profileToPropagate);
       return true;
     } catch {
       setError("Änderungen konnten nicht gespeichert werden.");
@@ -107,8 +144,9 @@ export const EditProfileModal = ({
       label: "Speichern",
       onClick: async () => {
         const success = await handleSave();
-        if (!success) {
-          setOpen(true);
+        if (success) {
+          reset();
+          setOpen(false);
         }
       },
       hasVariantColor: true,
@@ -147,8 +185,10 @@ export const EditProfileModal = ({
                   Kinder bearbeiten möchtest.
                 </label>
                 <Dropdown
-                  title={selectedProfile.loginName}
-                  values={profileOptions.map((p) => p.loginName)}
+                  title={`${selectedProfile.displayName} (${selectedProfile.loginName})`}
+                  values={profileOptions.map(
+                    (p) => `${p.displayName} (${p.loginName})`,
+                  )}
                   onSelect={(index) => handleSelectedProfileChange(index)}
                 />
               </div>
@@ -185,6 +225,57 @@ export const EditProfileModal = ({
               onChange={(e) => setPasswordConfirm(e.target.value)}
               placeholder="Neues Passwort wiederholen"
             />
+
+            {selectedProfile.role === Role.child && (
+              <div className="flex flex-col space-y-2">
+                <label className="text-sm font-medium">Trainingsgruppen</label>
+
+                {childGroups.length > 0 && (
+                  <div className="flex flex-col gap-1">
+                    {childGroups.map((g) => (
+                      <div
+                        key={g.id}
+                        className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm"
+                      >
+                        <span>{g.name}</span>
+                        <Button
+                          onClick={() => handleLeave(g)}
+                          className="text-xs px-2 py-1"
+                        >
+                          Verlassen
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {allGroups.filter(
+                  (g) => !childGroups.find((cg) => cg.id === g.id),
+                ).length > 0 && (
+                  <div className="flex flex-col gap-1">
+                    <span className="text-xs text-gray-500">
+                      Verfügbare Gruppen
+                    </span>
+                    {allGroups
+                      .filter((g) => !childGroups.find((cg) => cg.id === g.id))
+                      .map((g) => (
+                        <div
+                          key={g.id}
+                          className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm opacity-70"
+                        >
+                          <span>{g.name}</span>
+                          <Button
+                            onClick={() => handleJoin(g)}
+                            className="text-xs px-2 py-1"
+                          >
+                            Beitreten
+                          </Button>
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="flex flex-col items-center justify-center pt-2 space-y-2">
               <ProfileImageUpload

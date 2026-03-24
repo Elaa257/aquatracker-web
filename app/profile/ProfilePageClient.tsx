@@ -9,10 +9,11 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
-import { getCurrentUserProfile } from "@/lib/actions";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
+import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
+import { useModal } from "@/components/layout/ModalContext";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -40,8 +41,9 @@ export default function ProfilePageClient({
     }
   };
 
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const { isEditProfileOpen, setIsEditProfileOpen } = useModal();
 
+  const [addChildOpen, setAddChildOpen] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
 
   const [selectedProfileId, setSelectedProfileId] = useState<number>();
@@ -62,19 +64,26 @@ export default function ProfilePageClient({
               selectedGroup={selectedGroup}
               onChildSelect={handleChildSelect}
               onTrainingsGroupSelect={setSelectedGroup}
+              onAddChild={
+                profile.role === Role.parent
+                  ? () => setAddChildOpen(true)
+                  : undefined
+              }
             />
           </Card>
 
           {selectedGroup && (
             <Card>
               {profile.role === Role.child ? (
-                <div className="flex flex-col gap-3">
-                  <TrainingInfo group={selectedGroup} isTrainer={false} />
-                </div>
+                <TrainingInfo group={selectedGroup} isTrainer={false} />
               ) : profile.role === Role.parent && selectedChild ? (
                 <TrainingInfo group={selectedGroup} isTrainer={false} />
               ) : profile.role === Role.trainer ? (
-                <TrainingInfo group={selectedGroup} isTrainer={true} />
+                <TrainingInfo
+                  group={selectedGroup}
+                  isTrainer={true}
+                  onGroupUpdate={setSelectedGroup}
+                />
               ) : null}
             </Card>
           )}
@@ -91,7 +100,7 @@ export default function ProfilePageClient({
               selectedChild={selectedChild}
             />
           ) : (
-            <Card>
+            <Card className="w-full lg:max-w-4xl">
               <div className="flex items-center justify-center py-10 text-center text-gray-500">
                 <div className="flex flex-col md:flex-row items-center gap-4">
                   <div className="flex flex-col gap-2 max-w-xs">
@@ -123,7 +132,9 @@ export default function ProfilePageClient({
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
           onSave={async (updatedProfile) => {
-            const refreshedProfile = await getCurrentUserProfile();
+            const refreshedProfile = (await fetch("/api/auth/profile").then(
+              (r) => r.json(),
+            )) as ProfileType;
             if (
               profile.role === Role.parent &&
               updatedProfile.role === Role.child
@@ -133,6 +144,21 @@ export default function ProfilePageClient({
             if (refreshedProfile) {
               setProfile(refreshedProfile);
             }
+          }}
+        />
+      )}
+
+      {addChildOpen && profile.role === Role.parent && (
+        <AddChildModal
+          open={addChildOpen}
+          setOpen={setAddChildOpen}
+          parentId={profile.userId}
+          onChildAdded={(newChild) => {
+            setProfile({
+              ...profile,
+              children: [...(profile.children ?? []), newChild],
+            });
+            setAddChildOpen(false);
           }}
         />
       )}
