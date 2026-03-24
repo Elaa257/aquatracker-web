@@ -1,7 +1,9 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { clearSession, getToken } from "./sessions";
+import { clearSession } from "./sessions";
+import { api } from "@/lib/api";
+import type { ProfileType } from "@/types/dto/UserProfile";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
   const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
