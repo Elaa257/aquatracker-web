@@ -13,6 +13,7 @@ import Button from "@/components/basic/button";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { AddPerformanceModal } from "@/components/AddPerformanceModal";
 import { toast } from "sonner";
+import { createTrainingWithPerformance } from "@/lib/clientApi";
 
 export const TimeTable = ({
   data,
@@ -20,12 +21,16 @@ export const TimeTable = ({
   isTrainer,
   addDisabledReason,
   memberName,
+  groupId,
+  childId,
 }: {
   data: PerformanceWithMember[];
   showName?: boolean;
   isTrainer?: boolean;
   addDisabledReason?: string;
   memberName?: string;
+  groupId?: number;
+  childId?: number;
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
@@ -95,24 +100,45 @@ export const TimeTable = ({
         <AddPerformanceModal
           open={isAddModalOpen}
           setOpen={setIsAddModalOpen}
-          onAdd={(formData) => {
-            // TODO: connect to backend
-            const newEntry: PerformanceWithMember = {
-              id: Date.now(),
-              childId: 0,
-              training: {
-                id: 0,
-                group_name: "",
-                times: formData.date,
-              },
-              competition: undefined,
-              swimStyle: formData.swimStyle,
-              distanceM: formData.distanceM,
-              timeMS: formData.timeMS,
-              feedback: formData.feedback,
-              memberName,
-            };
-            setLocalEntries((prev) => [...prev, newEntry]);
+          onAdd={async (formData) => {
+            if (groupId != null && childId != null) {
+              try {
+                const performance = await createTrainingWithPerformance({
+                  groupId,
+                  childId,
+                  swimStyle: formData.swimStyle,
+                  distanceM: formData.distanceM,
+                  date: formData.date,
+                  timeMS: formData.timeMS,
+                  feedback: formData.feedback,
+                });
+                const newEntry: PerformanceWithMember = {
+                  ...performance,
+                  memberName,
+                };
+                setLocalEntries((prev) => [...prev, newEntry]);
+              } catch {
+                toast.error("Leistung konnte nicht gespeichert werden.");
+              }
+            } else {
+              // Fallback: local-only entry (no groupId/childId available)
+              const newEntry: PerformanceWithMember = {
+                id: Date.now(),
+                childId: 0,
+                training: {
+                  id: 0,
+                  group: {} as TrainingGroup,
+                  date: formData.date,
+                },
+                competition: undefined,
+                swimStyle: formData.swimStyle,
+                distanceM: formData.distanceM,
+                timeMS: formData.timeMS,
+                feedback: formData.feedback,
+                memberName,
+              };
+              setLocalEntries((prev) => [...prev, newEntry]);
+            }
             setIsAddModalOpen(false);
           }}
         />

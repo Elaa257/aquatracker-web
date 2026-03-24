@@ -1,10 +1,11 @@
+import { getProfile } from "@/services/auth";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
 import { getClubs, getCurrentUser } from "@/lib/actions";
 import { ProfileType } from "@/types/dto/UserProfile";
 
 export default async function ProfilePage() {
-  const profile: ProfileType = await getCurrentUser();
+  const profile = await getProfile();
 
   if (!profile) {
     notFound();

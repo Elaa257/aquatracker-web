@@ -42,7 +42,7 @@ export const ChildProfileCard = ({
         <TextInput
           type={TextInputType.TEXT}
           title="Trainer"
-          value={selectedGroup.trainer}
+          value={selectedGroup.trainer?.displayName}
           readOnly
           disabled
         />

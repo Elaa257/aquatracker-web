@@ -9,7 +9,6 @@ import { ChildDashboard } from "@/components/ChildDashboard";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 import { EditProfileModal } from "@/components/EditProfileModal";
-import { getCurrentUserProfile } from "@/app/api";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
@@ -25,6 +24,7 @@ import {
 } from "@/lib/actions";
 import GroupModal from "@/components/GroupModal";
 import { useModal } from "@/components/layout/ModalContext";
+
 export default function ProfilePageClient({
   currentProfile,
   clubs,
@@ -243,7 +243,9 @@ export default function ProfilePageClient({
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
           onSave={async (updatedProfile) => {
-            const refreshedProfile = await getCurrentUserProfile();
+            const refreshedProfile = (await fetch("/api/auth/profile").then(
+              (r) => r.json(),
+            )) as ProfileType;
             if (
               profile.role === Role.parent &&
               updatedProfile.role === Role.child

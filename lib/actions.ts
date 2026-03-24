@@ -15,8 +15,16 @@ export async function apiClient(endpoint: string, options: RequestInit) {
   });
 
   if (!res.ok) {
-    const errorData = await res.json();
-    throw new Error(errorData.error || "API request failed");
+    const rawText = await res.text();
+    let errorData: { error?: string } = {};
+    try {
+      errorData = JSON.parse(rawText);
+    } catch {
+      /* not json */
+    }
+    throw new Error(
+      `[${res.status}] ${res.url} → ${errorData.error || rawText || "API request failed"}`,
+    );
   }
 
   return res.json();
@@ -61,10 +69,17 @@ export async function registerUser(data: {
 
 export async function loginUser(login_name: string, password: string) {
   try {
+    console.log(
+      "[LOGIN] attempting login for:",
+      login_name,
+      "| API_BASE_URL:",
+      process.env.API_BASE_URL || "https://dev.aquatracker.tech/api",
+    );
     const response = await apiClient("/auth/login", {
       method: "POST",
       body: JSON.stringify({ login_name, password }),
     });
+    console.log("[LOGIN] response:", JSON.stringify(response, null, 2));
 
     const cookieStore = await cookies();
     cookieStore.set("session", response.token, {
