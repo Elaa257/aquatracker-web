@@ -25,16 +25,13 @@ export const ProfileCard = ({
     <div>
       <div className="flex justify-center">
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
-          {/*TODO: default placeholder image*/}
-          {profile.imagePath && (
-            <Image
-              src={profile.imagePath}
-              alt={"Profilbild"}
-              width={170}
-              height={170}
-              className="object-cover w-full h-full rounded-full"
-            />
-          )}
+          <Image
+            src={profile.imagePath || "/default-avatar.svg"}
+            alt={"Profilbild"}
+            width={170}
+            height={170}
+            className="object-cover w-full h-full rounded-full"
+          />
         </div>
       </div>
 

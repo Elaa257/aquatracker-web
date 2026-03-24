@@ -21,7 +21,7 @@ export const TrainingCheckList = ({
     updatedElements: CheckList["elements"],
   ) => {
     // TODO: connect to backend
-    const updatedCheckList = group.checkList.map((cl) =>
+    const updatedCheckList = (group.checkList ?? []).map((cl) =>
       cl.id === checkListId ? { ...cl, elements: updatedElements } : cl,
     );
     onGroupUpdate?.({ ...group, checkList: updatedCheckList });
@@ -29,7 +29,7 @@ export const TrainingCheckList = ({
 
   return (
     <div className="space-y-3">
-      {group.checkList.map((list, index) => (
+      {(group.checkList ?? []).map((list, index) => (
         <div className="space-y-3" key={index}>
           <div className="flex items-center justify-between">
             <h2 className="text-md font-semibold text-gray-900">{list.name}</h2>

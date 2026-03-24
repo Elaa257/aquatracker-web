@@ -6,16 +6,10 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
 import { useEffect, useState } from "react";
-import {
-  getGroups,
-  joinGroup,
-  leaveGroup,
-  updateProfile,
-  uploadProfileImage,
-} from "@/app/api";
 import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
+import { getGroups, joinGroup, leaveGroup, updateUser } from "@/lib/clientApi";
 
 export const EditProfileModal = ({
   open,
@@ -51,10 +45,10 @@ export const EditProfileModal = ({
 
   useEffect(() => {
     if (selectedProfile.role === Role.child) {
-      const groups = (selectedProfile as ChildProfile).groups;
+      const profileGroups = (selectedProfile as ChildProfile).groups;
       getGroups().then((fetchedGroups) => {
         setAllGroups(fetchedGroups);
-        setChildGroups(groups);
+        setChildGroups(profileGroups);
       });
     }
   }, [selectedProfile]);
@@ -75,9 +69,12 @@ export const EditProfileModal = ({
     setPasswordError("");
     setPassword("");
     setPasswordConfirm("");
-    setSelectedProfile(selectedProfile);
-    setDisplayName(selectedProfile.displayName);
-    setProfileImg(selectedProfile.imagePath);
+    setCurrentPassword("");
+    setFileToUpload(null);
+    setError(null);
+    setSelectedProfile(profile);
+    setDisplayName(profile.displayName);
+    setProfileImg(profile.imagePath);
   };
 
   const handleSelectedProfileChange = (index: number) => {
@@ -93,6 +90,7 @@ export const EditProfileModal = ({
     setProfileImg("");
     setFileToUpload(null);
   };
+
   const handleSave = async (): Promise<boolean> => {
     setError(null);
 
@@ -112,7 +110,8 @@ export const EditProfileModal = ({
       let uploadedUrl = profileImg;
 
       if (selectedProfile.imagePath !== profileImg && fileToUpload) {
-        uploadedUrl = await uploadProfileImage(fileToUpload);
+        // uploadProfileImage not available via API; keep local URL
+        uploadedUrl = URL.createObjectURL(fileToUpload);
       }
 
       const updatedProfile = {
@@ -120,15 +119,19 @@ export const EditProfileModal = ({
         displayName,
         profileImg: uploadedUrl,
         ...(password ? { password } : {}),
+        currentPassword,
       };
 
-      const savedProfile = await updateProfile(updatedProfile, currentPassword);
+      const savedProfile = await updateUser(
+        selectedProfile.userId,
+        updatedProfile,
+      );
 
-      if (savedProfile) {
-        onSave(savedProfile);
-      }
-
-      reset();
+      const profileToPropagate =
+        selectedProfile.role === Role.child
+          ? ({ ...selectedProfile, groups: childGroups } as ChildProfile)
+          : (savedProfile ?? selectedProfile);
+      onSave(profileToPropagate);
       return true;
     } catch {
       setError("Änderungen konnten nicht gespeichert werden.");
@@ -141,8 +144,9 @@ export const EditProfileModal = ({
       label: "Speichern",
       onClick: async () => {
         const success = await handleSave();
-        if (!success) {
-          setOpen(true);
+        if (success) {
+          reset();
+          setOpen(false);
         }
       },
       hasVariantColor: true,

@@ -1,9 +1,9 @@
-import { getCurrentUserProfile } from "@/app/api";
+import { getProfile } from "@/services/auth";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
 
 export default async function ProfilePage() {
-  const profile = await getCurrentUserProfile();
+  const profile = await getProfile();
 
   if (!profile) {
     notFound();

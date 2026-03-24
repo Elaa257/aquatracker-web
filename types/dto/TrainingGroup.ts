@@ -15,7 +15,7 @@ export interface CheckList {
 
 export interface TrainingGroup {
   id: number;
-  trainer: TrainerProfile;
+  trainer?: TrainerProfile;
   name: string;
   times: string;
   checkList: CheckList[];
