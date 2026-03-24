@@ -120,7 +120,7 @@ export async function loginAction(formData: FormData) {
 
 export async function getCurrentUser() {
   try {
-    return await apiClient("/profile", {
+    return await apiClient("/auth/profile", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${await getToken()}`,

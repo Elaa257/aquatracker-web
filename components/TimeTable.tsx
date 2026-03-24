@@ -1,27 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   PerformanceData,
   PerformanceWithMember,
 } from "@/types/dto/PerformanceData";
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import Modal from "@/components/basic/modal";
 import { ColorVariant } from "@/types/theme/color_variants";
 import Table from "@/components/basic/table";
 import { formatMilliseconds } from "@/app/util/formatMiliseconds";
 import Button from "@/components/basic/button";
 import { PlusIcon } from "@heroicons/react/20/solid";
-import { AddPerformanceModal } from "@/components/AddPerformanceModal";
 import { toast } from "sonner";
-import { createTrainingWithPerformance } from "@/lib/clientApi";
 
 export const TimeTable = ({
   data,
   showName,
   isTrainer,
   addDisabledReason,
-  onAddClick,
+  onAddClickAction,
 }: {
   data?: PerformanceWithMember[];
   showName?: boolean;
@@ -30,14 +27,10 @@ export const TimeTable = ({
   memberName?: string;
   groupId?: number;
   childId?: number;
-  onAddClick?: () => void;
+  onAddClickAction?: () => void;
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRow, setSelectedRow] = useState<PerformanceData | null>(null);
-
-  //const [localEntries, setLocalEntries] = useState<PerformanceWithMember[]>([]);
-
-  //const allData = data ? [...data, ...localEntries] : undefined;
 
   const openModal = (row: PerformanceData) => {
     setSelectedRow(row);
@@ -49,7 +42,7 @@ export const TimeTable = ({
       toast.warning(addDisabledReason);
       return;
     }
-    onAddClick?.();
+    onAddClickAction?.();
   };
 
   const columns = [

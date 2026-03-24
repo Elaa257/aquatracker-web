@@ -10,7 +10,6 @@ import { TrainerFeedbackTab } from "@/components/TrainerFeedbackTab";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import Button from "@/components/basic/button";
-import Modal from "@/components/basic/modal";
 import { AddPerformanceModal } from "@/components/AddPerformanceModal";
 import { createTrainingWithPerformance } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
@@ -90,18 +89,24 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.trainingData.length > 0 ? (
                   <TimeTable
-                      data={[
-                          ...(selectedChild.trainingData),
-                          ...entries,
-                      ]}
+                    data={[...selectedChild.trainingData, ...entries]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
-                    onAddClick={handleOpenAddModal}
+                    onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
-                  <p className="p-4 sm:p-6 text-sm text-gray-500">
-                    Keine Trainingsdaten vorhanden
-                  </p>
+                  <div>
+                    <p className="p-4 sm:p-6 text-sm text-gray-500">
+                      Keine Trainingsdaten vorhanden
+                    </p>
+                    <Button
+                      colorVariant={ColorVariant.DEFAULT}
+                      isIconButton
+                      onClick={handleOpenAddModal}
+                    >
+                      <PlusIcon className="size-6" />
+                    </Button>
+                  </div>
                 ),
             },
             {
@@ -109,18 +114,24 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.competitionData.length > 0 ? (
                   <TimeTable
-                      data={[
-                          ...(selectedChild.competitionData),
-                          ...entries,
-                      ]}
+                    data={[...selectedChild.competitionData, ...entries]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
-                    onAddClick={handleOpenAddModal}
+                    onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
-                  <p className="p-4 sm:p-6 text-sm text-gray-500">
-                    Keine Wettkampfdaten vorhanden
-                  </p>
+                  <div>
+                    <p className="p-4 sm:p-6 text-sm text-gray-500">
+                      Keine Wettkampfdaten vorhanden
+                    </p>
+                    <Button
+                      colorVariant={ColorVariant.DEFAULT}
+                      isIconButton
+                      onClick={handleOpenAddModal}
+                    >
+                      <PlusIcon className="size-6" />
+                    </Button>
+                  </div>
                 ),
             },
             {
@@ -148,7 +159,7 @@ export const TrainerDashboard = ({
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                    onAddClick={handleOpenAddModal}
+                    onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
                   <div>
@@ -158,7 +169,13 @@ export const TrainerDashboard = ({
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
                       isIconButton
-                      onClick={handleOpenAddModal}
+                      onClick={() => {
+                        if (!selectedChild) {
+                          toast.warning("Bitte wähle zuerst ein Kind aus.");
+                          return;
+                        }
+                        handleOpenAddModal();
+                      }}
                     >
                       <PlusIcon className="size-6" />
                     </Button>
@@ -174,12 +191,27 @@ export const TrainerDashboard = ({
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                    onAddClick={handleOpenAddModal}
+                    onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
-                  <p className="p-4 sm:p-6 text-sm text-gray-500">
-                    Keine Wettkampfdaten vorhanden
-                  </p>
+                  <div>
+                    <p className="p-4 sm:p-6 text-sm text-gray-500">
+                      Keine Wettkampfdaten vorhanden
+                    </p>
+                    <Button
+                      colorVariant={ColorVariant.DEFAULT}
+                      isIconButton
+                      onClick={() => {
+                        if (!selectedChild) {
+                          toast.warning("Bitte wähle zuerst ein Kind aus.");
+                          return;
+                        }
+                        handleOpenAddModal();
+                      }}
+                    >
+                      <PlusIcon className="size-6" />
+                    </Button>
+                  </div>
                 ),
             },
             {
