@@ -20,7 +20,7 @@ interface TrainerFeedbackTabProps {
 }
 
 const inputClass =
-  "block w-full rounded-md bg-card px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary placeholder:text-gray-400 sm:text-sm/6 dark:text-white dark:outline-white/10 dark:placeholder:text-gray-500";
+  "block w-full rounded-md bg-card px-3 py-1.5 text-base text-on-surface outline-1 -outline-offset-1 outline-gray-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary placeholder:text-gray-400 sm:text-sm/6 dark:outline-white/10 dark:placeholder:text-gray-500";
 
 export const TrainerFeedbackTab = ({
   selectedChild,

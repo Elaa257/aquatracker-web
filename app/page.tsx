@@ -25,12 +25,12 @@ export default function Home() {
 
       <div className="relative z-10 flex flex-col mx-2 md:mx-0">
         <div className="flex flex-col items-center justify-start gap-3 mt-16 mb-10">
-          <h1 className="flex text-4xl font-semibold mb-8 text-white w-4/5 justify-center items-center text-center md:text-left">
+          <h1 className="flex text-4xl font-semibold mb-8 text-on-color-variant w-4/5 justify-center items-center text-center md:text-left">
             Willkommen bei AquaTracker!
           </h1>
 
           <div className="flex flex-col md:flex-row items-center justify-center w-11/12 md:w-4/5 mb-8 gap-6 md:gap-8">
-            <div className="mt-4 px-5 py-4 bg-gray-200 rounded-2xl max-w-mdg order-2 md:order-1 text-center md:text-left">
+            <div className="mt-4 px-5 py-4 bg-card rounded-2xl max-w-mdg order-2 md:order-1 text-center md:text-left">
               Hallo! Ich bin <strong>Finito</strong>!<br />
               Ich begleite dich durchs Schwimmtraining, zeige deine Fortschritte
               <span className="hidden md:block" />
@@ -62,15 +62,17 @@ export default function Home() {
             <CardWithHeading heading="Für Trainer und Trainerinnen">
               <ul className="list-disc list-outside space-y-1">
                 <li className="text-primary">
-                  <span className="text-black">Verwalte Trainingsgruppen</span>
+                  <span className="text-on-surface">
+                    Verwalte Trainingsgruppen
+                  </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Erfasse Schwimmzeiten und Fortschritte
                   </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Setze individuelle Ziele für jedes Kind
                   </span>
                 </li>
@@ -80,15 +82,17 @@ export default function Home() {
             <CardWithHeading heading="Für Eltern">
               <ul className="list-disc list-outside space-y-1">
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Erhalte wichtige Information zum Training
                   </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">Behalte Termine im Blick</span>
+                  <span className="text-on-surface">
+                    Behalte Termine im Blick
+                  </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Verfolge Fortschritte deines Kindes
                   </span>
                 </li>
@@ -98,17 +102,17 @@ export default function Home() {
             <CardWithHeading heading="Für junge Sportler und Sportlerinnen">
               <ul className="list-disc list-outside space-y-1">
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Schau dir deine Trainings- und Wettkampfergebnisse an
                   </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">
+                  <span className="text-on-surface">
                     Bekomme Feedback von deinem Trainer oder deiner Trainerin
                   </span>
                 </li>
                 <li className="text-primary">
-                  <span className="text-black">Verfolge deine Ziele</span>
+                  <span className="text-on-surface">Verfolge deine Ziele</span>
                 </li>
               </ul>
             </CardWithHeading>

@@ -31,7 +31,7 @@ export default function RegisterForm({ role }: { role: string }) {
   return (
     <div className="flex flex-col min-h-screen justify-center flex-1 ">
       <h1 className="text-3xl font-bold text-center my-6">Registrieren</h1>
-      <div className="bg-white rounded-lg shadow-lg w-full  max-w-xl p-8 mx-auto items-center">
+      <div className="bg-surface rounded-lg shadow-lg w-full  max-w-xl p-8 mx-auto items-center">
         <form onSubmit={handleSubmit} method="POST" className="space-y-7">
           <div>
             <TextInput
@@ -67,10 +67,10 @@ export default function RegisterForm({ role }: { role: string }) {
             Register
           </Button>
         </form>
-        <div className="mt-6 text-center text-gray-500 text-sm">
+        <div className="mt-6 text-center text-surface-alt text-sm">
           <span>
             Du hast schon ein Konto?{" "}
-            <a href="/login" className="text-blue-600 hover:underline">
+            <a href="/login" className="text-primary hover:underline">
               Login
             </a>
           </span>

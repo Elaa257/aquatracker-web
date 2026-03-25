@@ -23,6 +23,7 @@ interface InviteLinkModalProps {
   role: "parent" | "trainer";
 }
 
+/*TODO: use our components*/
 export const InviteLinkModal = ({
   open,
   onClose,
@@ -47,7 +48,7 @@ export const InviteLinkModal = ({
         <div className="flex min-h-full items-center justify-center p-4">
           <DialogPanel
             transition
-            className="relative w-full max-w-sm transform rounded-xl bg-surface text-on-surface shadow-xl outline outline-1 outline-white/10 transition-all data-closed:scale-95 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
+            className="relative w-full max-w-sm transform rounded-xl bg-surface text-on-surface shadow-xl outline outline-white/10 transition-all data-closed:scale-95 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
           >
             <div className="flex items-center justify-between px-5 pt-5 pb-3">
               <DialogTitle className="text-base font-semibold">

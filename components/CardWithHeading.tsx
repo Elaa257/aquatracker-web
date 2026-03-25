@@ -12,7 +12,7 @@ export const CardWithHeading = ({
   className = "",
 }: CardWithHeadingProps) => {
   return (
-    <div className={`bg-white/80 rounded-xl shadow py-4 w-xs ${className}`}>
+    <div className={`bg-surface/80 rounded-xl shadow py-4 w-xs ${className}`}>
       <h2 className="px-6">{heading}</h2>
 
       <hr className="border-primary w-full mb-3 mt-3" />
