@@ -4,6 +4,7 @@ import { useState } from "react";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PencilIcon } from "@heroicons/react/16/solid";
 import { EditTrainingTimesModal } from "@/components/EditTrainingTimesModal";
+import Button from "@/components/basic/button";
 
 export const TrainingHours = ({
   group,
@@ -24,19 +25,22 @@ export const TrainingHours = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-md font-semibold text-gray-900">Trainingszeiten</h2>
+        <h2 className="text-md font-semibold text-on-surface">
+          Trainingszeiten
+        </h2>
         {isTrainer && (
-          <button
+          <Button
             onClick={() => setModalOpen(true)}
-            className="p-2 rounded hover:bg-gray-200"
+            className="bg-transparent"
             title="Bearbeiten"
+            isIconButton={true}
           >
-            <PencilIcon className="h-5 w-5 text-gray-600" />
-          </button>
+            <PencilIcon className="h-5 w-5 text-on-surface" />
+          </Button>
         )}
       </div>
 
-      <p className="rounded-lg bg-sky-50 px-3 py-2 text-sky-800 text-sm sm:text-base">
+      <p className="rounded-lg bg-info text-on-info px-3 py-2  text-sm sm:text-base">
         {group.times}
       </p>
 

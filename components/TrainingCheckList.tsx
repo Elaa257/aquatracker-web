@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckList, TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PencilIcon } from "@heroicons/react/16/solid";
 import { EditCheckListModal } from "@/components/EditCheckListModal";
+import Button from "@/components/basic/button";
 
 export const TrainingCheckList = ({
   group,
@@ -32,15 +33,18 @@ export const TrainingCheckList = ({
       {(group.checkList ?? []).map((list, index) => (
         <div className="space-y-3" key={index}>
           <div className="flex items-center justify-between">
-            <h2 className="text-md font-semibold text-gray-900">{list.name}</h2>
+            <h2 className="text-md font-semibold text-on-surface">
+              {list.name}
+            </h2>
             {isTrainer && (
-              <button
+              <Button
                 onClick={() => setEditingList(list)}
-                className="p-2 rounded hover:bg-gray-200"
+                className="bg-transparent"
                 title="Bearbeiten"
+                isIconButton={true}
               >
-                <PencilIcon className="h-5 w-5 text-gray-600" />
-              </button>
+                <PencilIcon className="h-5 w-5 text-on-surface" />
+              </Button>
             )}
           </div>
 
@@ -48,7 +52,7 @@ export const TrainingCheckList = ({
             {list.elements.map((element, index) => (
               <li
                 key={index}
-                className="rounded-lg bg-white border border-sky-100 px-2 py-2 text-sm"
+                className="rounded-lg bg-surface border border-info px-2 py-2 text-sm"
               >
                 {element.text}
               </li>

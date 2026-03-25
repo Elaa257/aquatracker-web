@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="w-full px-6 py-4 bg-white text-gray-500 flex items-center justify-center z-30">
+    <footer className="w-full px-6 py-4 bg-surface text-on-surface-alt flex items-center justify-center z-30">
       <Link className="hover:underline" href="/privacy">
         Datenschutz
       </Link>
