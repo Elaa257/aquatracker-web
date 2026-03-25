@@ -3,7 +3,7 @@ import { loginUser, logoutUser, registerUser } from "@/lib/actions";
 import { decodeToken, getClientToken } from "@/lib/decode";
 import { User } from "@/types/user";
 import { useRouter } from "next/navigation";
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useRef, useState } from "react";
 
 export const AuthContext = createContext<{
   user: User | null;
@@ -39,6 +39,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [error, setError] = useState<string | null>(null);
   const [isSignedIn, setIsSignedIn] = useState(false);
   const router = useRouter();
+
+  const initializedRef = useRef(false);
+
   const login = async (login_name: string, password: string) => {
     setLoading(true);
     setError(null);
@@ -102,6 +105,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
     const token = getClientToken();
     if (token) {
       const decoded = decodeToken(token);
