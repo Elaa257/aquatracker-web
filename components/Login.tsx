@@ -25,9 +25,10 @@ export default function LoginForm() {
     await login(data.login_name, data.password);
   };
 
+  /*TODO: use our input*/
   return (
-    <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
-      <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
+    <div className="bg-surface rounded-lg shadow-lg p-8 w-full max-w-md">
+      <h1 className="text-3xl font-bold text-center text-primary mb-6">
         Anmelden
       </h1>
       <form onSubmit={handleSubmit} className="space-y-5">
@@ -52,7 +53,7 @@ export default function LoginForm() {
             required
           />
         </div>
-        {error && <p className="text-red-600 text-sm text-center">{error}</p>}
+        {error && <p className="text-error text-sm text-center">{error}</p>}
         <button
           type="submit"
           className="w-full bg-blue-600 text-white py-2 rounded font-semibold hover:bg-blue-700 transition"

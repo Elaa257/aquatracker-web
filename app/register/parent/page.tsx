@@ -1,9 +1,10 @@
 import RegisterForm from "@/components/RegisterForm";
+import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
 
 export default function RegisterParent() {
   return (
-    <div className="flex h-screen items-center justify-center">
+    <SubPageWrapper className="flex flex-col items-center pt-10">
       <RegisterForm role="parent" />
-    </div>
+    </SubPageWrapper>
   );
 }

@@ -40,6 +40,7 @@ export const EditCheckListModal = ({
     setElements((prev) => prev.filter((_, i) => i !== index));
   };
 
+  /*TODO: use our components*/
   return (
     <Modal
       open={open}

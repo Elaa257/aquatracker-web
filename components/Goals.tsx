@@ -37,7 +37,7 @@ export const Goals = ({
           </div>
         ) : (
           <div>
-            <h2 className="text-base md:text-lg font-semibold text-gray-900">
+            <h2 className="text-base md:text-lg font-semibold text-on-surface">
               Deine Trainingsziele
             </h2>
 
@@ -57,7 +57,7 @@ export const Goals = ({
           {goals.map((goal) => (
             <li
               key={goal.id}
-              className="flex items-center gap-3 rounded-lg bg-white border border-sky-100 px-3 py-2 text-sm"
+              className="flex items-center gap-3 rounded-lg bg-surface border border-info px-3 py-2 text-sm"
             >
               <div className="flex-shrink-0">
                 <Checkbox
@@ -71,14 +71,12 @@ export const Goals = ({
               <div className="flex flex-col">
                 <span
                   className={`text-sm ${
-                    goal.status ? "line-through text-gray-400" : "text-gray-800"
+                    goal.status
+                      ? "line-through text-card-alt"
+                      : "text-on-surface-alt"
                   }`}
                 >
                   {goal.description}
-                </span>
-
-                <span className="text-xs text-gray-500">
-                  Ziel bis: {goal.endDate}
                 </span>
               </div>
             </li>

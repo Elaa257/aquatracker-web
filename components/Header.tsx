@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { MoonIcon } from "@heroicons/react/16/solid";
 import { useAuth } from "@/hooks/useAuth";
 import Image from "next/image";
 import { Role } from "@/types/dto/UserProfile";
-import { CogIcon } from "@heroicons/react/20/solid";
 import { useModal } from "@/components/layout/ModalContext";
 import { TrainerInviteButton } from "@/components/TrainerInviteButton";
+import Button from "@/components/basic/button";
+import { ColorVariant } from "@/types/theme/color_variants";
+import { Cog6ToothIcon, UserIcon } from "@heroicons/react/16/solid";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Header() {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const isProfilePage = pathname === "/profile";
+
   const { isSignedIn, logout, user } = useAuth();
 
   const { setIsEditProfileOpen } = useModal();
@@ -17,53 +24,61 @@ export default function Header() {
   return (
     <header className="w-full px-6 py-5 bg-primary text-on-color-variant flex items-center justify-center">
       <div className="flex justify-center items-center">
-        <Image
-          src={"/AquaTracker-Lettering.svg"}
-          alt="Maskottchen"
-          width={80}
-          height={80}
-        />
+        <Link href="/">
+          <Image
+            src={"/AquaTracker-Lettering.svg"}
+            alt="Maskottchen"
+            width={80}
+            height={80}
+          />
+        </Link>
       </div>
 
-      <div className="flex items-center gap-2 ml-auto">
-        <button
-          onClick={() => console.log("clicked darkmode/lightmode")}
-          className="p-2 rounded mx-3"
-          title="Light mode / dark mode"
-        >
-          <MoonIcon className="h-6 w-6" />
-        </button>
-
-        {isSignedIn && user?.role === Role.trainer && <TrainerInviteButton />}
-
-        {isSignedIn && user?.role !== Role.child && (
-          <button
-            onClick={() => setIsEditProfileOpen(true)}
-            className="p-2 rounded"
-            title="Einstellungen"
+      <div className="flex items-center gap-3 ml-auto">
+        {isSignedIn && (
+          <Button
+            onClick={() => router.push("/profile")}
+            title="Profil"
+            colorVariant={ColorVariant.DEFAULT}
+            isIconButton={true}
           >
-            <CogIcon className="h-6 w-6" />
-          </button>
+            <UserIcon className="h-6 w-6 text-on-color-variant" />
+          </Button>
         )}
 
-        {isSignedIn && user?.role && (
-          <span className="text-sm capitalize opacity-80">{user.role}</span>
+        {isSignedIn && isProfilePage && user?.role !== Role.child && (
+          <Button
+            onClick={() => setIsEditProfileOpen(true)}
+            title="Einstellungen"
+            colorVariant={ColorVariant.DEFAULT}
+            isIconButton={true}
+          >
+            <Cog6ToothIcon className="h-6 w-6 text-on-color-variant" />
+          </Button>
+        )}
+
+        {isSignedIn && isProfilePage && user?.role === Role.trainer && (
+          <TrainerInviteButton />
         )}
 
         {isSignedIn ? (
-          <button
+          <Button
             onClick={logout}
-            className="rounded hover:underline transition"
+            title="Abmelden"
+            colorVariant={ColorVariant.DEFAULT}
+            className="text-base"
           >
             Abmelden
-          </button>
+          </Button>
         ) : (
-          <Link
-            href="/login"
-            className="bg-secondary rounded hover:underline transition"
+          <Button
+            onClick={() => router.push("/login")}
+            title="Abmelden"
+            colorVariant={ColorVariant.DEFAULT}
+            className="text-base"
           >
             Anmelden
-          </Link>
+          </Button>
         )}
       </div>
     </header>
