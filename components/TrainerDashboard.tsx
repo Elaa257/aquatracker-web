@@ -23,7 +23,15 @@ export const TrainerDashboard = ({
   selectedChild: ChildProfile | null;
 }) => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [entries, setEntries] = useState<PerformanceWithMember[]>([]);
+
+  const [isCompetition, setIsCompetition] = useState(false);
+
+  const [trainingEntries, setTrainingEntries] = useState<
+    PerformanceWithMember[]
+  >([]);
+  const [competitionEntries, setCompetitionEntries] = useState<
+    PerformanceWithMember[]
+  >([]);
 
   const handleOpenAddModal = () => {
     setIsAddModalOpen(true);
@@ -89,7 +97,7 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.trainingData.length > 0 ? (
                   <TimeTable
-                    data={[...selectedChild.trainingData, ...entries]}
+                    data={[...selectedChild.trainingData, ...trainingEntries]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={handleOpenAddModal}
@@ -114,10 +122,16 @@ export const TrainerDashboard = ({
               content:
                 selectedChild.competitionData.length > 0 ? (
                   <TimeTable
-                    data={[...selectedChild.competitionData, ...entries]}
+                    data={[
+                      ...selectedChild.competitionData,
+                      ...competitionEntries,
+                    ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
-                    onAddClickAction={handleOpenAddModal}
+                    onAddClickAction={() => {
+                      setIsCompetition(true);
+                      handleOpenAddModal();
+                    }}
                   />
                 ) : (
                   <div>
@@ -127,7 +141,10 @@ export const TrainerDashboard = ({
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
                       isIconButton
-                      onClick={handleOpenAddModal}
+                      onClick={() => {
+                        setIsCompetition(true);
+                        handleOpenAddModal();
+                      }}
                     >
                       <PlusIcon className="size-6" />
                     </Button>
@@ -135,7 +152,7 @@ export const TrainerDashboard = ({
                 ),
             },
             {
-              name: "Feedback",
+              name: "Trainingsziele",
               content: (
                 <TrainerFeedbackTab
                   selectedChild={selectedChild}
@@ -191,7 +208,10 @@ export const TrainerDashboard = ({
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                    onAddClickAction={handleOpenAddModal}
+                    onAddClickAction={() => {
+                      setIsCompetition(true);
+                      handleOpenAddModal();
+                    }}
                   />
                 ) : (
                   <div>
@@ -206,6 +226,7 @@ export const TrainerDashboard = ({
                           toast.warning("Bitte wähle zuerst ein Kind aus.");
                           return;
                         }
+                        setIsCompetition(true);
                         handleOpenAddModal();
                       }}
                     >
@@ -215,7 +236,7 @@ export const TrainerDashboard = ({
                 ),
             },
             {
-              name: "Feedback",
+              name: "Trainingsziele",
               content: (
                 <TrainerFeedbackTab
                   selectedChild={null}
@@ -249,9 +270,14 @@ export const TrainerDashboard = ({
                   ...performance,
                   memberName: selectedChild.displayName,
                 };
-                setEntries((prev) => [...prev, newEntry]);
+                if (isCompetition) {
+                  setCompetitionEntries((prev) => [...prev, newEntry]);
+                  setIsCompetition(false);
+                } else {
+                  setTrainingEntries((prev) => [...prev, newEntry]);
+                }
               } catch {
-                toast.error("Leistung konnte nicht gespeichert werden.");
+                toast.error("Eintrag konnte nicht gespeichert werden.");
               }
             } else {
               // Fallback: local-only entry (no groupId/childId available)
@@ -269,7 +295,12 @@ export const TrainerDashboard = ({
                 timeMS: formData.timeMS,
                 feedback: formData.feedback,
               };
-              setEntries((prev) => [...prev, newEntry]);
+              if (isCompetition) {
+                setCompetitionEntries((prev) => [...prev, newEntry]);
+                setIsCompetition(false);
+              } else {
+                setTrainingEntries((prev) => [...prev, newEntry]);
+              }
             }
             setIsAddModalOpen(false);
           }}
