@@ -4,15 +4,10 @@ import { CardWithHeading } from "@/components/CardWithHeading";
 import Image from "next/image";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
-  const { user } = useAuth();
-
-  useEffect(() => {
-    console.log("Current user from AuthContext:", user);
-  }, [user]);
+  const router = useRouter();
 
   return (
     <div className="relative min-h-screen">
@@ -51,7 +46,7 @@ export default function Home() {
           </div>
 
           <Button
-            onClick={() => console.log("clicked Call-to-Action")}
+            onClick={() => router.push("/profile")}
             className="mb-5 px-8 py-3 text-xl"
             colorVariant={ColorVariant.DEFAULT}
           >
