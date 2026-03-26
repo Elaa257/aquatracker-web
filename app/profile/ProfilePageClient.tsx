@@ -21,11 +21,13 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
+  
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]
       : null,
   );
+  
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );

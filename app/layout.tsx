@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ModalProvider } from "@/components/layout/ModalContext";
 import { Toaster } from "sonner";
-import FakeApiBanner from "@/components/FakeApiBanner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +36,6 @@ export default function RootLayout({
         <AuthProvider>
           <ModalProvider>
             <div className="min-h-screen flex flex-col">
-              <FakeApiBanner />
               <Header />
 
               <main className="flex-1">{children}</main>
