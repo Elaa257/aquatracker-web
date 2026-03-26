@@ -9,6 +9,7 @@ import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
 import {
+  ArrowLeftEndOnRectangleIcon,
   ArrowLeftStartOnRectangleIcon,
   ClipboardDocumentListIcon,
   Cog6ToothIcon,
@@ -101,7 +102,10 @@ export default function Header() {
             colorVariant={ColorVariant.DEFAULT}
             className="text-base"
           >
-            Anmelden
+            <div className="flex flex-row gap-2 items-center">
+              <ArrowLeftEndOnRectangleIcon className="h-6 w-6 text-on-color-variant" />
+              <span className="font-medium text-base">Anmelden</span>
+            </div>
           </Button>
         )}
       </div>
