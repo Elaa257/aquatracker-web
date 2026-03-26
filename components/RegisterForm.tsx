@@ -44,7 +44,7 @@ export default function RegisterForm({ role }: { role: string }) {
           </div>
           <div>
             <TextInput
-              title="Anzeige Name"
+              title="Anzeigename"
               name="displayName"
               placeholder="Display Name"
               required

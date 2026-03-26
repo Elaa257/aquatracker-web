@@ -17,6 +17,8 @@ export const ChildProfileCard = ({
 
   const selectedGroup = profile.groups.find((g) => g.id === selectedGroupId);
 
+  console.log(profile.club?.name);
+
   return (
     <>
       <TextInput
@@ -39,7 +41,7 @@ export const ChildProfileCard = ({
       {selectedGroup && (
         <TextInput
           type={TextInputType.TEXT}
-          title="Trainer"
+          title="Trainerin oder Trainer"
           value={selectedGroup.trainer?.displayName}
           readOnly
           disabled

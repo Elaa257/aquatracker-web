@@ -16,7 +16,7 @@ export default function Register() {
             onClick={() => router.push("/register/parent")}
           >
             <CardWithHeading
-              heading="Als Nutzer/Elternteil registrieren"
+              heading="Als Elternteil registrieren"
               className="transition-shadow duration-200 hover:shadow-lg cursor-pointer"
             >
               <p className="text-gray-700 text-base">
@@ -31,13 +31,13 @@ export default function Register() {
             onClick={() => router.push("/register/trainer")}
           >
             <CardWithHeading
-              heading="Als Trainer registrieren"
+              heading="Als Trainerin oder Trainer registrieren"
               className="transition-shadow duration-200 hover:shadow-lg cursor-pointer"
             >
               <p className="text-gray-700 text-base">
-                Vielen Dank, dass du dich freiwillig als Trainer registrieren
-                möchtest! Du kannst Trainingsgruppen verwalten und Kinder beim
-                Schwimmen unterstützen.
+                Registriere dich als Trainerin oder Trainer, um Trainingsgruppen
+                zu verwalten, wichtige Informationen zu teilen und Kinder beim
+                Schwimmen zu unterstützen.
               </p>
             </CardWithHeading>
           </button>
