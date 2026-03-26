@@ -9,5 +9,5 @@ export enum PostScope {
 export interface CreatePostData {
   title: string;
   content: string;
-  poll?: Poll;
+  polls?: Poll[];
 }

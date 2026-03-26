@@ -7,6 +7,8 @@ import {
   reportPost,
   getReportedPosts,
   getProfile,
+  voteForOption,
+  removeVote,
 } from "./actions";
 import { PostScope } from "@/lib/api/types";
 import TabBar from "@/components/basic/tab_bar";
@@ -145,6 +147,55 @@ export default function BulletinBoardPage() {
   const trainerProfile = isTrainer ? (profile as TrainerProfile) : null;
   const parentProfile = isParent ? (profile as ParentProfile) : null;
 
+  const applyVote = <T extends PostType>(
+    posts: T[],
+    postId: number,
+    pollId: number,
+    optionId: number,
+    displayName: string,
+    voted: boolean,
+  ): T[] =>
+    posts.map((p) =>
+      p.id !== postId
+        ? p
+        : {
+            ...p,
+            polls: p.polls?.map((poll) =>
+              poll.id !== pollId
+                ? poll
+                : {
+                    ...poll,
+                    options: poll.options.map((opt) =>
+                      opt.id !== optionId
+                        ? opt
+                        : {
+                            ...opt,
+                            votes: voted
+                              ? [...opt.votes, displayName]
+                              : opt.votes.filter((v) => v !== displayName),
+                          },
+                    ),
+                  },
+            ),
+          },
+    );
+
+  const handleVote = (
+    postId: number,
+    pollId: number,
+    optionId: number,
+    voted: boolean,
+  ) => {
+    const name = profile?.displayName ?? "";
+    setVerbandPosts((prev) => applyVote(prev, postId, pollId, optionId, name, voted));
+    setVereinPosts((prev) => applyVote(prev, postId, pollId, optionId, name, voted));
+    setGruppePosts(
+      (prev) => applyVote(prev, postId, pollId, optionId, name, voted) as GroupPost[],
+    );
+    if (voted) voteForOption(postId, pollId, optionId);
+    else removeVote(postId, pollId, optionId);
+  };
+
   const handleTabSelect = (i: number) => {
     setSelectedTab(i);
     setSelectedGroupId(null);
@@ -155,7 +206,7 @@ export default function BulletinBoardPage() {
   const handleCreatePost = async (
     title: string,
     content: string,
-    poll?: Poll,
+    polls?: Poll[],
   ) => {
     const targetId =
       scope === PostScope.Verein
@@ -164,7 +215,7 @@ export default function BulletinBoardPage() {
           ? ((isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined)
           : undefined;
 
-    const post = await createPost(scope, { title, content, poll }, targetId);
+    const post = await createPost(scope, { title, content, polls }, targetId);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
     else if (scope === "verein") setVereinPosts((prev) => [post, ...prev]);
     else if (scope === "gruppe" && selectedGroupId !== null)
@@ -328,7 +379,14 @@ export default function BulletinBoardPage() {
                       <CheckboxList
                         key={i}
                         title={poll.title}
-                        onChange={() => {}}
+                        onChange={({ id: optIdx, value }) =>
+                          handleVote(
+                            post.id,
+                            poll.id,
+                            poll.options[optIdx].id,
+                            value,
+                          )
+                        }
                         elements={poll.options.map((opt) => ({
                           title: (
                             <span className="flex justify-between w-full">
@@ -338,8 +396,9 @@ export default function BulletinBoardPage() {
                               </span>
                             </span>
                           ),
-                          checked: false,
-                          showOnly: true,
+                          checked: opt.votes.includes(
+                            profile?.displayName ?? "",
+                          ),
                         }))}
                       />
                     ))}

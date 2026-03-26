@@ -32,9 +32,10 @@ interface GroupBoardModel extends BoardModel {
 
 function mapPolls(polls: PollModel[]) {
   return polls.map((p) => ({
+    id: p.poll_id,
     title: p.text,
     multiChoice: p.multi_choice,
-    options: p.options.map((o) => ({ text: o.text, votes: o.votes })),
+    options: p.options.map((o) => ({ id: o.option_id, text: o.text, votes: o.votes })),
   }));
 }
 
@@ -119,37 +120,56 @@ export async function createPost(
       creator_id: payload.userId,
       title: data.title,
       text: data.content,
+      polls: (data.polls ?? []).map((p) => ({
+        text: p.title,
+        multi_choice: p.multiChoice ?? false,
+        date: new Date().toISOString(),
+        options: p.options.map((o) => ({ text: o.text })),
+      })),
     }),
   });
-
-  if (data.poll && board_id) {
-    console.debug(board_id);
-    console.debug(data);
-    const { poll_id } = await authApiClient<{ poll_id: number }>(
-      `/boards/${board_id}/polls`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          text: data.poll.title,
-          multi_choice: data.poll.multiChoice ?? false,
-          date: new Date().toISOString(),
-        }),
-      },
-    );
-
-    for (const option of data.poll.options) {
-      await authApiClient(`/boards/${board_id}/polls/${poll_id}/options`, {
-        method: "POST",
-        body: JSON.stringify({ text: option.text }),
-      });
-    }
-  }
 
   return {
     id: board_id ?? Date.now(),
     title: data.title,
     content: data.content,
     createdBy: String(payload.userId),
-    polls: data.poll ? [data.poll] : [],
+    polls: data.polls ?? [],
   };
+}
+
+export async function voteForOption(
+  boardId: number,
+  pollId: number,
+  optionId: number,
+): Promise<void> {
+  const token = await getToken();
+  const payload = JSON.parse(
+    Buffer.from(token.split(".")[1], "base64").toString(),
+  );
+  return authApiClient(
+    `/boards/${boardId}/polls/${pollId}/options/${optionId}/vote`,
+    {
+      method: "POST",
+      body: JSON.stringify({ userId: payload.userId }),
+    },
+  );
+}
+
+export async function removeVote(
+  boardId: number,
+  pollId: number,
+  optionId: number,
+): Promise<void> {
+  const token = await getToken();
+  const payload = JSON.parse(
+    Buffer.from(token.split(".")[1], "base64").toString(),
+  );
+  return authApiClient(
+    `/boards/${boardId}/polls/${pollId}/options/${optionId}/vote`,
+    {
+      method: "DELETE",
+      body: JSON.stringify({ userId: payload.userId }),
+    },
+  );
 }

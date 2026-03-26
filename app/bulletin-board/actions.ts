@@ -7,6 +7,8 @@ import {
   getReportedPosts as getReportedBulletinBoardPosts,
   reportPost as reportBulletinBoardPost,
   createPost as createBulletinBoardPost,
+  voteForOption as voteForBulletinBoardOption,
+  removeVote as removeBulletinBoardVote,
 } from "@/services/bulletinBoard";
 import { getProfile as getUserProfile } from "@/services/auth";
 import type { PostScope, CreatePostData } from "@/lib/api/types";
@@ -38,4 +40,20 @@ export async function createPost(
 
 export async function getProfile() {
   return getUserProfile();
+}
+
+export async function voteForOption(
+  boardId: number,
+  pollId: number,
+  optionId: number,
+) {
+  return voteForBulletinBoardOption(boardId, pollId, optionId);
+}
+
+export async function removeVote(
+  boardId: number,
+  pollId: number,
+  optionId: number,
+) {
+  return removeBulletinBoardVote(boardId, pollId, optionId);
 }

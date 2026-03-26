@@ -1,7 +1,7 @@
 import Modal from "../basic/modal";
 import TextInput from "../basic/text_input";
 import Toggle from "../basic/toggle";
-import { PlusCircleIcon } from "@heroicons/react/20/solid";
+import { PlusCircleIcon, PlusIcon, TrashIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { CreatePostModalProps } from "@/types/bulletin_board/create_post_modal";
 import CheckboxList from "../basic/checkbox_list";
@@ -9,70 +9,122 @@ import Button from "../basic/button";
 import { ChangeEvent, useEffect, useReducer } from "react";
 import EditablePollOption from "@/components/bulletin_board/editable_poll_option";
 import TextArea from "../basic/textarea";
+import type { Poll } from "@/types/dto/Poll";
+
+type PollDraft = {
+  title: string;
+  multiChoice: boolean;
+  options: string[];
+};
 
 type FormState = {
-  pollTitle: string;
-  pollText: string;
-  hasPoll: boolean;
-  pollMultiChoice: boolean;
-  pollOptionValues: string[];
+  postTitle: string;
+  postText: string;
+  polls: PollDraft[];
 };
 
 const initialState: FormState = {
-  pollTitle: "",
-  pollText: "",
-  hasPoll: false,
-  pollMultiChoice: false,
-  pollOptionValues: ["", ""],
+  postTitle: "",
+  postText: "",
+  polls: [],
 };
 
-function formReducer(
-  state: FormState,
-  action: { type: "reset" } | { type: "set"; patch: Partial<FormState> },
-): FormState {
-  if (action.type === "reset") return initialState;
-  return { ...state, ...action.patch };
+type Action =
+  | { type: "reset" }
+  | { type: "setTitle"; value: string }
+  | { type: "setText"; value: string }
+  | { type: "addPoll" }
+  | { type: "removePoll"; index: number }
+  | { type: "setPollTitle"; index: number; value: string }
+  | { type: "setPollMultiChoice"; index: number; value: boolean }
+  | { type: "addOption"; pollIndex: number }
+  | { type: "updateOption"; pollIndex: number; optIndex: number; value: string }
+  | { type: "removeOption"; pollIndex: number; optIndex: number };
+
+function formReducer(state: FormState, action: Action): FormState {
+  switch (action.type) {
+    case "reset":
+      return initialState;
+    case "setTitle":
+      return { ...state, postTitle: action.value };
+    case "setText":
+      return { ...state, postText: action.value };
+    case "addPoll":
+      return {
+        ...state,
+        polls: [
+          ...state.polls,
+          { title: "", multiChoice: false, options: ["", ""] },
+        ],
+      };
+    case "removePoll":
+      return {
+        ...state,
+        polls: state.polls.filter((_, i) => i !== action.index),
+      };
+    case "setPollTitle": {
+      const polls = [...state.polls];
+      polls[action.index] = { ...polls[action.index], title: action.value };
+      return { ...state, polls };
+    }
+    case "setPollMultiChoice": {
+      const polls = [...state.polls];
+      polls[action.index] = {
+        ...polls[action.index],
+        multiChoice: action.value,
+      };
+      return { ...state, polls };
+    }
+    case "addOption": {
+      const polls = [...state.polls];
+      polls[action.pollIndex] = {
+        ...polls[action.pollIndex],
+        options: [...polls[action.pollIndex].options, ""],
+      };
+      return { ...state, polls };
+    }
+    case "updateOption": {
+      const polls = [...state.polls];
+      const options = [...polls[action.pollIndex].options];
+      options[action.optIndex] = action.value;
+      polls[action.pollIndex] = { ...polls[action.pollIndex], options };
+      return { ...state, polls };
+    }
+    case "removeOption": {
+      const polls = [...state.polls];
+      polls[action.pollIndex] = {
+        ...polls[action.pollIndex],
+        options: polls[action.pollIndex].options.filter(
+          (_, i) => i !== action.optIndex,
+        ),
+      };
+      return { ...state, polls };
+    }
+  }
+}
+
+/** Strip polls with no title and no non-empty options; strip empty options within polls. */
+function cleanPolls(drafts: PollDraft[]): Poll[] {
+  return drafts
+    .map((p) => ({
+      title: p.title,
+      multiChoice: p.multiChoice,
+      options: p.options
+        .filter((o) => o.trim() !== "")
+        .map((t) => ({ text: t, votes: [] })),
+    }))
+    .filter((p) => p.title.trim() !== "" || p.options.length > 0);
 }
 
 export default function CreatePostModal(props: CreatePostModalProps) {
-  const [
-    { pollTitle, pollText, hasPoll, pollMultiChoice, pollOptionValues },
-    dispatch,
-  ] = useReducer(formReducer, initialState);
+  const [{ postTitle, postText, polls }, dispatch] = useReducer(
+    formReducer,
+    initialState,
+  );
 
   useEffect(() => {
     if (!props.open) dispatch({ type: "reset" });
   }, [props.open]);
-
-  const setOptions = (pollOptionValues: string[]) =>
-    dispatch({ type: "set", patch: { pollOptionValues } });
-
-  const addEmptyOption = () => setOptions([...pollOptionValues, ""]);
-
-  const updateOption = (index: number, value: string) => {
-    const updated = [...pollOptionValues];
-    updated[index] = value;
-    setOptions(updated);
-  };
-
-  const deleteOption = (index: number) =>
-    setOptions(pollOptionValues.filter((_, i) => i !== index));
-
-  const pollOptions = pollOptionValues.map((value, i) => ({
-    title: (
-      <EditablePollOption
-        value={value}
-        showDeleteBtn={pollOptionValues.length > 2}
-        onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
-          updateOption(i, e.target.value)
-        }
-        onDelete={() => deleteOption(i)}
-      />
-    ),
-    checked: false,
-    disabled: false,
-    showOnly: true,
-  }));
 
   return (
     <Modal
@@ -82,19 +134,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
       colorVariant={ColorVariant.DEFAULT}
       submitText="Erstellen"
       onSubmit={() => {
-        props.onSubmitPost?.(
-          pollTitle,
-          pollText,
-          hasPoll
-            ? {
-                title: pollTitle,
-                multiChoice: pollMultiChoice,
-                options: pollOptionValues
-                  .filter(Boolean)
-                  .map((t) => ({ text: t, votes: [] })),
-              }
-            : undefined,
-        );
+        props.onSubmitPost?.(postTitle, postText, cleanPolls(polls));
       }}
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
@@ -106,35 +146,58 @@ export default function CreatePostModal(props: CreatePostModalProps) {
             </span>
           </p>
         )}
+
         <TextInput
           title="Titel"
-          value={pollTitle}
+          value={postTitle}
           onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
-            dispatch({ type: "set", patch: { pollTitle: e.target.value } })
+            dispatch({ type: "setTitle", value: e.target.value })
           }
         />
         <TextArea
           title="Text"
-          value={pollText}
+          value={postText}
           onChange={(
             e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>,
-          ) => dispatch({ type: "set", patch: { pollText: e.target.value } })}
+          ) => dispatch({ type: "setText", value: e.target.value })}
         />
 
-        <hr className="border-card-alt" />
+        {polls.length > 0 && <hr className="border-card-alt" />}
 
-        <Toggle
-          toggled={hasPoll}
-          onChange={(v) => dispatch({ type: "set", patch: { hasPoll: v } })}
-          title="Umfrage"
-        />
+        {polls.map((poll, pi) => (
+          <div
+            key={pi}
+            className="flex flex-col gap-2 p-3 rounded-lg border border-card-alt"
+          >
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <TextInput
+                  title="Umfragetitel"
+                  value={poll.title}
+                  onChange={(
+                    e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+                  ) =>
+                    dispatch({
+                      type: "setPollTitle",
+                      index: pi,
+                      value: e.target.value,
+                    })
+                  }
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "removePoll", index: pi })}
+                className="mb-1 text-gray-400 hover:text-red-500 transition"
+              >
+                <TrashIcon className="h-5 w-5" />
+              </button>
+            </div>
 
-        {hasPoll && (
-          <>
             <Toggle
-              toggled={pollMultiChoice}
+              toggled={poll.multiChoice}
               onChange={(v) =>
-                dispatch({ type: "set", patch: { pollMultiChoice: v } })
+                dispatch({ type: "setPollMultiChoice", index: pi, value: v })
               }
               title="Mehrfachauswahl"
             />
@@ -142,17 +205,53 @@ export default function CreatePostModal(props: CreatePostModalProps) {
             <CheckboxList
               title="Optionen"
               onChange={console.log}
-              elements={pollOptions}
+              elements={poll.options.map((value, oi) => ({
+                title: (
+                  <EditablePollOption
+                    value={value}
+                    showDeleteBtn={poll.options.length > 2}
+                    onChange={(
+                      e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+                    ) =>
+                      dispatch({
+                        type: "updateOption",
+                        pollIndex: pi,
+                        optIndex: oi,
+                        value: e.target.value,
+                      })
+                    }
+                    onDelete={() =>
+                      dispatch({
+                        type: "removeOption",
+                        pollIndex: pi,
+                        optIndex: oi,
+                      })
+                    }
+                  />
+                ),
+                checked: false,
+                disabled: false,
+                showOnly: true,
+              }))}
             />
 
             <Button
-              colorVariant={ColorVariant.DEFAULT}
-              onClick={addEmptyOption}
+              onClick={() => dispatch({ type: "addOption", pollIndex: pi })}
+              className="border border-dashed border-card-alt"
             >
+              <PlusIcon className="h-4 w-4 mr-1" />
               Option hinzufügen
             </Button>
-          </>
-        )}
+          </div>
+        ))}
+
+        <Button
+          onClick={() => dispatch({ type: "addPoll" })}
+          className="border border-dashed border-card-alt"
+        >
+          <PlusIcon className="h-4 w-4 mr-1" />
+          Umfrage hinzufügen
+        </Button>
       </div>
     </Modal>
   );
