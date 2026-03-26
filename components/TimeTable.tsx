@@ -66,7 +66,7 @@ export const TimeTable = ({
           className="text-primary cursor-pointer hover:underline"
           onClick={() => openModal(row)}
         >
-          Feedback anzeigen
+          Rückmeldung anzeigen
         </span>,
       ])
     : undefined;

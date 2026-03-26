@@ -16,6 +16,7 @@ export interface ModalProps {
   colorVariant?: ColorVariant;
   onCancel?: () => void;
   onSubmit?: () => void;
+  autoCloseOnSubmit?: boolean;
   cancelText?: string;
   submitText?: string;
   customButtons?: ModalButton[];
