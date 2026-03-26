@@ -2,7 +2,8 @@
 
 import { cookies } from "next/headers";
 import { clearSession } from "./sessions";
-import { api } from "@/lib/api";
+import { getProfile } from "@/services/auth";
+import * as users from "@/services/users";
 import type { ProfileType } from "@/types/dto/UserProfile";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
@@ -112,24 +113,28 @@ export async function logoutUser() {
 }
 
 export async function getCurrentUser() {
-  return api.getCurrentUser();
+  return getProfile();
 }
 
 export async function getCurrentUserProfile() {
-  return api.getCurrentUserProfile();
+  return getProfile();
 }
 
 export async function updateProfile(
   profile: ProfileType,
   currentPassword?: string,
 ) {
-  return api.updateProfile(profile, currentPassword);
+  return users.update(profile.userId, {
+    ...profile,
+    password: currentPassword,
+  });
 }
 
-export async function uploadProfileImage(file: File) {
-  return api.uploadProfileImage(file);
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function uploadProfileImage(_file: File) {
+  throw new Error("uploadProfileImage not yet implemented");
 }
 
 export async function deleteProfile(userId: number) {
-  return api.deleteProfile(userId);
+  return users.remove(userId);
 }

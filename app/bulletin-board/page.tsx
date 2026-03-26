@@ -89,7 +89,7 @@ export default function BulletinBoardPage() {
     if (isTrainer) {
       getReportedPosts().then(setReportedPosts);
     }
-  }, [profile?.role]);
+  }, [profile, isTrainer]);
 
   // Active posts for current tab — gruppe filtered client-side
   const activePosts = useMemo<PostType[]>(() => {
@@ -322,24 +322,27 @@ export default function BulletinBoardPage() {
                     ) : null;
                   })()}
                 <p>{post.content}</p>
-                {post.poll && (
-                  <div className="mt-4">
-                    <CheckboxList
-                      title={post.poll.title}
-                      onChange={() => {}}
-                      elements={post.poll.options.map((opt) => ({
-                        title: (
-                          <span className="flex justify-between w-full">
-                            <span>{opt.text}</span>
-                            <span className="text-gray-400">
-                              {opt.votedBy.length}
+                {post.polls && post.polls.length > 0 && (
+                  <div className="mt-4 flex flex-col gap-3">
+                    {post.polls.map((poll, i) => (
+                      <CheckboxList
+                        key={i}
+                        title={poll.title}
+                        onChange={() => {}}
+                        elements={poll.options.map((opt) => ({
+                          title: (
+                            <span className="flex justify-between w-full">
+                              <span>{opt.text}</span>
+                              <span className="text-gray-400">
+                                {opt.votes.length}
+                              </span>
                             </span>
-                          </span>
-                        ),
-                        checked: false,
-                        showOnly: true,
-                      }))}
-                    />
+                          ),
+                          checked: false,
+                          showOnly: true,
+                        }))}
+                      />
+                    ))}
                   </div>
                 )}
               </div>

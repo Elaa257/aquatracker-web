@@ -8,7 +8,7 @@ import { useModal } from "@/components/layout/ModalContext";
 import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { Cog6ToothIcon, MoonIcon, UserIcon } from "@heroicons/react/16/solid";
+import { UserIcon } from "@heroicons/react/16/solid";
 import { useRouter } from "next/navigation";
 
 export default function Header() {
@@ -16,7 +16,7 @@ export default function Header() {
 
   const { isSignedIn, logout, user } = useAuth();
 
-  const { setIsEditProfileOpen } = useModal();
+  useModal();
 
   return (
     <header className="w-full px-6 py-5 bg-primary text-on-color-variant flex items-center justify-center">

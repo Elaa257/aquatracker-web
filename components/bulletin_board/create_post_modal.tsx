@@ -6,41 +6,57 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { CreatePostModalProps } from "@/types/bulletin_board/create_post_modal";
 import CheckboxList from "../basic/checkbox_list";
 import Button from "../basic/button";
-import { ChangeEvent, useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useReducer } from "react";
 import EditablePollOption from "@/components/bulletin_board/editable_poll_option";
 import TextArea from "../basic/textarea";
 
-export default function CreatePostModal(props: CreatePostModalProps) {
-  const [pollTitle, setPollTitle] = useState("");
-  const [pollText, setPollText] = useState("");
-  const [hasPoll, setHasPoll] = useState(false);
-  const [pollMultiChoice, setPollMultiChoice] = useState(false);
+type FormState = {
+  pollTitle: string;
+  pollText: string;
+  hasPoll: boolean;
+  pollMultiChoice: boolean;
+  pollOptionValues: string[];
+};
 
-  const [pollOptionValues, setPollOptionValues] = useState<string[]>(["", ""]);
+const initialState: FormState = {
+  pollTitle: "",
+  pollText: "",
+  hasPoll: false,
+  pollMultiChoice: false,
+  pollOptionValues: ["", ""],
+};
+
+function formReducer(
+  state: FormState,
+  action: { type: "reset" } | { type: "set"; patch: Partial<FormState> },
+): FormState {
+  if (action.type === "reset") return initialState;
+  return { ...state, ...action.patch };
+}
+
+export default function CreatePostModal(props: CreatePostModalProps) {
+  const [
+    { pollTitle, pollText, hasPoll, pollMultiChoice, pollOptionValues },
+    dispatch,
+  ] = useReducer(formReducer, initialState);
 
   useEffect(() => {
-    if (!props.open) {
-      setPollTitle("");
-      setPollText("");
-      setHasPoll(false);
-      setPollMultiChoice(false);
-      setPollOptionValues(["", ""]);
-    }
+    if (!props.open) dispatch({ type: "reset" });
   }, [props.open]);
 
-  const addEmptyOption = () => {
-    setPollOptionValues([...pollOptionValues, ""]);
-  };
+  const setOptions = (pollOptionValues: string[]) =>
+    dispatch({ type: "set", patch: { pollOptionValues } });
+
+  const addEmptyOption = () => setOptions([...pollOptionValues, ""]);
 
   const updateOption = (index: number, value: string) => {
     const updated = [...pollOptionValues];
     updated[index] = value;
-    setPollOptionValues(updated);
+    setOptions(updated);
   };
 
-  const deleteOption = (index: number) => {
-    setPollOptionValues(pollOptionValues.filter((_, i) => i !== index));
-  };
+  const deleteOption = (index: number) =>
+    setOptions(pollOptionValues.filter((_, i) => i !== index));
 
   const pollOptions = pollOptionValues.map((value, i) => ({
     title: (
@@ -75,7 +91,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
                 multiChoice: pollMultiChoice,
                 options: pollOptionValues
                   .filter(Boolean)
-                  .map((t) => ({ text: t, votedBy: [] })),
+                  .map((t) => ({ text: t, votes: [] })),
               }
             : undefined,
         );
@@ -94,7 +110,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
           title="Titel"
           value={pollTitle}
           onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
-            setPollTitle(e.target.value)
+            dispatch({ type: "set", patch: { pollTitle: e.target.value } })
           }
         />
         <TextArea
@@ -102,18 +118,24 @@ export default function CreatePostModal(props: CreatePostModalProps) {
           value={pollText}
           onChange={(
             e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>,
-          ) => setPollText(e.target.value)}
+          ) => dispatch({ type: "set", patch: { pollText: e.target.value } })}
         />
 
         <hr className="border-card-alt" />
 
-        <Toggle toggled={hasPoll} onChange={setHasPoll} title="Umfrage" />
+        <Toggle
+          toggled={hasPoll}
+          onChange={(v) => dispatch({ type: "set", patch: { hasPoll: v } })}
+          title="Umfrage"
+        />
 
         {hasPoll && (
           <>
             <Toggle
               toggled={pollMultiChoice}
-              onChange={setPollMultiChoice}
+              onChange={(v) =>
+                dispatch({ type: "set", patch: { pollMultiChoice: v } })
+              }
               title="Mehrfachauswahl"
             />
 

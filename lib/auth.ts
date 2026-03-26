@@ -1,8 +1,8 @@
 "use server";
 
 import { NextResponse } from "next/server";
-import { apiClient } from "@/lib/api/client";
 import { clearSession, getToken } from "./sessions";
+import { apiFetch } from "@/lib/client";
 
 export const protect = async () => {
   const token = await getToken();
@@ -24,19 +24,14 @@ export const protect = async () => {
   }
 
   try {
-    const res = await apiClient("/auth/verify", {
+    await apiFetch("/auth/verify", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
       },
       next: { revalidate: 30 },
     });
-    if (res.ok) {
-      return NextResponse.next();
-    } else {
-      await clearSession();
-      throw new Error("Invalid session");
-    }
+    return NextResponse.next();
   } catch {
     await clearSession();
     throw new Error("Failed to fetch user data");

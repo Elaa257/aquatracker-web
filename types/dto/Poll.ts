@@ -6,5 +6,5 @@ export interface Poll {
 
 export interface PollOption {
   text: string;
-  votedBy: string[]; // TODO: This should be changed out with a User list type
+  votes: string[];
 }

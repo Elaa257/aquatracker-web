@@ -3,17 +3,39 @@ import { getToken } from "@/lib/sessions";
 import type { PostScope, CreatePostData } from "@/lib/api/types";
 import type { Post, GroupPost } from "@/types/dto/Post";
 
+interface PollOptionModel {
+  option_id: number;
+  text: string;
+  votes: string[];
+}
+
+interface PollModel {
+  poll_id: number;
+  text: string;
+  multi_choice: boolean;
+  options: PollOptionModel[];
+}
+
 interface BoardModel {
   board_id: number;
   creator_id: number;
   title: string;
   text?: string | null;
   date?: string | null;
+  polls: PollModel[];
 }
 
 interface GroupBoardModel extends BoardModel {
   group_id: number;
   child_id: number | null;
+}
+
+function mapPolls(polls: PollModel[]) {
+  return polls.map((p) => ({
+    title: p.text,
+    multiChoice: p.multi_choice,
+    options: p.options.map((o) => ({ text: o.text, votes: o.votes })),
+  }));
 }
 
 function mapBoard(b: BoardModel): Post {
@@ -22,6 +44,7 @@ function mapBoard(b: BoardModel): Post {
     title: b.title,
     content: b.text ?? "",
     createdBy: String(b.creator_id),
+    polls: mapPolls(b.polls ?? []),
   };
 }
 
@@ -33,6 +56,7 @@ function mapGroupBoard(b: GroupBoardModel): GroupPost {
     createdBy: String(b.creator_id),
     groupId: b.group_id,
     childId: b.child_id,
+    polls: mapPolls(b.polls ?? []),
   };
 }
 
@@ -89,7 +113,7 @@ export async function createPost(
   else if (scope === "verein") endpoint = `/boards/clubs/${targetId}`;
   else endpoint = `/boards/groups/${targetId}`;
 
-  const { board_id } = await authApiClient(endpoint, {
+  const { board_id } = await authApiClient<{ board_id: number }>(endpoint, {
     method: "POST",
     body: JSON.stringify({
       creator_id: payload.userId,
@@ -101,14 +125,17 @@ export async function createPost(
   if (data.poll && board_id) {
     console.debug(board_id);
     console.debug(data);
-    const { poll_id } = await authApiClient(`/boards/${board_id}/polls`, {
-      method: "POST",
-      body: JSON.stringify({
-        text: data.poll.title,
-        multi_choice: data.poll.multiChoice ?? false,
-        date: new Date().toISOString(),
-      }),
-    });
+    const { poll_id } = await authApiClient<{ poll_id: number }>(
+      `/boards/${board_id}/polls`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          text: data.poll.title,
+          multi_choice: data.poll.multiChoice ?? false,
+          date: new Date().toISOString(),
+        }),
+      },
+    );
 
     for (const option of data.poll.options) {
       await authApiClient(`/boards/${board_id}/polls/${poll_id}/options`, {
@@ -123,6 +150,6 @@ export async function createPost(
     title: data.title,
     content: data.content,
     createdBy: String(payload.userId),
-    poll: data.poll,
+    polls: data.poll ? [data.poll] : [],
   };
 }
