@@ -52,6 +52,8 @@ export default function Header() {
           </Link>
         )}
 
+        {isSignedIn && user?.role === Role.trainer && <TrainerInviteButton />}
+
         {isSignedIn ? (
           <Button
             onClick={logout}
