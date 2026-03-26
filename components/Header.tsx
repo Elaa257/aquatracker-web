@@ -52,25 +52,6 @@ export default function Header() {
           </Link>
         )}
 
-        <button
-          onClick={() => console.log("clicked darkmode/lightmode")}
-          className="p-2 rounded mx-3"
-          title="Light mode / dark mode"
-        >
-          <MoonIcon className="h-6 w-6" />
-        </button>
-
-        {isSignedIn && user?.role === Role.trainer && <TrainerInviteButton />}
-
-        {isSignedIn && user?.role !== Role.child && (
-          <button
-            onClick={() => setIsEditProfileOpen(true)}
-            title="Einstellungen"
-          >
-            <Cog6ToothIcon className="h-6 w-6 text-on-color-variant" />
-          </button>
-        )}
-
         {isSignedIn ? (
           <Button
             onClick={logout}

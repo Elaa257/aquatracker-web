@@ -22,14 +22,12 @@ export default function ProfilePageClient({
 }) {
   const [profile, setProfile] = useState(currentProfile);
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
-    currentProfile.role === Role.parent && currentProfile.children
-      ? currentProfile.children[0]
+    profile.role === Role.parent && profile.children
+      ? profile.children[0]
       : null,
   );
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    currentProfile.role === Role.trainer && currentProfile.groups
-      ? currentProfile.groups[0]
-      : null,
+    profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
 
   // For parents: reset selected group when child changes (groups belong to the child).
