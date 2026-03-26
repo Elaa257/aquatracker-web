@@ -85,7 +85,9 @@ export default function CreatePostModal(props: CreatePostModalProps) {
         {props.destination && (
           <p className="text-sm text-gray-500">
             Wird gepostet in:{" "}
-            <span className="font-semibold text-on-surface">{props.destination}</span>
+            <span className="font-semibold text-on-surface">
+              {props.destination}
+            </span>
           </p>
         )}
         <TextInput

@@ -158,10 +158,11 @@ export default function BulletinBoardPage() {
     poll?: Poll,
   ) => {
     const targetId =
-      scope === PostScope.Verein ? profile?.club?.id
-      : scope === PostScope.Gruppe
-        ? (isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined
-      : undefined;
+      scope === PostScope.Verein
+        ? profile?.club?.id
+        : scope === PostScope.Gruppe
+          ? ((isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined)
+          : undefined;
 
     const post = await createPost(scope, { title, content, poll }, targetId);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
@@ -220,7 +221,10 @@ export default function BulletinBoardPage() {
                     ?.name ?? "Alle Gruppen")
                 : "Alle Gruppen"
             }
-            values={["Alle Gruppen", ...trainerProfile.groups.map((g) => g.name)]}
+            values={[
+              "Alle Gruppen",
+              ...trainerProfile.groups.map((g) => g.name),
+            ]}
             openToRight
             onSelect={(i) => {
               if (i === 0) setSelectedGroupId(null);
@@ -270,7 +274,8 @@ export default function BulletinBoardPage() {
                   if (i === 0) setSelectedChildGroupId(null);
                   else
                     setSelectedChildGroupId(
-                      parentProfile.children![selectedChildIndex].groups[i - 1].id,
+                      parentProfile.children![selectedChildIndex].groups[i - 1]
+                        .id,
                     );
                 }}
               />
@@ -300,18 +305,22 @@ export default function BulletinBoardPage() {
               }}
             >
               <div>
-                {isGruppeTab && (() => {
-                  const groupId = (post as GroupPost).groupId;
-                  const groups =
-                    isTrainer ? (trainerProfile?.groups ?? [])
-                    : (parentProfile?.children?.[selectedChildIndex!]?.groups ?? []);
-                  const groupName = groups.find((g) => g.id === groupId)?.name;
-                  return groupName ? (
-                    <span className="inline-block mb-2 text-xs px-2 py-0.5 rounded-full bg-card text-gray-500">
-                      {groupName}
-                    </span>
-                  ) : null;
-                })()}
+                {isGruppeTab &&
+                  (() => {
+                    const groupId = (post as GroupPost).groupId;
+                    const groups = isTrainer
+                      ? (trainerProfile?.groups ?? [])
+                      : (parentProfile?.children?.[selectedChildIndex!]
+                          ?.groups ?? []);
+                    const groupName = groups.find(
+                      (g) => g.id === groupId,
+                    )?.name;
+                    return groupName ? (
+                      <span className="inline-block mb-2 text-xs px-2 py-0.5 rounded-full bg-card text-gray-500">
+                        {groupName}
+                      </span>
+                    ) : null;
+                  })()}
                 <p>{post.content}</p>
                 {post.poll && (
                   <div className="mt-4">
@@ -353,11 +362,16 @@ export default function BulletinBoardPage() {
         setOpen={setCreateOpen}
         onSubmitPost={handleCreatePost}
         destination={
-          scope === PostScope.Verband ? "Verband"
-          : scope === PostScope.Verein ? `Verein - ${profile?.club?.name ?? ""}`
-          : isTrainer
-            ? (trainerProfile?.groups.find((g) => g.id === selectedGroupId)?.name ?? "Gruppe")
-            : (parentProfile?.children?.[selectedChildIndex!]?.groups.find((g) => g.id === selectedChildGroupId)?.name ?? "Gruppe")
+          scope === PostScope.Verband
+            ? "Verband"
+            : scope === PostScope.Verein
+              ? `Verein - ${profile?.club?.name ?? ""}`
+              : isTrainer
+                ? (trainerProfile?.groups.find((g) => g.id === selectedGroupId)
+                    ?.name ?? "Gruppe")
+                : (parentProfile?.children?.[selectedChildIndex!]?.groups.find(
+                    (g) => g.id === selectedChildGroupId,
+                  )?.name ?? "Gruppe")
         }
       />
 

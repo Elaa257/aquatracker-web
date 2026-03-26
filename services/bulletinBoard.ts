@@ -58,11 +58,16 @@ export async function getGroupPosts(): Promise<GroupPost[]> {
 }
 
 export async function getReportedPosts(): Promise<Post[]> {
-  const boards: BoardModel[] = await authApiClient(`/boards/reported`, { method: "GET" });
+  const boards: BoardModel[] = await authApiClient(`/boards/reported`, {
+    method: "GET",
+  });
   return boards.map(mapBoard);
 }
 
-export async function reportPost(postId: number, reason: string): Promise<void> {
+export async function reportPost(
+  postId: number,
+  reason: string,
+): Promise<void> {
   return authApiClient(`/boards/${postId}/reports`, {
     method: "POST",
     body: JSON.stringify({ text: reason }),

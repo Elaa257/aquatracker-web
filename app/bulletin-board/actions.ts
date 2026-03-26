@@ -28,7 +28,11 @@ export async function reportPost(postId: number, reason: string) {
   return reportBulletinBoardPost(postId, reason);
 }
 
-export async function createPost(scope: PostScope, data: CreatePostData, targetId?: number) {
+export async function createPost(
+  scope: PostScope,
+  data: CreatePostData,
+  targetId?: number,
+) {
   return createBulletinBoardPost(scope, data, targetId);
 }
 
