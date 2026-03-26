@@ -1,10 +1,13 @@
 import { ProfileType, ChildProfile } from "@/types/dto/UserProfile";
 import { PerformanceData } from "@/types/dto/PerformanceData";
 import { Role } from "@/types/dto/UserProfile";
-import { Post } from "@/types/dto/Post";
 import { Poll } from "@/types/dto/Poll";
 
-export type PostScope = "verband" | "verein" | "gruppe";
+export enum PostScope {
+  Verband = "verband",
+  Verein = "verein",
+  Gruppe = "gruppe",
+}
 
 export interface CreatePostData {
   title: string;
@@ -67,14 +70,4 @@ export interface IApi {
     trainingId: number,
     data: AddPerformanceInput,
   ): Promise<PerformanceData>;
-
-  // Bulletin Board
-  getPosts(scope: PostScope, id?: number): Promise<Post[]>;
-  createPost(
-    scope: PostScope,
-    data: CreatePostData,
-    id?: number,
-  ): Promise<Post>;
-  getReportedPosts(): Promise<Post[]>;
-  reportPost(postId: number): Promise<void>;
 }

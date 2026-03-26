@@ -6,7 +6,6 @@ import Post from "./post";
 import CheckboxList from "../basic/checkbox_list";
 import TextInput from "../basic/text_input";
 import { useState } from "react";
-import { report } from "process";
 
 export default function ReportPostModal(props: ReportPostModalProps) {
   const [reportReason, setReportReason] = useState("");
@@ -22,9 +21,12 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       submitText="Melden"
       autoCloseOnSubmit={false}
       onSubmit={() => {
-        if (!reportReason) setReportAnnotation("Bitte trage einen Grund ein");
-        else props.setOpen(false);
-          props.onReport?.()
+        if (!reportReason) {
+          setReportAnnotation("Bitte trage einen Grund ein");
+        } else {
+          props.setOpen(false);
+          props.onReport?.(reportReason);
+        }
       }}
     >
       <Post

@@ -133,26 +133,3 @@ export async function uploadProfileImage(file: File) {
 export async function deleteProfile(userId: number) {
   return api.deleteProfile(userId);
 }
-
-export async function getPosts(
-  scope: import("@/lib/api/types").PostScope,
-  id?: number,
-) {
-  return api.getPosts(scope, id);
-}
-
-export async function getReportedPosts() {
-  return api.getReportedPosts();
-}
-
-export async function reportPost(postId: number) {
-  return api.reportPost(postId);
-}
-
-export async function createPost(
-  scope: import("@/lib/api/types").PostScope,
-  data: import("@/lib/api/types").CreatePostData,
-  id?: number,
-) {
-  return api.createPost(scope, data, id);
-}

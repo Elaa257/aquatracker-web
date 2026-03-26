@@ -6,7 +6,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { CreatePostModalProps } from "@/types/bulletin_board/create_post_modal";
 import CheckboxList from "../basic/checkbox_list";
 import Button from "../basic/button";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import EditablePollOption from "@/components/bulletin_board/editable_poll_option";
 import TextArea from "../basic/textarea";
 
@@ -17,6 +17,16 @@ export default function CreatePostModal(props: CreatePostModalProps) {
   const [pollMultiChoice, setPollMultiChoice] = useState(false);
 
   const [pollOptionValues, setPollOptionValues] = useState<string[]>(["", ""]);
+
+  useEffect(() => {
+    if (!props.open) {
+      setPollTitle("");
+      setPollText("");
+      setHasPoll(false);
+      setPollMultiChoice(false);
+      setPollOptionValues(["", ""]);
+    }
+  }, [props.open]);
 
   const addEmptyOption = () => {
     setPollOptionValues([...pollOptionValues, ""]);
@@ -72,6 +82,12 @@ export default function CreatePostModal(props: CreatePostModalProps) {
       }}
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
+        {props.destination && (
+          <p className="text-sm text-gray-500">
+            Wird gepostet in:{" "}
+            <span className="font-semibold text-on-surface">{props.destination}</span>
+          </p>
+        )}
         <TextInput
           title="Titel"
           value={pollTitle}

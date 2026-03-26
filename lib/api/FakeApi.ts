@@ -6,10 +6,7 @@ import {
   AuthResult,
   AuthUser,
   AddPerformanceInput,
-  PostScope,
-  CreatePostData,
 } from "./types";
-import { Post } from "@/types/dto/Post";
 import {
   fakeTrainer,
   fakeChild1,
@@ -19,10 +16,6 @@ import {
   fakeTrainingGroup2,
   fakePerformances1,
   fakePerformances2,
-  fakeVerbandPosts,
-  fakeVereinPosts,
-  fakeGruppePosts,
-  fakeReportedPosts,
 } from "./testData";
 import { getToken } from "@/lib/sessions";
 
@@ -73,18 +66,6 @@ async function currentProfile(): Promise<ProfileType | null> {
 }
 
 export class FakeApi implements IApi {
-  private bulletinPosts: Record<string, Post[]> = {
-    verband: [...fakeVerbandPosts],
-    verein: [...fakeVereinPosts],
-    ...Object.fromEntries(
-      Object.entries(fakeGruppePosts).map(([id, posts]) => [
-        `gruppe_${id}`,
-        [...posts],
-      ]),
-    ),
-  };
-  private reportedPosts: Post[] = [...fakeReportedPosts];
-
   private allProfiles: ProfileType[] = [
     fakeTrainer,
     fakeChild1,
@@ -187,50 +168,6 @@ export class FakeApi implements IApi {
     if (!group) return [];
     const memberIds = group.members.map((m) => m.userId);
     return this.allPerformances.filter((p) => memberIds.includes(p.childId));
-  }
-
-  // Bulletin Board
-
-  async getPosts(scope: PostScope, id?: number): Promise<Post[]> {
-    await delay(200);
-    const key = scope === "gruppe" ? `gruppe_${id}` : scope;
-    return this.bulletinPosts[key] ?? [];
-  }
-
-  async getReportedPosts(): Promise<Post[]> {
-    await delay(200);
-    return [...this.reportedPosts];
-  }
-
-  async reportPost(postId: number): Promise<void> {
-    await delay(200);
-    for (const posts of Object.values(this.bulletinPosts)) {
-      const post = posts.find((p) => p.id === postId);
-      if (post && !this.reportedPosts.find((r) => r.id === postId)) {
-        this.reportedPosts.unshift(post);
-        return;
-      }
-    }
-  }
-
-  async createPost(
-    scope: PostScope,
-    data: CreatePostData,
-    id?: number,
-  ): Promise<Post> {
-    await delay(300);
-    const profile = await currentProfile();
-    const post: Post = {
-      id: Date.now(),
-      title: data.title,
-      content: data.content,
-      createdBy: profile?.displayName ?? "Unbekannt",
-      poll: data.poll,
-    };
-    const key = scope === "gruppe" ? `gruppe_${id}` : scope;
-    if (!this.bulletinPosts[key]) this.bulletinPosts[key] = [];
-    this.bulletinPosts[key].unshift(post);
-    return post;
   }
 
   async addPerformanceToTraining(

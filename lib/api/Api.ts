@@ -7,10 +7,7 @@ import {
   AuthResult,
   AuthUser,
   AddPerformanceInput,
-  PostScope,
-  CreatePostData,
 } from "./types";
-import { Post } from "@/types/dto/Post";
 
 export class Api implements IApi {
   // Auth
@@ -97,45 +94,6 @@ export class Api implements IApi {
     data: AddPerformanceInput,
   ): Promise<PerformanceData> {
     return authApiClient(`/trainings/${trainingId}/performances`, {
-      method: "POST",
-      body: JSON.stringify(data),
-    });
-  }
-
-  // Bulletin Board
-
-  async getPosts(scope: PostScope, id?: number): Promise<Post[]> {
-    if (scope === "verband")
-      return authApiClient(`/posts/verband`, { method: "GET" });
-    if (scope === "verein")
-      return authApiClient(`/clubs/${id}/posts`, { method: "GET" });
-    return authApiClient(`/groups/${id}/posts`, { method: "GET" });
-  }
-
-  async getReportedPosts(): Promise<Post[]> {
-    return authApiClient(`/posts/reported`, { method: "GET" });
-  }
-
-  async reportPost(postId: number): Promise<void> {
-    return authApiClient(`/posts/${postId}/report`, { method: "POST" });
-  }
-
-  async createPost(
-    scope: PostScope,
-    data: CreatePostData,
-    id?: number,
-  ): Promise<Post> {
-    if (scope === "verband")
-      return authApiClient(`/posts/verband`, {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
-    if (scope === "verein")
-      return authApiClient(`/clubs/${id}/posts`, {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
-    return authApiClient(`/groups/${id}/posts`, {
       method: "POST",
       body: JSON.stringify(data),
     });

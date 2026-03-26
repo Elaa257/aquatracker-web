@@ -7,3 +7,8 @@ export interface Post {
   createdBy: string; // TODO: This should be changed out with a User type
   poll?: Poll;
 }
+
+export interface GroupPost extends Post {
+  groupId: number;
+  childId: number | null;
+}

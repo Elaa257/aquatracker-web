@@ -8,14 +8,11 @@ import { useModal } from "@/components/layout/ModalContext";
 import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { Cog6ToothIcon, UserIcon } from "@heroicons/react/16/solid";
-import { usePathname, useRouter } from "next/navigation";
+import { Cog6ToothIcon, MoonIcon, UserIcon } from "@heroicons/react/16/solid";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
   const router = useRouter();
-  const pathname = usePathname();
-
-  const isProfilePage = pathname === "/profile";
 
   const { isSignedIn, logout, user } = useAuth();
 
@@ -45,8 +42,7 @@ export default function Header() {
             <UserIcon className="h-6 w-6 text-on-color-variant" />
           </Button>
         )}
-      </div>
-      <div className="flex items-center gap-4 ml-auto">
+
         {isSignedIn && user?.role !== Role.child && (
           <Link
             href="/bulletin-board"
@@ -55,7 +51,7 @@ export default function Header() {
             Schwarzes Brett
           </Link>
         )}
-      </div>
+
         <button
           onClick={() => console.log("clicked darkmode/lightmode")}
           className="p-2 rounded mx-3"
@@ -70,15 +66,9 @@ export default function Header() {
           <button
             onClick={() => setIsEditProfileOpen(true)}
             title="Einstellungen"
-            colorVariant={ColorVariant.DEFAULT}
-            isIconButton={true}
           >
             <Cog6ToothIcon className="h-6 w-6 text-on-color-variant" />
-          </Button>
-        )}
-
-        {isSignedIn && isProfilePage && user?.role === Role.trainer && (
-          <TrainerInviteButton />
+          </button>
         )}
 
         {isSignedIn ? (
@@ -93,7 +83,7 @@ export default function Header() {
         ) : (
           <Button
             onClick={() => router.push("/login")}
-            title="Abmelden"
+            title="Anmelden"
             colorVariant={ColorVariant.DEFAULT}
             className="text-base"
           >

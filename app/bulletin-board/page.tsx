@@ -2,12 +2,13 @@
 
 import { useState, useEffect, useMemo } from "react";
 import {
-  getCurrentUserProfile,
-  getPosts,
+  loadAllPosts,
   createPost,
-  getReportedPosts,
   reportPost,
-} from "@/lib/actions";
+  getReportedPosts,
+  getProfile,
+} from "./actions";
+import { PostScope } from "@/lib/api/types";
 import TabBar from "@/components/basic/tab_bar";
 import Dropdown from "@/components/basic/dropdown";
 import Pagination from "@/components/basic/pagination";
@@ -24,8 +25,8 @@ import {
   TrainerProfile,
   ParentProfile,
 } from "@/types/dto/UserProfile";
-import type { Post as PostType } from "@/types/dto/Post";
-import type { PostScope } from "@/lib/api/types";
+import type { Post as PostType, GroupPost } from "@/types/dto/Post";
+import { Poll } from "@/types/dto/Poll";
 
 const POSTS_PER_PAGE = 4;
 
@@ -39,14 +40,18 @@ export default function BulletinBoardPage() {
   const [selectedChildGroupId, setSelectedChildGroupId] = useState<
     number | null
   >(null);
-  const [posts, setPosts] = useState<PostType[]>([]);
+  const [verbandPosts, setVerbandPosts] = useState<PostType[]>([]);
+  const [vereinPosts, setVereinPosts] = useState<PostType[]>([]);
+  const [gruppePosts, setGruppePosts] = useState<GroupPost[]>([]);
+  const [reportedPosts, setReportedPosts] = useState<PostType[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [createOpen, setCreateOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [reportedPost, setReportPost] = useState<PostType | null>(null);
 
+  // load user
   useEffect(() => {
-    getCurrentUserProfile().then((p) => setProfile(p ?? null));
+    getProfile().then((p) => setProfile(p ?? null));
   }, []);
 
   const isTrainer = profile?.role === Role.trainer;
@@ -64,50 +69,50 @@ export default function BulletinBoardPage() {
   // For trainers: 0=Verband, 1=Verein, 2=Gruppe, 3=Gemeldete
   // For parents:  0=Verband, 1=Verein, 2=Gruppe
   const isReportedTab = isTrainer && selectedTab === 3;
-  const isGruppeTab = isTrainer
-    ? selectedTab === 2
-    : isParent
-      ? selectedTab === 2
-      : false;
+  const isGruppeTab = (isTrainer || isParent) && selectedTab === 2;
 
-  const scope: PostScope =
-    selectedTab === 0 ? "verband" : selectedTab === 1 ? "verein" : "gruppe";
+  const scope =
+    selectedTab === 0
+      ? PostScope.Verband
+      : selectedTab === 1
+        ? PostScope.Verein
+        : PostScope.Gruppe;
 
-  const scopeId = useMemo(() => {
-    if (scope === "verein") return profile?.club?.id;
-    if (scope === "gruppe") {
-      if (isTrainer) return selectedGroupId ?? undefined;
-      if (isParent) return selectedChildGroupId ?? undefined;
+  // Load all scopes on mount
+  useEffect(() => {
+    if (!profile) return;
+    loadAllPosts().then(({ verband, verein, gruppe }) => {
+      setVerbandPosts(verband);
+      setVereinPosts(verein);
+      setGruppePosts(gruppe);
+    });
+    if (isTrainer) {
+      getReportedPosts().then(setReportedPosts);
     }
-    return undefined;
+  }, [profile?.role]);
+
+  // Active posts for current tab — gruppe filtered client-side
+  const activePosts = useMemo<PostType[]>(() => {
+    if (isReportedTab) return reportedPosts;
+    if (selectedTab === 0) return verbandPosts;
+    if (selectedTab === 1) return vereinPosts;
+    if (isTrainer && selectedGroupId !== null)
+      return gruppePosts.filter((p) => p.groupId === selectedGroupId);
+    if (isParent && selectedChildGroupId !== null)
+      return gruppePosts.filter((p) => p.groupId === selectedChildGroupId);
+    return gruppePosts;
   }, [
-    scope,
-    profile,
+    selectedTab,
+    isReportedTab,
     isTrainer,
     isParent,
+    verbandPosts,
+    vereinPosts,
+    gruppePosts,
+    reportedPosts,
     selectedGroupId,
     selectedChildGroupId,
   ]);
-
-  useEffect(() => {
-    const role = profile?.role;
-    const reported = role === Role.trainer && selectedTab === 3;
-    const gruppe =
-      selectedTab === 2 && (role === Role.trainer || role === Role.parent);
-    const currentScope: PostScope =
-      selectedTab === 0 ? "verband" : selectedTab === 1 ? "verein" : "gruppe";
-
-    const load = reported
-      ? getReportedPosts()
-      : gruppe && scopeId === undefined
-        ? Promise.resolve([] as PostType[])
-        : getPosts(currentScope, scopeId);
-
-    load.then((result) => {
-      setPosts(result);
-      setCurrentPage(1);
-    });
-  }, [selectedTab, scopeId, profile?.role]);
 
   const canPost = useMemo(() => {
     if (!profile || isReportedTab) return false;
@@ -128,8 +133,11 @@ export default function BulletinBoardPage() {
     selectedChildGroupId,
   ]);
 
-  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
-  const visiblePosts = posts.slice(
+  const totalPages = Math.max(
+    1,
+    Math.ceil(activePosts.length / POSTS_PER_PAGE),
+  );
+  const visiblePosts = activePosts.slice(
     (currentPage - 1) * POSTS_PER_PAGE,
     currentPage * POSTS_PER_PAGE,
   );
@@ -147,13 +155,26 @@ export default function BulletinBoardPage() {
   const handleCreatePost = async (
     title: string,
     content: string,
-    poll?: import("@/types/dto/Poll").Poll,
+    poll?: Poll,
   ) => {
-    const post = await createPost(scope, { title, content, poll }, scopeId);
-    setPosts((prev) => [post, ...prev]);
+    const targetId =
+      scope === PostScope.Verein ? profile?.club?.id
+      : scope === PostScope.Gruppe
+        ? (isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined
+      : undefined;
+
+    const post = await createPost(scope, { title, content, poll }, targetId);
+    if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
+    else if (scope === "verein") setVereinPosts((prev) => [post, ...prev]);
+    else if (scope === "gruppe" && selectedGroupId !== null)
+      setGruppePosts((prev) => [
+        { ...post, groupId: selectedGroupId, childId: null },
+        ...prev,
+      ]);
     setCreateOpen(false);
   };
 
+  // profile could not be loaded
   if (!profile) {
     return (
       <div className="flex justify-center items-center min-h-64 text-gray-500">
@@ -162,6 +183,7 @@ export default function BulletinBoardPage() {
     );
   }
 
+  // child user tries to see the page
   if (profile.role === Role.child) {
     return (
       <div className="flex justify-center items-center min-h-64 text-gray-500">
@@ -195,12 +217,15 @@ export default function BulletinBoardPage() {
             title={
               selectedGroupId
                 ? (trainerProfile.groups.find((g) => g.id === selectedGroupId)
-                    ?.name ?? "Gruppe auswählen")
-                : "Gruppe auswählen"
+                    ?.name ?? "Alle Gruppen")
+                : "Alle Gruppen"
             }
-            values={trainerProfile.groups.map((g) => g.name)}
+            values={["Alle Gruppen", ...trainerProfile.groups.map((g) => g.name)]}
             openToRight
-            onSelect={(i) => setSelectedGroupId(trainerProfile.groups[i].id)}
+            onSelect={(i) => {
+              if (i === 0) setSelectedGroupId(null);
+              else setSelectedGroupId(trainerProfile.groups[i - 1].id);
+            }}
           />
         </div>
       )}
@@ -231,18 +256,23 @@ export default function BulletinBoardPage() {
                     ? (parentProfile.children?.[
                         selectedChildIndex
                       ]?.groups.find((g) => g.id === selectedChildGroupId)
-                        ?.name ?? "Gruppe auswählen")
-                    : "Gruppe auswählen"
+                        ?.name ?? "Alle Gruppen")
+                    : "Alle Gruppen"
                 }
-                values={(
-                  parentProfile.children?.[selectedChildIndex]?.groups ?? []
-                ).map((g) => g.name)}
+                values={[
+                  "Alle Gruppen",
+                  ...(
+                    parentProfile.children?.[selectedChildIndex]?.groups ?? []
+                  ).map((g) => g.name),
+                ]}
                 openToRight
-                onSelect={(i) =>
-                  setSelectedChildGroupId(
-                    parentProfile.children![selectedChildIndex].groups[i].id,
-                  )
-                }
+                onSelect={(i) => {
+                  if (i === 0) setSelectedChildGroupId(null);
+                  else
+                    setSelectedChildGroupId(
+                      parentProfile.children![selectedChildIndex].groups[i - 1].id,
+                    );
+                }}
               />
             </div>
           )}
@@ -252,11 +282,9 @@ export default function BulletinBoardPage() {
       <div className="flex flex-col gap-3 mb-6">
         {visiblePosts.length === 0 ? (
           <p className="text-gray-500 text-sm text-center py-8">
-            {isGruppeTab && scopeId === undefined
-              ? "Bitte eine Gruppe auswählen."
-              : isReportedTab
-                ? "Keine gemeldeten Beiträge."
-                : "Keine Beiträge vorhanden."}
+            {isReportedTab
+              ? "Keine gemeldeten Beiträge."
+              : "Keine Beiträge vorhanden."}
           </p>
         ) : (
           visiblePosts.map((post) => (
@@ -272,6 +300,18 @@ export default function BulletinBoardPage() {
               }}
             >
               <div>
+                {isGruppeTab && (() => {
+                  const groupId = (post as GroupPost).groupId;
+                  const groups =
+                    isTrainer ? (trainerProfile?.groups ?? [])
+                    : (parentProfile?.children?.[selectedChildIndex!]?.groups ?? []);
+                  const groupName = groups.find((g) => g.id === groupId)?.name;
+                  return groupName ? (
+                    <span className="inline-block mb-2 text-xs px-2 py-0.5 rounded-full bg-card text-gray-500">
+                      {groupName}
+                    </span>
+                  ) : null;
+                })()}
                 <p>{post.content}</p>
                 {post.poll && (
                   <div className="mt-4">
@@ -312,6 +352,13 @@ export default function BulletinBoardPage() {
         open={createOpen}
         setOpen={setCreateOpen}
         onSubmitPost={handleCreatePost}
+        destination={
+          scope === PostScope.Verband ? "Verband"
+          : scope === PostScope.Verein ? `Verein - ${profile?.club?.name ?? ""}`
+          : isTrainer
+            ? (trainerProfile?.groups.find((g) => g.id === selectedGroupId)?.name ?? "Gruppe")
+            : (parentProfile?.children?.[selectedChildIndex!]?.groups.find((g) => g.id === selectedChildGroupId)?.name ?? "Gruppe")
+        }
       />
 
       {reportedPost && (
@@ -319,7 +366,10 @@ export default function BulletinBoardPage() {
           open={reportOpen}
           setOpen={setReportOpen}
           post={reportedPost}
-          onReport={() => reportPost(reportedPost.id)}
+          onReport={async (reason) => {
+            await reportPost(reportedPost.id, reason);
+            setReportOpen(false);
+          }}
         />
       )}
     </div>
