@@ -3,6 +3,8 @@ import { Goals } from "@/components/Goals";
 import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
 import { ChildProfile } from "@/types/dto/UserProfile";
+import { formatGenitive } from "@/app/util/formatGenitive";
+import { CompetitionPlaceholder } from "@/components/CompetitonPlaceholder";
 
 export const ChildDashboard = ({
   profile,
@@ -37,14 +39,17 @@ export const ChildDashboard = ({
           },
           {
             name: "Wettkampf",
-            content:
-              profile.competitionData.length > 0 ? (
-                <TimeTable data={profile.competitionData} />
-              ) : (
-                <p className="p-4 sm:p-6 text-sm text-on-surface">
-                  Keine Wettkampfdaten vorhanden
-                </p>
-              ),
+            content: isParent ? (
+              <CompetitionPlaceholder
+                personalText={`Bald kannst du hier ${formatGenitive(profile.displayName)} Ergebnisse sehen und die
+                    Fortschritte verfolgen!`}
+              />
+            ) : (
+              <CompetitionPlaceholder
+                personalText={`Bald kannst du hier deine Ergebnisse sehen und deine
+                    Fortschritte verfolgen!`}
+              />
+            ),
           },
         ]}
       />
