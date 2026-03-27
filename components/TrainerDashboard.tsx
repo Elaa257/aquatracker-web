@@ -14,6 +14,7 @@ import { AddPerformanceModal } from "@/components/AddPerformanceModal";
 import { createTrainingWithPerformance } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
 import { toast } from "sonner";
+import { CompetitionPlaceholder } from "@/components/CompetitonPlaceholder";
 
 export const TrainerDashboard = ({
   group,
@@ -24,12 +25,7 @@ export const TrainerDashboard = ({
 }) => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  const [isCompetition, setIsCompetition] = useState(false);
-
   const [trainingEntries, setTrainingEntries] = useState<
-    PerformanceWithMember[]
-  >([]);
-  const [competitionEntries, setCompetitionEntries] = useState<
     PerformanceWithMember[]
   >([]);
 
@@ -80,13 +76,6 @@ export const TrainerDashboard = ({
     })),
   );
 
-  const allCompetitionData = group.members.flatMap((member) =>
-    member.competitionData.map((data) => ({
-      ...data,
-      memberName: member.displayName,
-    })),
-  );
-
   return (
     <div className="flex flex-col gap-4 w-full">
       {selectedChild ? (
@@ -119,37 +108,11 @@ export const TrainerDashboard = ({
             },
             {
               name: "Wettkampf",
-              content:
-                selectedChild.competitionData.length > 0 ? (
-                  <TimeTable
-                    data={[
-                      ...selectedChild.competitionData,
-                      ...competitionEntries,
-                    ]}
-                    isTrainer={true}
-                    memberName={selectedChild.displayName}
-                    onAddClickAction={() => {
-                      setIsCompetition(true);
-                      handleOpenAddModal();
-                    }}
-                  />
-                ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Wettkampfdaten vorhanden
-                    </p>
-                    <Button
-                      colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
-                      onClick={() => {
-                        setIsCompetition(true);
-                        handleOpenAddModal();
-                      }}
-                    >
-                      <PlusIcon className="size-6" />
-                    </Button>
-                  </div>
-                ),
+              content: (
+                <CompetitionPlaceholder
+                  personalText={`Bald kannst du hier Wettkampfergebnisse eintragen und die Leistungen deiner Schwimmer und Schwimmerinnen ansehen`}
+                />
+              ),
             },
             {
               name: "Trainingsziele",
@@ -201,39 +164,11 @@ export const TrainerDashboard = ({
             },
             {
               name: "Wettkampf",
-              content:
-                allCompetitionData.length > 0 ? (
-                  <TimeTable
-                    data={allCompetitionData}
-                    showName={true}
-                    isTrainer={true}
-                    addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
-                    onAddClickAction={() => {
-                      setIsCompetition(true);
-                      handleOpenAddModal();
-                    }}
-                  />
-                ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Wettkampfdaten vorhanden
-                    </p>
-                    <Button
-                      colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
-                      onClick={() => {
-                        if (!selectedChild) {
-                          toast.warning("Bitte wähle zuerst ein Kind aus.");
-                          return;
-                        }
-                        setIsCompetition(true);
-                        handleOpenAddModal();
-                      }}
-                    >
-                      <PlusIcon className="size-6" />
-                    </Button>
-                  </div>
-                ),
+              content: (
+                <CompetitionPlaceholder
+                  personalText={`Bald kannst du hier Wettkampfergebnisse eintragen und die Leistungen deiner Schwimmer und Schwimmerinnen ansehen`}
+                />
+              ),
             },
             {
               name: "Trainingsziele",
@@ -270,12 +205,7 @@ export const TrainerDashboard = ({
                   ...performance,
                   memberName: selectedChild.displayName,
                 };
-                if (isCompetition) {
-                  setCompetitionEntries((prev) => [...prev, newEntry]);
-                  setIsCompetition(false);
-                } else {
-                  setTrainingEntries((prev) => [...prev, newEntry]);
-                }
+                setTrainingEntries((prev) => [...prev, newEntry]);
               } catch {
                 toast.error("Eintrag konnte nicht gespeichert werden.");
               }
@@ -295,12 +225,7 @@ export const TrainerDashboard = ({
                 timeMS: formData.timeMS,
                 feedback: formData.feedback,
               };
-              if (isCompetition) {
-                setCompetitionEntries((prev) => [...prev, newEntry]);
-                setIsCompetition(false);
-              } else {
-                setTrainingEntries((prev) => [...prev, newEntry]);
-              }
+              setTrainingEntries((prev) => [...prev, newEntry]);
             }
             setIsAddModalOpen(false);
           }}
