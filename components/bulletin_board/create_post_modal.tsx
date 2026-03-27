@@ -107,11 +107,12 @@ function formReducer(state: FormState, action: Action): FormState {
 function cleanPolls(drafts: PollDraft[]): Poll[] {
   return drafts
     .map((p) => ({
+      id: 0,
       title: p.title,
       multiChoice: p.multiChoice,
       options: p.options
         .filter((o) => o.trim() !== "")
-        .map((t) => ({ text: t, votes: [] })),
+        .map((t) => ({ id: 0, text: t, votes: [] })),
     }))
     .filter((p) => p.title.trim() !== "" || p.options.length > 0);
 }

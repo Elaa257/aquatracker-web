@@ -138,6 +138,10 @@ export async function createPost(
   };
 }
 
+export async function deletePost(postId: number): Promise<void> {
+  return authApiClient(`/boards/${postId}`, { method: "DELETE" });
+}
+
 export async function voteForOption(
   boardId: number,
   pollId: number,

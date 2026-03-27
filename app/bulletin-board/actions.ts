@@ -7,6 +7,7 @@ import {
   getReportedPosts as getReportedBulletinBoardPosts,
   reportPost as reportBulletinBoardPost,
   createPost as createBulletinBoardPost,
+  deletePost as deleteBulletinBoardPost,
   voteForOption as voteForBulletinBoardOption,
   removeVote as removeBulletinBoardVote,
 } from "@/services/bulletinBoard";
@@ -48,6 +49,10 @@ export async function voteForOption(
   optionId: number,
 ) {
   return voteForBulletinBoardOption(boardId, pollId, optionId);
+}
+
+export async function deletePost(postId: number) {
+  return deleteBulletinBoardPost(postId);
 }
 
 export async function removeVote(

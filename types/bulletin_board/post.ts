@@ -7,4 +7,6 @@ export interface PostProps {
   userName?: string;
   showActionButtons?: boolean;
   onReport?: () => void;
+  showDelete?: boolean;
+  onDelete?: () => void;
 }

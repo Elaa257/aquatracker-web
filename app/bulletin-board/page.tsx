@@ -5,6 +5,7 @@ import {
   loadAllPosts,
   createPost,
   reportPost,
+  deletePost,
   getReportedPosts,
   getProfile,
   voteForOption,
@@ -180,6 +181,14 @@ export default function BulletinBoardPage() {
           },
     );
 
+  const handleDeletePost = async (postId: number) => {
+    await deletePost(postId);
+    setVerbandPosts((prev) => prev.filter((p) => p.id !== postId));
+    setVereinPosts((prev) => prev.filter((p) => p.id !== postId));
+    setGruppePosts((prev) => prev.filter((p) => p.id !== postId));
+    setReportedPosts((prev) => prev.filter((p) => p.id !== postId));
+  };
+
   const handleVote = (
     postId: number,
     pollId: number,
@@ -354,6 +363,10 @@ export default function BulletinBoardPage() {
                 setReportPost(post);
                 setReportOpen(true);
               }}
+              showDelete={
+                isTrainer || post.createdBy === String(profile.userId)
+              }
+              onDelete={() => handleDeletePost(post.id)}
             >
               <div>
                 {isGruppeTab &&
