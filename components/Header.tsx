@@ -4,15 +4,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/16/solid";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavButtons } from "@/components/NavButtons";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
+import { useAuth } from "@/hooks/useAuth";
+import { ProfileType } from "@/types/dto/UserProfile";
+import { getProfile } from "@/lib/clientApi";
 
 export default function Header() {
   const { setIsEditProfileOpen } = useModal();
-
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const { isSignedIn } = useAuth();
+
+
 
   return (
     <header className="w-full px-4 md:px-6 py-4 bg-primary text-on-color-variant">

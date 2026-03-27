@@ -21,16 +21,16 @@ type RawChecklist = {
 
 function mapElement(raw: RawElement): CheckListElement {
   return {
-    id: raw.check_list_element_id,
-    checkListElementId: raw.check_list_element_id,
+    check_list_id: raw.check_list_element_id,
+    check_list_element_id: raw.check_list_element_id,
     text: raw.text,
   };
 }
 
 export function mapChecklist(raw: RawChecklist): CheckList {
   return {
-    id: raw.check_list_id,
-    groupId: raw.group_id,
+    check_list_id: raw.check_list_id,
+    group_id: raw.group_id,
     name: raw.name,
     elements: (raw.elements ?? []).map(mapElement),
   };

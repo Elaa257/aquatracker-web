@@ -258,7 +258,7 @@ export const TrainerDashboard = ({
             if (selectedChild) {
               try {
                 const performance = await createTrainingWithPerformance({
-                  groupId: group.id,
+                  groupId: group.group_id,
                   childId: selectedChild.userId,
                   swimStyle: formData.swimStyle,
                   distanceM: formData.distanceM,

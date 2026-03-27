@@ -54,13 +54,13 @@ export const EditProfileModal = ({
   }, [selectedProfile]);
 
   const handleJoin = async (group: TrainingGroup) => {
-    await joinGroup(group.id, selectedProfile.userId);
+    await joinGroup(group.group_id, selectedProfile.userId);
     setChildGroups((prev) => [...prev, group]);
   };
 
   const handleLeave = async (group: TrainingGroup) => {
-    await leaveGroup(group.id, selectedProfile.userId);
-    setChildGroups((prev) => prev.filter((g) => g.id !== group.id));
+    await leaveGroup(group.group_id, selectedProfile.userId);
+    setChildGroups((prev) => prev.filter((g) => g.group_id !== group.group_id));
   };
 
   const [error, setError] = useState<string | null>(null);
@@ -234,7 +234,7 @@ export const EditProfileModal = ({
                   <div className="flex flex-col gap-1">
                     {childGroups.map((g) => (
                       <div
-                        key={g.id}
+                        key={g.group_id}
                         className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm"
                       >
                         <span>{g.name}</span>
@@ -250,17 +250,17 @@ export const EditProfileModal = ({
                 )}
 
                 {allGroups.filter(
-                  (g) => !childGroups.find((cg) => cg.id === g.id),
+                  (g) => !childGroups.find((cg) => cg.group_id === g.group_id),
                 ).length > 0 && (
                   <div className="flex flex-col gap-1">
                     <span className="text-xs text-gray-500">
                       Verfügbare Gruppen
                     </span>
                     {allGroups
-                      .filter((g) => !childGroups.find((cg) => cg.id === g.id))
+                      .filter((g) => !childGroups.find((cg) => cg.group_id === g.group_id))
                       .map((g) => (
                         <div
-                          key={g.id}
+                          key={g.group_id}
                           className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm opacity-70"
                         >
                           <span>{g.name}</span>

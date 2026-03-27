@@ -38,11 +38,11 @@ type RawChecklist = {
 
 function mapGroup(raw: RawGroup): TrainingGroup {
   return {
-    id: raw.groupId,
+    group_id: raw.groupId,
     name: raw.name,
     times: raw.times ?? "",
     trainer: undefined as never,
-    checkList: [],
+    check_list: [],
     members: [],
   };
 }
@@ -72,11 +72,12 @@ export async function getAll(): Promise<TrainingGroup[]> {
 export async function create(data: {
   name: string;
   times: string;
+  trainer_id: number
 }): Promise<TrainingGroup> {
   const raw = await apiFetch<RawGroup>("/groups", {
     method: "POST",
     headers: await authHeader(),
-    body: JSON.stringify({ name: data.name, times: data.times }),
+    body: JSON.stringify({ name: data.name, times: data.times, trainer_id: data.trainer_id }),
   });
   return mapGroup(raw);
 }

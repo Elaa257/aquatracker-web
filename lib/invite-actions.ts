@@ -14,7 +14,7 @@ export async function getTrainerGroups(): Promise<TrainingGroup[]> {
 
 export async function createInviteAction(): Promise<{ inviteToken: string }> {
   const profile = await getProfile();
-  const clubId = profile?.club?.id;
+  const clubId = profile?.club?.club_id;
   if (!clubId) throw new Error("Club ID nicht gefunden");
 
   return await apiClient("/invites", {

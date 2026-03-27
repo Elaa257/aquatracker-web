@@ -1,5 +1,5 @@
 import Button from "@/components/basic/button";
-import { Role } from "@/types/dto/UserProfile";
+import { ProfileType, Role, TrainerProfile } from "@/types/dto/UserProfile";
 import { ColorVariant } from "@/types/theme/color_variants";
 import {
   ArrowLeftEndOnRectangleIcon,
@@ -11,6 +11,10 @@ import {
 import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { TrainerClubButton } from "./TrainerClubButton";
+import { useEffect, useState } from "react";
+import { getProfile } from "@/lib/clientApi";
+import { TrainerGroupButton } from "./TrainerGroupButton";
 
 type NavButtonsProps = {
   mobile?: boolean;
@@ -31,11 +35,24 @@ export function NavButtons({
 
   const { isSignedIn, logout, user } = useAuth();
 
+
+  const [profile, setProfile] = useState<ProfileType>()
+
+
+  useEffect(() => {
+    const getUserProfile = async () => {
+      const res = await getProfile()
+      setProfile(res);
+      console.log(profile, "LOG")
+    }
+    console.log(isSignedIn)
+    if (isSignedIn) getUserProfile();
+  }, [isSignedIn])
+
   return (
     <div
-      className={`flex ${
-        mobile ? "flex-col w-full" : "flex-row"
-      } gap-2 items-center`}
+      className={`flex ${mobile ? "flex-col w-full" : "flex-row"
+        } gap-2 items-center`}
     >
       {isSignedIn && (
         <Button
@@ -103,6 +120,19 @@ export function NavButtons({
       {isSignedIn && isProfilePage && user?.role === Role.trainer && (
         <div className="w-full md:w-auto flex justify-center">
           <TrainerInviteButton />
+        </div>
+      )}
+
+
+      {isSignedIn && isProfilePage && profile && user?.role === Role.trainer && (
+        <div className="w-full md:w-auto flex justify-center">
+          <TrainerClubButton profile={profile as TrainerProfile} />
+        </div>
+      )}
+
+      {isSignedIn && isProfilePage && profile && user?.role === Role.trainer && (
+        <div className="w-full md:w-auto flex justify-center">
+          <TrainerGroupButton profile={profile as TrainerProfile} />
         </div>
       )}
 

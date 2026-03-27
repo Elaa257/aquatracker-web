@@ -6,14 +6,15 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { toast } from "sonner";
 import { TrashIcon } from "@heroicons/react/20/solid";
+import { useAuth } from "@/hooks/useAuth";
+import { useGroup } from "@/hooks/useGroup";
+import { useRouter } from "next/navigation";
 
 interface GroupModalProps {
   open: boolean;
   setOpen: (value: boolean) => void;
   mode: "create" | "edit";
-  groupData?: TrainingGroup;
-  onCreate?: (name: string, times: string) => void;
-  onEdit?: (name: string, times: string) => void;
+  groupData: TrainingGroup | null;
 }
 
 const WEEKDAYS = [
@@ -31,9 +32,9 @@ const GroupModal = ({
   setOpen,
   mode,
   groupData,
-  onCreate,
-  onEdit,
 }: GroupModalProps) => {
+  const router = useRouter()
+  const { createGroup, updateGroup } = useGroup()
   const [name, setName] = useState(groupData?.name || "");
   const [times, setTimes] = useState(() => {
     const match = groupData?.times.match(
@@ -46,15 +47,21 @@ const GroupModal = ({
     };
   });
 
-  const handleSubmit = () => {
+  const { user } = useAuth();
+  console.log(user);
+
+  const handleSubmit = async () => {
     if (times.from >= times.to) {
       toast.error("Die Endzeit muss nach der Startzeit liegen");
       setOpen(true);
       return;
     }
     const timeStr = `${times.weekday}, ${times.from} Uhr - ${times.to} Uhr`;
-    if (mode === "create" && onCreate) onCreate(name, timeStr);
-    if (mode === "edit" && onEdit) onEdit(name, timeStr);
+    if (mode === "create"){
+      await createGroup({ name, times: timeStr, trainer_id: user!.userId! });
+      router.refresh()
+    }
+    if (mode === "edit" && groupData) updateGroup(groupData.group_id, { name, times: timeStr, trainer_id: user!.userId! });
     setOpen(false);
   };
 

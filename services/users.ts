@@ -55,7 +55,7 @@ export async function update(
       display_name: data.displayName,
       image_path: data.profileImg ?? data.imagePath,
       role: data.role,
-      club_id: data.club?.id,
+      club_id: data.club?.club_id,
       hasAccepted: true,
       ...(data.password ? { password: data.password } : {}),
     }),

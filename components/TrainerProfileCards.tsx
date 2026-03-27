@@ -1,4 +1,5 @@
 import Dropdown from "@/components/basic/dropdown";
+import { useGroup } from "@/hooks/useGroup";
 import { TrainerProfileCardProps } from "@/types/components/card_props";
 
 export const TrainerProfileCard = ({
@@ -8,23 +9,26 @@ export const TrainerProfileCard = ({
   onChildSelect,
   selectedGroup,
 }: TrainerProfileCardProps) => {
-  const groupOptions = profile.groups
+
+  const { getGroup } = useGroup();
+  const groupOptions = profile.groups.length > 0
     ? profile.groups.map((group) => `${group.name}`)
     : ["Keine Optionen verfügbar"];
 
   const memberOptions = selectedGroup?.members
     ? [
         "-- Gruppenmitglied auswählen --",
-        ...selectedGroup.members.map((child) => child.displayName),
+        ...selectedGroup.members.map((child) => child.display_name),
       ]
     : ["Keine Optionen verfügbar"];
 
-  const handleGroupChange = (index: number) => {
+  const handleGroupChange = async (index: number) => {
     const group = profile.groups[index];
     if (selectedChild && onChildSelect) {
       onChildSelect(null);
     }
     onTrainingsGroupSelect(group);
+    await getGroup(group.group_id);
   };
 
   const handleChildChange = (index: number) => {

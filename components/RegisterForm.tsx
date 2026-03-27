@@ -31,7 +31,7 @@ export default function RegisterForm({ role }: { role: string }) {
   return (
     <div className="flex flex-col min-h-screen justify-center flex-1 ">
       <h1 className="text-3xl font-bold text-center my-6">Registrieren</h1>
-      <div className="bg-surface rounded-lg shadow-lg w-full  max-w-xl p-8 mx-auto items-center">
+      <div className="bg-surface rounded-lg shadow-lg w-full min-w-xl p-8 mx-auto items-center">
         <form onSubmit={handleSubmit} method="POST" className="space-y-7">
           <div>
             <TextInput

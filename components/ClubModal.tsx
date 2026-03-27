@@ -1,3 +1,4 @@
+"use client"
 import Modal from "./basic/modal";
 import TextInput from "./basic/text_input";
 import Dropdown from "./basic/dropdown";
@@ -5,16 +6,14 @@ import { useState } from "react";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { Club } from "@/types/dto/Club";
+import { useClub } from "@/hooks/useClub";
 
 interface ClubModalProps {
   open: boolean;
   setOpen: (value: boolean) => void;
   mode: "create" | "join" | "edit";
   clubData?: Club;
-  clubsList?: { name: string; email: string; phone: string; club_id: number }[];
-  onCreate?: (name: string, email: string, phone: string) => void;
-  onJoin?: (clubId: number) => void;
-  onEdit?: (name: string, email: string, phone: string) => void;
+  clubsList?: Club[];
 }
 
 const ClubModal = ({
@@ -23,29 +22,28 @@ const ClubModal = ({
   mode,
   clubData,
   clubsList = [],
-  onCreate,
-  onJoin,
-  onEdit,
+
 }: ClubModalProps) => {
   const [name, setName] = useState(clubData?.name || "");
   const [email, setEmail] = useState(clubData?.email || "");
   const [phone, setPhone] = useState(clubData?.phone || "");
   const [search] = useState("");
-  const [selectedClub, setSelectedClub] = useState<{
-    name: string;
-    email: string;
-    phone: string;
-    club_id: number;
-  } | null>(null);
+  const [selectedClub, setSelectedClub] = useState<Club | null>(null);
   // Filter clubs for join mode
   const filteredClubs = clubsList.filter((club) =>
     club.name.toLowerCase().includes(search.toLowerCase()),
   );
 
+  const { createClub, updateClub, joinClub } = useClub();
+
   const handleSubmit = () => {
-    if (mode === "create" && onCreate) onCreate(name, email, phone);
-    if (mode === "edit" && onEdit) onEdit(name, email, phone);
-    if (mode === "join" && onJoin && selectedClub) onJoin(selectedClub.club_id);
+    if (mode === "create") createClub({
+      name,
+      email,
+      phone
+    });
+    if (mode === "edit" && clubData) updateClub(clubData.club_id, { name, email, phone });
+    if (mode === "join" && selectedClub) joinClub(selectedClub.club_id);
     setOpen(false);
   };
 
@@ -54,7 +52,7 @@ const ClubModal = ({
     modalContent = (
       <div className="flex flex-col gap-4">
         <TextInput
-          title="Club Name"
+          title="Verein Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           type={TextInputType.TEXT}
@@ -66,7 +64,7 @@ const ClubModal = ({
           type={TextInputType.TEXT}
         />
         <TextInput
-          title="Phone"
+          title="Telefon"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           type={TextInputType.TEXT}
@@ -83,7 +81,7 @@ const ClubModal = ({
           type={TextInputType.TEXT}
         />
         <Dropdown
-          title="Select Club"
+          title="Verein auswählen"
           values={filteredClubs.map((club) => club.name)}
           onSelect={(i) => setSelectedClub(filteredClubs[i])}
         />
@@ -97,10 +95,10 @@ const ClubModal = ({
       setOpen={setOpen}
       title={
         mode === "create"
-          ? "Create Club"
+          ? "Verein Erstellen"
           : mode === "edit"
-            ? "Edit Club"
-            : "Join Club"
+            ? "Verein Bearbeiten"
+            : "Verein Beitreten"
       }
       onCancel={() => setOpen(false)}
       onSubmit={handleSubmit}
