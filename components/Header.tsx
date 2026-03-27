@@ -1,86 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useAuth } from "@/hooks/useAuth";
 import Image from "next/image";
-import { Role } from "@/types/dto/UserProfile";
 import { useModal } from "@/components/layout/ModalContext";
-import { TrainerInviteButton } from "@/components/TrainerInviteButton";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/16/solid";
+import { useState } from "react";
+import { NavButtons } from "@/components/NavButtons";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { Cog6ToothIcon, UserIcon } from "@heroicons/react/16/solid";
-import { usePathname, useRouter } from "next/navigation";
 
 export default function Header() {
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const isProfilePage = pathname === "/profile";
-
-  const { isSignedIn, logout, user } = useAuth();
-
   const { setIsEditProfileOpen } = useModal();
 
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="w-full px-6 py-5 bg-primary text-on-color-variant flex items-center justify-center">
-      <div className="flex justify-center items-center">
+    <header className="w-full px-4 md:px-6 py-4 bg-primary text-on-color-variant">
+      <div className="flex items-center justify-between">
+        {/* Logo */}
         <Link href="/">
           <Image
             src={"/AquaTracker-Lettering.svg"}
-            alt="Maskottchen"
+            alt="Logo"
             width={80}
             height={80}
+            className="w-16 md:w-20 h-auto"
           />
         </Link>
+
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex ml-auto">
+          <NavButtons
+            setMenuOpen={setMenuOpen}
+            setIsEditProfileOpen={setIsEditProfileOpen}
+          />
+        </div>
+
+        {/* Burger Button */}
+        <Button
+          isIconButton={true}
+          className="md:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+          colorVariant={ColorVariant.DEFAULT}
+        >
+          {menuOpen ? (
+            <XMarkIcon className="h-7 w-7" />
+          ) : (
+            <Bars3Icon className="h-7 w-7" />
+          )}
+        </Button>
       </div>
 
-      <div className="flex items-center gap-3 ml-auto">
-        {isSignedIn && (
-          <Button
-            onClick={() => router.push("/profile")}
-            title="Profil"
-            colorVariant={ColorVariant.DEFAULT}
-            isIconButton={true}
-          >
-            <UserIcon className="h-6 w-6 text-on-color-variant" />
-          </Button>
-        )}
-
-        {isSignedIn && isProfilePage && user?.role !== Role.child && (
-          <Button
-            onClick={() => setIsEditProfileOpen(true)}
-            title="Einstellungen"
-            colorVariant={ColorVariant.DEFAULT}
-            isIconButton={true}
-          >
-            <Cog6ToothIcon className="h-6 w-6 text-on-color-variant" />
-          </Button>
-        )}
-
-        {isSignedIn && isProfilePage && user?.role === Role.trainer && (
-          <TrainerInviteButton />
-        )}
-
-        {isSignedIn ? (
-          <Button
-            onClick={logout}
-            title="Abmelden"
-            colorVariant={ColorVariant.DEFAULT}
-            className="text-base"
-          >
-            Abmelden
-          </Button>
-        ) : (
-          <Button
-            onClick={() => router.push("/login")}
-            title="Abmelden"
-            colorVariant={ColorVariant.DEFAULT}
-            className="text-base"
-          >
-            Anmelden
-          </Button>
-        )}
-      </div>
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="mt-4 md:hidden flex flex-col gap-2">
+          <NavButtons
+            mobile
+            setMenuOpen={setMenuOpen}
+            setIsEditProfileOpen={setIsEditProfileOpen}
+          />
+        </div>
+      )}
     </header>
   );
 }
