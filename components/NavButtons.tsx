@@ -61,7 +61,7 @@ export function NavButtons({
       {isSignedIn && user?.role !== Role.child && (
         <Button
           onClick={() => {
-            router.push("/"); //TODO: link to board
+            router.push("/schwarzes-brett");
             setMenuOpen(false);
           }}
           title="Schwarzes Brett"

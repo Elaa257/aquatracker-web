@@ -8,15 +8,9 @@ import { useState } from "react";
 import { NavButtons } from "@/components/NavButtons";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { UserIcon } from "@heroicons/react/16/solid";
-import { useRouter } from "next/navigation";
-
 export default function Header() {
-  const router = useRouter();
-
-  const { isSignedIn, logout, user } = useAuth();
-
-  useModal();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { setIsEditProfileOpen } = useModal();
 
   return (
     <header className="w-full px-4 md:px-6 py-4 bg-primary text-on-color-variant">
