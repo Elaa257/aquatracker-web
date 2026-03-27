@@ -23,6 +23,7 @@ interface BoardModel {
   text?: string | null;
   date?: string | null;
   polls: PollModel[];
+  reports?: { report_id: number; text: string | null }[];
 }
 
 interface GroupBoardModel extends BoardModel {
@@ -45,7 +46,9 @@ function mapBoard(b: BoardModel): Post {
     title: b.title,
     content: b.text ?? "",
     createdBy: String(b.creator_id),
+    date: b.date ?? null,
     polls: mapPolls(b.polls ?? []),
+    reports: b.reports,
   };
 }
 
@@ -55,6 +58,7 @@ function mapGroupBoard(b: GroupBoardModel): GroupPost {
     title: b.title,
     content: b.text ?? "",
     createdBy: String(b.creator_id),
+    date: b.date ?? null,
     groupId: b.group_id,
     childId: b.child_id,
     polls: mapPolls(b.polls ?? []),
@@ -82,6 +86,13 @@ export async function getGroupPosts(): Promise<GroupPost[]> {
   return boards.map(mapGroupBoard);
 }
 
+export async function getPostById(boardId: number): Promise<Post> {
+  const board: BoardModel = await authApiClient(`/boards/${boardId}`, {
+    method: "GET",
+  });
+  return mapBoard(board);
+}
+
 export async function getReportedPosts(): Promise<Post[]> {
   const boards: BoardModel[] = await authApiClient(`/boards/reported`, {
     method: "GET",
@@ -93,9 +104,13 @@ export async function reportPost(
   postId: number,
   reason: string,
 ): Promise<void> {
+  const token = await getToken();
+  const payload = JSON.parse(
+    Buffer.from(token.split(".")[1], "base64").toString(),
+  );
   return authApiClient(`/boards/${postId}/reports`, {
     method: "POST",
-    body: JSON.stringify({ text: reason }),
+    body: JSON.stringify({ user_id: payload.userId, text: reason }),
   });
 }
 
@@ -123,7 +138,6 @@ export async function createPost(
       polls: (data.polls ?? []).map((p) => ({
         text: p.title,
         multi_choice: p.multiChoice ?? false,
-        date: new Date().toISOString(),
         options: p.options.map((o) => ({ text: o.text })),
       })),
     }),

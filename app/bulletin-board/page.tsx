@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import {
   loadAllPosts,
   createPost,
+  getPostById,
   reportPost,
   deletePost,
   getReportedPosts,
@@ -18,6 +19,7 @@ import Pagination from "@/components/basic/pagination";
 import Post from "@/components/bulletin_board/post";
 import CreatePostModal from "@/components/bulletin_board/create_post_modal";
 import ReportPostModal from "@/components/bulletin_board/report_post_modal";
+import Modal from "@/components/basic/modal";
 import Button from "@/components/basic/button";
 import Initials from "@/components/basic/initials";
 import CheckboxList from "@/components/basic/checkbox_list";
@@ -51,6 +53,8 @@ export default function BulletinBoardPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [reportedPost, setReportPost] = useState<PostType | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [postToDelete, setPostToDelete] = useState<PostType | null>(null);
 
   // load user
   useEffect(() => {
@@ -224,7 +228,8 @@ export default function BulletinBoardPage() {
           ? ((isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined)
           : undefined;
 
-    const post = await createPost(scope, { title, content, polls }, targetId);
+    const created = await createPost(scope, { title, content, polls }, targetId);
+    const post = await getPostById(created.id);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
     else if (scope === "verein") setVereinPosts((prev) => [post, ...prev]);
     else if (scope === "gruppe" && selectedGroupId !== null)
@@ -356,6 +361,7 @@ export default function BulletinBoardPage() {
             <Post
               key={post.id}
               title={post.title}
+              date={post.date}
               profilePicture={<Initials displayName={post.createdBy} />}
               userName={post.createdBy}
               showActionButtons={!isReportedTab}
@@ -366,7 +372,10 @@ export default function BulletinBoardPage() {
               showDelete={
                 isTrainer || post.createdBy === String(profile.userId)
               }
-              onDelete={() => handleDeletePost(post.id)}
+              onDelete={() => {
+                setPostToDelete(post);
+                setDeleteOpen(true);
+              }}
             >
               <div>
                 {isGruppeTab &&
@@ -386,6 +395,18 @@ export default function BulletinBoardPage() {
                     ) : null;
                   })()}
                 <p>{post.content}</p>
+                {isReportedTab && post.reports && post.reports.length > 0 && (
+                  <div className="mt-3 flex flex-col gap-1 border-l-2 border-warning pl-3">
+                    <p className="text-xs font-semibold text-warning uppercase tracking-wide">
+                      Meldungen
+                    </p>
+                    {post.reports.map((r) => (
+                      <p key={r.report_id} className="text-sm text-gray-400">
+                        {r.text ?? "—"}
+                      </p>
+                    ))}
+                  </div>
+                )}
                 {post.polls && post.polls.length > 0 && (
                   <div className="mt-4 flex flex-col gap-3">
                     {post.polls.map((poll, i) => (
@@ -402,9 +423,12 @@ export default function BulletinBoardPage() {
                         }
                         elements={poll.options.map((opt) => ({
                           title: (
-                            <span className="flex justify-between w-full">
-                              <span>{opt.text}</span>
-                              <span className="text-gray-400">
+                            <span className="flex justify-between w-full gap-2">
+                              <span className="break-all">{opt.text}</span>
+                              <span
+                                className="text-gray-400 cursor-default shrink-0"
+                                title={opt.votes.length > 0 ? opt.votes.join(", ") : undefined}
+                              >
                                 {opt.votes.length}
                               </span>
                             </span>
@@ -461,6 +485,22 @@ export default function BulletinBoardPage() {
           }}
         />
       )}
+
+      <Modal
+        open={deleteOpen}
+        setOpen={setDeleteOpen}
+        title="Beitrag löschen?"
+        colorVariant={ColorVariant.ERROR}
+        submitText="Löschen"
+        onSubmit={async () => {
+          if (postToDelete) await handleDeletePost(postToDelete.id);
+          setPostToDelete(null);
+        }}
+      >
+        <p className="text-sm text-gray-500">
+          Dieser Beitrag wird unwiderruflich gelöscht.
+        </p>
+      </Modal>
     </div>
   );
 }

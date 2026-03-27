@@ -4,6 +4,7 @@ import {
   getFederationPosts,
   getClubPosts,
   getGroupPosts,
+  getPostById as getBulletinBoardPostById,
   getReportedPosts as getReportedBulletinBoardPosts,
   reportPost as reportBulletinBoardPost,
   createPost as createBulletinBoardPost,
@@ -49,6 +50,10 @@ export async function voteForOption(
   optionId: number,
 ) {
   return voteForBulletinBoardOption(boardId, pollId, optionId);
+}
+
+export async function getPostById(boardId: number) {
+  return getBulletinBoardPostById(boardId);
 }
 
 export async function deletePost(postId: number) {

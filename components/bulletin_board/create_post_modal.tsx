@@ -1,10 +1,8 @@
 import Modal from "../basic/modal";
 import TextInput from "../basic/text_input";
-import Toggle from "../basic/toggle";
 import { PlusCircleIcon, PlusIcon, TrashIcon } from "@heroicons/react/20/solid";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { CreatePostModalProps } from "@/types/bulletin_board/create_post_modal";
-import CheckboxList from "../basic/checkbox_list";
 import Button from "../basic/button";
 import { ChangeEvent, useEffect, useReducer } from "react";
 import EditablePollOption from "@/components/bulletin_board/editable_poll_option";
@@ -173,7 +171,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
             <div className="flex items-end gap-2">
               <div className="flex-1">
                 <TextInput
-                  title="Umfragetitel"
+                  title={`Umfrage ${pi + 1}`}
                   value={poll.title}
                   onChange={(
                     e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
@@ -195,19 +193,12 @@ export default function CreatePostModal(props: CreatePostModalProps) {
               </button>
             </div>
 
-            <Toggle
-              toggled={poll.multiChoice}
-              onChange={(v) =>
-                dispatch({ type: "setPollMultiChoice", index: pi, value: v })
-              }
-              title="Mehrfachauswahl"
-            />
-
-            <CheckboxList
-              title="Optionen"
-              onChange={console.log}
-              elements={poll.options.map((value, oi) => ({
-                title: (
+            <div className="flex flex-col gap-2">
+              {poll.options.map((value, oi) => (
+                <div key={oi} className="flex items-center gap-2">
+                  <span className="text-sm text-gray-400 w-5 shrink-0">
+                    {oi + 1}.
+                  </span>
                   <EditablePollOption
                     value={value}
                     showDeleteBtn={poll.options.length > 2}
@@ -229,12 +220,9 @@ export default function CreatePostModal(props: CreatePostModalProps) {
                       })
                     }
                   />
-                ),
-                checked: false,
-                disabled: false,
-                showOnly: true,
-              }))}
-            />
+                </div>
+              ))}
+            </div>
 
             <Button
               onClick={() => dispatch({ type: "addOption", pollIndex: pi })}

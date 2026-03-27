@@ -26,7 +26,19 @@ export default function Post(props: PostProps) {
         {props.profilePicture}
       </div>
       <div className="flex-1 min-w-0">
-        <h2 className="font-bold text-on-surface pb-2">{props.title}</h2>
+        <div className="flex items-baseline justify-between gap-2 pr-14">
+          <h2 className="font-bold text-on-surface">{props.title}</h2>
+          {props.date && (
+            <span className="text-xs text-gray-400 shrink-0">
+              {new Date(props.date).toLocaleDateString("de-DE", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+              })}
+            </span>
+          )}
+        </div>
+        <hr className="my-2 border-card" />
         <span className="dark:text-gray-300 text-gray-600">
           {props.children}
         </span>

@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 export interface PostProps {
   title: string;
+  date?: string | null;
   children: ReactNode;
   profilePicture: ReactNode;
   userName?: string;
