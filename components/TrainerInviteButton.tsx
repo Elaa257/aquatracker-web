@@ -90,9 +90,12 @@ export const TrainerInviteButton = () => {
         <MenuButton
           disabled={isLoading}
           className="cursor-pointer p-2 rounded text-on-color-variant hover:bg-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-          title="Person einladen"
+          title="Einladen"
         >
-          <ShareIcon className="h-6 w-6" />
+          <div className="flex flex-row gap-2 items-center">
+            <ShareIcon className="h-6 w-6" />
+            <span className="font-medium text-base">Einladen</span>
+          </div>
         </MenuButton>
 
         <MenuItems
