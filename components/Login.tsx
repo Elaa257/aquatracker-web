@@ -33,10 +33,10 @@ export default function LoginForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <TextInput
-            title="Login Name"
+            title="Benutzername"
             name="loginName"
             className="w-full"
-            placeholder="Dein Login Name"
+            placeholder="Dein Benutzername"
             required
           />
         </div>

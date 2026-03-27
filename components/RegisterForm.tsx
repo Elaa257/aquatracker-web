@@ -8,6 +8,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Button from "./basic/button";
 import { Card } from "@/components/Card";
+import Checkbox from "@/components/basic/checkbox";
 
 export default function RegisterForm({ role }: { role: string }) {
   const { signUp, error } = useAuth();
@@ -15,11 +16,17 @@ export default function RegisterForm({ role }: { role: string }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [formError, setFormError] = useState("");
+  const [hasAccepted, setHasAccepted] = useState(false);
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (password !== confirmPassword) {
-      setFormError("Passwörter stimmen nicht überein");
+      setFormError("Passwörter stimmen nicht überein.");
+      return;
+    }
+
+    if (!hasAccepted) {
+      setFormError("Bitte akzeptiere die Datenschutzerklärung.");
       return;
     }
 
@@ -32,7 +39,13 @@ export default function RegisterForm({ role }: { role: string }) {
       password: formData.get("password") as string,
     };
 
-    await signUp(data.login_name, data.display_name, data.password, role, true);
+    await signUp(
+      data.login_name,
+      data.display_name,
+      data.password,
+      role,
+      hasAccepted,
+    );
     if (!error) {
       redirect("/profile");
     } else {
@@ -46,10 +59,10 @@ export default function RegisterForm({ role }: { role: string }) {
       <form onSubmit={handleSubmit} method="POST" className="space-y-7">
         <div>
           <TextInput
-            title="Login Name"
+            title="Benutzername"
             name="loginName"
             highlightColorVariant={ColorVariant.DEFAULT}
-            placeholder="Login Name"
+            placeholder="Benutzername"
             required
           />
         </div>
@@ -57,7 +70,7 @@ export default function RegisterForm({ role }: { role: string }) {
           <TextInput
             title="Anzeigename"
             name="displayName"
-            placeholder="Display Name"
+            placeholder="Anzeigename"
             required
           />
         </div>
@@ -83,6 +96,21 @@ export default function RegisterForm({ role }: { role: string }) {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
+        </div>
+
+        <div className="flex items-start gap-3">
+          <Checkbox checked={hasAccepted} onChange={setHasAccepted} />
+
+          <label className="text-sm text-on-surface-alt leading-snug cursor-pointer">
+            Ich akzeptiere die{" "}
+            <a
+              href="/privacy"
+              target="_blank"
+              className="text-primary underline hover:opacity-80"
+            >
+              Datenschutzerklärung
+            </a>
+          </label>
         </div>
 
         {formError && (
