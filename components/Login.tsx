@@ -35,6 +35,7 @@ export default function LoginForm() {
           <TextInput
             title="Login Name"
             name="loginName"
+            data-cy="login-name"
             className="w-full"
             placeholder="Dein Login Name"
             required
@@ -45,13 +46,15 @@ export default function LoginForm() {
             title="Passwort"
             type={TextInputType.PASSWORD}
             name="password"
+            data-cy="login-password"
             className="w-full"
             placeholder="Passwort"
             required
           />
         </div>
-        {error && <p className="text-error text-sm text-center">{error}</p>}
+        {error && <p data-cy="login-error" className="text-error text-sm text-center">{error}</p>}
         <button
+          data-cy="login-submit"
           type="submit"
           className="w-full bg-primary text-on-color-variant py-2 rounded font-semibold transition"
         >
