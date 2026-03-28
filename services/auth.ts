@@ -173,7 +173,7 @@ function mapRawGroup(
 }
 
 async function buildProfile(raw: RawUser): Promise<ProfileType> {
-    const headers = await authHeader();
+  const headers = await authHeader();
 
   const club: Club | undefined = raw.club_id
     ? await apiFetch<RawClub>(`/clubs/${raw.club_id}`, {
@@ -183,7 +183,6 @@ async function buildProfile(raw: RawUser): Promise<ProfileType> {
         .then(mapClub)
         .catch(() => undefined)
     : undefined;
-
 
   const base = {
     userId: raw.userId,
