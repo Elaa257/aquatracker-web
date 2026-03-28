@@ -173,9 +173,7 @@ function mapRawGroup(
 }
 
 async function buildProfile(raw: RawUser): Promise<ProfileType> {
-  const club: Club | undefined = raw.club
-    ? mapClub(raw.club)
-    : undefined;
+  const club: Club | undefined = raw.club ? mapClub(raw.club) : undefined;
 
   const base = {
     userId: raw.userId,
