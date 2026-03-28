@@ -50,7 +50,7 @@ export default function LoginForm() {
             required
           />
         </div>
-        {error &&  <p className="text-error text-sm text-center"></p>}
+        {error && <p className="text-error text-sm text-center">{error}</p>}
         <button
           type="submit"
           className="w-full bg-primary text-on-color-variant py-2 rounded font-semibold transition"
