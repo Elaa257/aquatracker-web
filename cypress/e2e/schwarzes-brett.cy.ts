@@ -5,8 +5,8 @@ const T = (name: string) => `[${RUN_ID}] ${name}`;
 
 // ─── Benutzer ────────────────────────────────────────────────────────────────
 const TRAINER = { name: "SilasTrainer", password: "deinPasswort" };
-const PARENT  = { name: "SilasParent",  password: "deinPasswort" };
-const CHILD   = { name: "SilasChildA",  password: "deinPasswort" };
+const PARENT = { name: "SilasParent", password: "deinPasswort" };
+const CHILD = { name: "SilasChildA", password: "deinPasswort" };
 
 // ─── Hilfsfunktionen ─────────────────────────────────────────────────────────
 
@@ -106,7 +106,7 @@ describe("US-11: Schwarzes Brett einsehen und navigieren", () => {
 
 describe("US-12: Beiträge erstellen", () => {
   const VERBAND_TITLE = T("Cypress US12 Verband");
-  const VEREIN_TITLE  = T("Cypress US12 Verein");
+  const VEREIN_TITLE = T("Cypress US12 Verein");
 
   after(() => {
     login(TRAINER);
@@ -202,7 +202,7 @@ describe("US-13: Umfragen erstellen und abstimmen", () => {
 // ─── US-14: Eigene Beiträge löschen ──────────────────────────────────────────
 
 describe("US-14: Eigene Beiträge löschen", () => {
-  const DELETE_TITLE         = T("Cypress US14 Löschen");
+  const DELETE_TITLE = T("Cypress US14 Löschen");
   const TRAINER_DELETE_TITLE = T("Cypress US14 Trainer löscht");
 
   before(() => {
@@ -255,7 +255,7 @@ describe("US-14: Eigene Beiträge löschen", () => {
 // ─── US-15: Beiträge moderieren und melden ────────────────────────────────────
 
 describe("US-15: Beiträge moderieren und melden", () => {
-  const REPORT_TITLE  = T("Cypress US15 Melden");
+  const REPORT_TITLE = T("Cypress US15 Melden");
   const REPORT_REASON = "Cypress Testmeldung";
 
   before(() => {
@@ -275,7 +275,9 @@ describe("US-15: Beiträge moderieren und melden", () => {
     cy.get("[data-cy=tab-verein]").click();
     cy.contains("[data-cy=post] h2", REPORT_TITLE).should("be.visible");
     openPostMenu(REPORT_TITLE, "post-report");
-    cy.get("[data-cy=report-reason-input]").should("be.visible").type(REPORT_REASON);
+    cy.get("[data-cy=report-reason-input]")
+      .should("be.visible")
+      .type(REPORT_REASON);
     cy.get("[data-cy=modal-submit]").click();
     cy.get("[data-cy=report-reason-input]").should("not.exist");
   });
@@ -286,7 +288,9 @@ describe("US-15: Beiträge moderieren und melden", () => {
     cy.get("[data-cy=tab-verein]").click();
     cy.contains("[data-cy=post] h2", REPORT_TITLE).should("be.visible");
     openPostMenu(REPORT_TITLE, "post-report");
-    cy.get("[data-cy=report-reason-input]").should("be.visible").type(REPORT_REASON);
+    cy.get("[data-cy=report-reason-input]")
+      .should("be.visible")
+      .type(REPORT_REASON);
     cy.get("[data-cy=modal-submit]").click();
     cy.get("[data-cy=report-reason-input]").should("not.exist");
   });
