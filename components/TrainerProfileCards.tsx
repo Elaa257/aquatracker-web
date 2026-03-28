@@ -2,7 +2,7 @@ import Dropdown from "@/components/basic/dropdown";
 import { useGroup } from "@/hooks/useGroup";
 import { useProfile } from "@/hooks/useProfile";
 import { TrainerProfileCardProps } from "@/types/components/card_props";
-import { TrainerProfile } from "@/types/dto/UserProfile";
+import { ChildProfile, Role, TrainerProfile } from "@/types/dto/UserProfile";
 import { useState } from "react";
 
 export const TrainerProfileCard = ({
@@ -48,10 +48,19 @@ export const TrainerProfileCard = ({
       if (onChildSelect) onChildSelect(null);
       return;
     }
-    const child = selectedGroup?.members
-      ? selectedGroup?.members[index - 1]
-      : null;
-    if (child && onChildSelect) onChildSelect(child);
+    const member = selectedGroup?.members?.[index - 1];
+    if (member && onChildSelect) {
+      onChildSelect({
+        userId: member.userId,
+        displayName: member.display_name,
+        loginName: member.display_name,
+        role: Role.child,
+        groups: [],
+        trainingData: [],
+        competitionData: [],
+        trainingGoals: [],
+      } as ChildProfile);
+    }
   };
 
   return (
