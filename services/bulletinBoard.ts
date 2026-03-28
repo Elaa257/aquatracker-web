@@ -46,6 +46,7 @@ function mapBoard(b: BoardModel): Post {
     title: b.title,
     content: b.text ?? "",
     createdBy: String(b.creator_id),
+    creatorId: b.creator_id,
     date: b.date ?? null,
     polls: mapPolls(b.polls ?? []),
     reports: b.reports,
@@ -58,6 +59,7 @@ function mapGroupBoard(b: GroupBoardModel): GroupPost {
     title: b.title,
     content: b.text ?? "",
     createdBy: String(b.creator_id),
+    creatorId: b.creator_id,
     date: b.date ?? null,
     groupId: b.group_id,
     childId: b.child_id,
@@ -148,8 +150,19 @@ export async function createPost(
     title: data.title,
     content: data.content,
     createdBy: String(payload.userId),
+    creatorId: payload.userId,
     polls: data.polls ?? [],
   };
+}
+
+export async function updatePost(
+  postId: number,
+  data: { title: string; text: string },
+): Promise<void> {
+  return authApiClient(`/boards/${postId}`, {
+    method: "PUT",
+    body: JSON.stringify({ title: data.title, text: data.text }),
+  });
 }
 
 export async function deletePost(postId: number): Promise<void> {

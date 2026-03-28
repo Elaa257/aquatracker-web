@@ -5,6 +5,7 @@ export interface Post {
   title: string;
   content: string;
   createdBy: string; // TODO: This should be changed out with a User type
+  creatorId: number;
   date?: string | null;
   polls?: Poll[];
   reports?: { report_id: number; text: string | null }[];

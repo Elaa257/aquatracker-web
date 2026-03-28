@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import {
   loadAllPosts,
   createPost,
+  updatePost,
   getPostById,
   reportPost,
   deletePost,
@@ -55,6 +56,8 @@ export default function BulletinBoardPage() {
   const [reportedPost, setReportPost] = useState<PostType | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [postToDelete, setPostToDelete] = useState<PostType | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [postToEdit, setPostToEdit] = useState<PostType | null>(null);
 
   // load user
   useEffect(() => {
@@ -185,6 +188,20 @@ export default function BulletinBoardPage() {
           },
     );
 
+  const applyUpdate = <T extends PostType>(posts: T[], postId: number, title: string, content: string): T[] =>
+    posts.map((p) => p.id !== postId ? p : { ...p, title, content });
+
+  const handleEditPost = async (title: string, content: string) => {
+    if (!postToEdit) return;
+    await updatePost(postToEdit.id, { title, text: content });
+    setVerbandPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
+    setVereinPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
+    setGruppePosts((prev) => applyUpdate(prev, postToEdit.id, title, content) as GroupPost[]);
+    setReportedPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
+    setEditOpen(false);
+    setPostToEdit(null);
+  };
+
   const handleDeletePost = async (postId: number) => {
     await deletePost(postId);
     setVerbandPosts((prev) => prev.filter((p) => p.id !== postId));
@@ -269,6 +286,7 @@ export default function BulletinBoardPage() {
         />
         {canPost && (
           <Button
+            data-cy="create-post-btn"
             colorVariant={ColorVariant.DEFAULT}
             onClick={() => setCreateOpen(true)}
           >
@@ -369,8 +387,13 @@ export default function BulletinBoardPage() {
                 setReportPost(post);
                 setReportOpen(true);
               }}
+              showEdit={!isReportedTab && post.creatorId === profile.userId}
+              onEdit={() => {
+                setPostToEdit(post);
+                setEditOpen(true);
+              }}
               showDelete={
-                isTrainer || post.createdBy === String(profile.userId)
+                isTrainer || post.creatorId === profile.userId
               }
               onDelete={() => {
                 setPostToDelete(post);
@@ -472,6 +495,15 @@ export default function BulletinBoardPage() {
                     (g) => g.id === selectedChildGroupId,
                   )?.name ?? "Gruppe")
         }
+      />
+
+      <CreatePostModal
+        open={editOpen}
+        setOpen={setEditOpen}
+        mode="edit"
+        initialTitle={postToEdit?.title}
+        initialContent={postToEdit?.content}
+        onSubmitPost={handleEditPost}
       />
 
       {reportedPost && (

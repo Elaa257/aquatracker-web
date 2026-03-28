@@ -71,7 +71,8 @@ type RawGroup = {
 };
 
 type RawUser = {
-  user_id: number;
+  userId?: number;   // profile endpoint returns camelCase
+  user_id?: number;  // group member queries return snake_case
   club_id?: number | null;
   login_name: string;
   display_name: string;
@@ -176,7 +177,7 @@ async function buildProfile(raw: RawUser): Promise<ProfileType> {
   const club: Club | undefined = raw.club ? mapClub(raw.club) : undefined;
 
   const base = {
-    userId: raw.user_id,
+    userId: (raw.userId ?? raw.user_id)!,
     loginName: raw.login_name,
     displayName: raw.display_name,
     imagePath: raw.image_path ?? undefined,
@@ -192,7 +193,7 @@ async function buildProfile(raw: RawUser): Promise<ProfileType> {
     trainerProfile.groups = (raw.groups || []).map((g) => ({
       ...mapRawGroup(g, trainerProfile),
       members: (g.members || []).map((m) => ({
-        userId: m.user_id,
+        userId: (m.userId ?? m.user_id)!,
         loginName: m.login_name,
         displayName: m.display_name,
         imagePath: m.image_path ?? undefined,
@@ -214,7 +215,7 @@ async function buildProfile(raw: RawUser): Promise<ProfileType> {
       ...base,
       role: Role.parent,
       children: (raw.children || []).map((c) => ({
-        userId: c.user_id,
+        userId: (c.userId ?? c.user_id)!,
         loginName: c.login_name,
         displayName: c.display_name,
         imagePath: c.image_path ?? undefined,

@@ -21,7 +21,7 @@ type FormState = {
   polls: PollDraft[];
 };
 
-const initialState: FormState = {
+const emptyState: FormState = {
   postTitle: "",
   postText: "",
   polls: [],
@@ -42,7 +42,7 @@ type Action =
 function formReducer(state: FormState, action: Action): FormState {
   switch (action.type) {
     case "reset":
-      return initialState;
+      return emptyState;
     case "setTitle":
       return { ...state, postTitle: action.value };
     case "setText":
@@ -116,24 +116,31 @@ function cleanPolls(drafts: PollDraft[]): Poll[] {
 }
 
 export default function CreatePostModal(props: CreatePostModalProps) {
+  const isEdit = props.mode === "edit";
+
   const [{ postTitle, postText, polls }, dispatch] = useReducer(
     formReducer,
-    initialState,
+    emptyState,
   );
 
   useEffect(() => {
-    if (!props.open) dispatch({ type: "reset" });
-  }, [props.open]);
+    if (props.open && isEdit) {
+      dispatch({ type: "setTitle", value: props.initialTitle ?? "" });
+      dispatch({ type: "setText", value: props.initialContent ?? "" });
+    } else if (!props.open) {
+      dispatch({ type: "reset" });
+    }
+  }, [props.open, isEdit, props.initialTitle, props.initialContent]);
 
   return (
     <Modal
       {...props}
-      title="Beitrag erstellen"
+      title={isEdit ? "Beitrag bearbeiten" : "Beitrag erstellen"}
       icon={PlusCircleIcon}
       colorVariant={ColorVariant.DEFAULT}
-      submitText="Erstellen"
+      submitText={isEdit ? "Speichern" : "Erstellen"}
       onSubmit={() => {
-        props.onSubmitPost?.(postTitle, postText, cleanPolls(polls));
+        props.onSubmitPost?.(postTitle, postText, isEdit ? undefined : cleanPolls(polls));
       }}
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
@@ -148,6 +155,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
 
         <TextInput
           title="Titel"
+          data-cy="post-title-input"
           value={postTitle}
           onChange={(e: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>
             dispatch({ type: "setTitle", value: e.target.value })
@@ -155,23 +163,26 @@ export default function CreatePostModal(props: CreatePostModalProps) {
         />
         <TextArea
           title="Text"
+          data-cy="post-text-input"
           value={postText}
           onChange={(
             e: ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>,
           ) => dispatch({ type: "setText", value: e.target.value })}
         />
 
-        {polls.length > 0 && <hr className="border-card-alt" />}
+        {!isEdit && polls.length > 0 && <hr className="border-card-alt" />}
 
-        {polls.map((poll, pi) => (
+        {!isEdit && polls.map((poll, pi) => (
           <div
             key={pi}
+            data-cy={`poll-container-${pi}`}
             className="flex flex-col gap-2 p-3 rounded-lg border border-card-alt"
           >
             <div className="flex items-end gap-2">
               <div className="flex-1">
                 <TextInput
                   title={`Umfrage ${pi + 1}`}
+                  data-cy={`poll-title-${pi}`}
                   value={poll.title}
                   onChange={(
                     e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
@@ -193,7 +204,7 @@ export default function CreatePostModal(props: CreatePostModalProps) {
               </button>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div data-cy={`poll-options-${pi}`} className="flex flex-col gap-2">
               {poll.options.map((value, oi) => (
                 <div key={oi} className="flex items-center gap-2">
                   <span className="text-sm text-gray-400 w-5 shrink-0">
@@ -234,13 +245,16 @@ export default function CreatePostModal(props: CreatePostModalProps) {
           </div>
         ))}
 
-        <Button
-          onClick={() => dispatch({ type: "addPoll" })}
-          className="border border-dashed border-card-alt"
-        >
-          <PlusIcon className="h-4 w-4 mr-1" />
-          Umfrage hinzufügen
-        </Button>
+        {!isEdit && (
+          <Button
+            data-cy="add-poll-btn"
+            onClick={() => dispatch({ type: "addPoll" })}
+            className="border border-dashed border-card-alt"
+          >
+            <PlusIcon className="h-4 w-4 mr-1" />
+            Umfrage hinzufügen
+          </Button>
+        )}
       </div>
     </Modal>
   );
