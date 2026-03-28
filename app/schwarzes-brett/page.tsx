@@ -108,8 +108,16 @@ export default function BulletinBoardPage() {
     if (selectedTab === 1) return vereinPosts;
     if (isTrainer && selectedGroupId !== null)
       return gruppePosts.filter((p) => p.groupId === selectedGroupId);
-    if (isParent && selectedChildGroupId !== null)
-      return gruppePosts.filter((p) => p.groupId === selectedChildGroupId);
+    if (isParent) {
+      const seen = new Set<number>();
+      return gruppePosts.filter((p) => {
+        if (selectedChildGroupId !== null && p.groupId !== selectedChildGroupId)
+          return false;
+        if (seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
+    }
     return gruppePosts;
   }, [
     selectedTab,
@@ -266,11 +274,14 @@ export default function BulletinBoardPage() {
     const post = await getPostById(created.id);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
     else if (scope === "verein") setVereinPosts((prev) => [post, ...prev]);
-    else if (scope === "gruppe" && selectedGroupId !== null)
-      setGruppePosts((prev) => [
-        { ...post, groupId: selectedGroupId, childId: null },
-        ...prev,
-      ]);
+    else if (scope === "gruppe") {
+      const groupId = isTrainer ? selectedGroupId : selectedChildGroupId;
+      if (groupId !== null)
+        setGruppePosts((prev) => [
+          { ...post, groupId, childId: null },
+          ...prev,
+        ]);
+    }
     setCreateOpen(false);
   };
 

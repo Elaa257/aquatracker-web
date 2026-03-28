@@ -37,6 +37,7 @@ export default function LoginForm() {
             name="loginName"
             className="w-full"
             placeholder="Dein Benutzername"
+            data-cy="login-name"
             required
           />
         </div>
@@ -47,12 +48,14 @@ export default function LoginForm() {
             name="password"
             className="w-full"
             placeholder="Passwort"
+            data-cy="login-password"
             required
           />
         </div>
         {error && <p className="text-error text-sm text-center">{error}</p>}
         <button
           type="submit"
+          data-cy="login-submit"
           className="w-full bg-primary text-on-color-variant py-2 rounded font-semibold transition"
         >
           Anmelden
