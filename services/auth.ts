@@ -177,7 +177,6 @@ async function buildProfile(raw: RawUser): Promise<ProfileType> {
     ? mapClub(raw.club)
     : undefined;
 
-
   const base = {
     userId: raw.userId,
     loginName: raw.login_name,

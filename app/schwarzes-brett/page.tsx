@@ -94,7 +94,17 @@ export default function BulletinBoardPage() {
     loadAllPosts().then(({ verband, verein, gruppe }) => {
       setVerbandPosts(verband);
       setVereinPosts(verein);
-      setGruppePosts(gruppe);
+      // Deduplicate: if two children are in the same group, the same post
+      // can appear multiple times — keep only one entry per (id, groupId).
+      const seen = new Set<string>();
+      setGruppePosts(
+        gruppe.filter((p) => {
+          const key = `${p.id}-${p.groupId}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        }),
+      );
     });
     if (isTrainer) {
       getReportedPosts().then(setReportedPosts);
@@ -430,18 +440,41 @@ export default function BulletinBoardPage() {
                 {isGruppeTab &&
                   (() => {
                     const groupId = (post as GroupPost).groupId;
-                    const groups = isTrainer
+                    const allGroups = isTrainer
                       ? (trainerProfile?.groups ?? [])
-                      : (parentProfile?.children?.[selectedChildIndex!]
-                          ?.groups ?? []);
-                    const groupName = groups.find(
+                      : selectedChildIndex !== null
+                        ? (parentProfile?.children?.[selectedChildIndex]
+                            ?.groups ?? [])
+                        : (parentProfile?.children?.flatMap((c) => c.groups) ??
+                          []);
+                    const groupName = allGroups.find(
                       (g) => g.id === groupId,
                     )?.name;
-                    return groupName ? (
-                      <span className="inline-block mb-2 text-xs px-2 py-0.5 rounded-full bg-card text-gray-500">
-                        {groupName}
-                      </span>
-                    ) : null;
+                    // When parent views all posts (no child selected), show
+                    // which child(ren) are in this group.
+                    const childBadges =
+                      isParent && selectedChildIndex === null
+                        ? (parentProfile?.children ?? []).filter((c) =>
+                            c.groups.some((g) => g.id === groupId),
+                          )
+                        : [];
+                    return (
+                      <div className="flex flex-wrap gap-1 mb-2">
+                        {groupName && (
+                          <span className="inline-block text-xs px-2 py-0.5 rounded-full bg-card text-gray-500">
+                            {groupName}
+                          </span>
+                        )}
+                        {childBadges.map((c) => (
+                          <span
+                            key={c.userId}
+                            className="inline-block text-xs px-2 py-0.5 rounded-full bg-card text-gray-500"
+                          >
+                            {c.displayName}
+                          </span>
+                        ))}
+                      </div>
+                    );
                   })()}
                 <p>{post.content}</p>
                 {isReportedTab && post.reports && post.reports.length > 0 && (
