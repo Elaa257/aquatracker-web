@@ -33,9 +33,9 @@ export const EditTrainingTimesModal = ({
       /^(\w+),\s*(\d{1,2}:\d{2})\s*Uhr\s*-\s*(\d{1,2}:\d{2})\s*Uhr$/,
     );*/
     return {
-      weekday: "",//match?.[1] ?? "",
-      from: "",//match?.[2] ?? "",
-      to: ""//match?.[3] ?? "",
+      weekday: "", //match?.[1] ?? "",
+      from: "", //match?.[2] ?? "",
+      to: "", //match?.[3] ?? "",
     };
   });
 
