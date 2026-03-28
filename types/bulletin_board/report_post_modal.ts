@@ -4,5 +4,5 @@ export interface ReportPostModalProps {
   post: Post;
   open: boolean;
   setOpen: (value: boolean) => void;
-  onReport?: (reason: string) => void;
+  onReport?: (reason: string) => Promise<void>;
 }

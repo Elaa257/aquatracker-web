@@ -10,4 +10,6 @@ export interface PostProps {
   onReport?: () => void;
   showDelete?: boolean;
   onDelete?: () => void;
+  showEdit?: boolean;
+  onEdit?: () => void;
 }

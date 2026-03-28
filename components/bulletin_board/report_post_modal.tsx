@@ -20,12 +20,12 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       colorVariant={ColorVariant.WARNING}
       submitText="Melden"
       autoCloseOnSubmit={false}
-      onSubmit={() => {
+      onSubmit={async () => {
         if (!reportReason) {
           setReportAnnotation("Bitte trage einen Grund ein");
         } else {
+          await props.onReport?.(reportReason);
           props.setOpen(false);
-          props.onReport?.(reportReason);
         }
       }}
     >
@@ -56,6 +56,7 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       </Post>
       <div className="mt-2" />
       <TextInput
+        data-cy="report-reason-input"
         highlight={reportAnnotation != ""}
         annotation={reportAnnotation}
         value={reportReason}

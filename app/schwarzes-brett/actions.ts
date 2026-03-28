@@ -8,6 +8,7 @@ import {
   getReportedPosts as getReportedBulletinBoardPosts,
   reportPost as reportBulletinBoardPost,
   createPost as createBulletinBoardPost,
+  updatePost as updateBulletinBoardPost,
   deletePost as deleteBulletinBoardPost,
   voteForOption as voteForBulletinBoardOption,
   removeVote as removeBulletinBoardVote,
@@ -54,6 +55,13 @@ export async function voteForOption(
 
 export async function getPostById(boardId: number) {
   return getBulletinBoardPostById(boardId);
+}
+
+export async function updatePost(
+  postId: number,
+  data: { title: string; text: string },
+) {
+  return updateBulletinBoardPost(postId, data);
 }
 
 export async function deletePost(postId: number) {

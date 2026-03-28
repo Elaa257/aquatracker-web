@@ -26,6 +26,7 @@ export default function TabBar(props: TabBarProps) {
             {props.tabs.map((tab, i) => (
               <span
                 key={tab.name}
+                data-cy={`tab-${tab.name.toLowerCase().replace(/\s+/g, "-")}`}
                 aria-current={i == selectedTab ? "page" : undefined}
                 onClick={() => props.onSelect(i)}
                 className={`${

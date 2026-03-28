@@ -74,6 +74,7 @@ export default function Modal(props: ModalProps) {
                 ) : (
                   <>
                     <Button
+                      data-cy="modal-submit"
                       onClick={() => {
                         if (
                           props.autoCloseOnSubmit ||
@@ -88,6 +89,7 @@ export default function Modal(props: ModalProps) {
                       {props.submitText ?? "Bestätigen"}
                     </Button>
                     <Button
+                      data-cy="modal-cancel"
                       onClick={() => {
                         props.setOpen(false);
                         props.onCancel?.();

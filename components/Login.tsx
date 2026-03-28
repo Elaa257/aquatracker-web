@@ -33,11 +33,10 @@ export default function LoginForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <TextInput
-            title="Login Name"
+            title="Benutzername"
             name="loginName"
-            data-cy="login-name"
             className="w-full"
-            placeholder="Dein Login Name"
+            placeholder="Dein Benutzername"
             required
           />
         </div>
@@ -46,22 +45,20 @@ export default function LoginForm() {
             title="Passwort"
             type={TextInputType.PASSWORD}
             name="password"
-            data-cy="login-password"
             className="w-full"
             placeholder="Passwort"
             required
           />
         </div>
-        {error && <p data-cy="login-error" className="text-error text-sm text-center">{error}</p>}
+        {error && <p className="text-error text-sm text-center">{error}</p>}
         <button
-          data-cy="login-submit"
           type="submit"
           className="w-full bg-primary text-on-color-variant py-2 rounded font-semibold transition"
         >
           Anmelden
         </button>
       </form>
-      <div className="mt-6 text-center text-gray-500 text-sm">
+      <div className="mt-6 text-center text-on-surface-alt text-sm">
         <span>
           Benötigst du Hilfe? Kontaktiere deine Schwimmtrainerin oder deinen
           Schwimmtrainer.

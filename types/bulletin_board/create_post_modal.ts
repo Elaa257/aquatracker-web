@@ -5,4 +5,7 @@ export interface CreatePostModalProps {
   setOpen: (value: boolean) => void;
   onSubmitPost?: (title: string, content: string, polls?: Poll[]) => void;
   destination?: string;
+  mode?: "create" | "edit";
+  initialTitle?: string;
+  initialContent?: string;
 }
