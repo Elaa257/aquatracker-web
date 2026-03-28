@@ -10,11 +10,13 @@ import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { PostProps } from "@/types/bulletin_board/post";
 
 export default function Post(props: PostProps) {
-  const hasMenu =
-    props.showEdit || props.showDelete || props.showActionButtons;
+  const hasMenu = props.showEdit || props.showDelete || props.showActionButtons;
 
   return (
-    <div data-cy="post" className="relative rounded-md border border-card flex flex-row p-5 gap-5">
+    <div
+      data-cy="post"
+      className="relative rounded-md border border-card flex flex-row p-5 gap-5"
+    >
       {hasMenu && (
         <div className="absolute top-3 right-3">
           <Menu as="div" className="relative">

@@ -188,16 +188,24 @@ export default function BulletinBoardPage() {
           },
     );
 
-  const applyUpdate = <T extends PostType>(posts: T[], postId: number, title: string, content: string): T[] =>
-    posts.map((p) => p.id !== postId ? p : { ...p, title, content });
+  const applyUpdate = <T extends PostType>(
+    posts: T[],
+    postId: number,
+    title: string,
+    content: string,
+  ): T[] => posts.map((p) => (p.id !== postId ? p : { ...p, title, content }));
 
   const handleEditPost = async (title: string, content: string) => {
     if (!postToEdit) return;
     await updatePost(postToEdit.id, { title, text: content });
     setVerbandPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
     setVereinPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
-    setGruppePosts((prev) => applyUpdate(prev, postToEdit.id, title, content) as GroupPost[]);
-    setReportedPosts((prev) => applyUpdate(prev, postToEdit.id, title, content));
+    setGruppePosts(
+      (prev) => applyUpdate(prev, postToEdit.id, title, content) as GroupPost[],
+    );
+    setReportedPosts((prev) =>
+      applyUpdate(prev, postToEdit.id, title, content),
+    );
     setEditOpen(false);
     setPostToEdit(null);
   };
@@ -217,10 +225,15 @@ export default function BulletinBoardPage() {
     voted: boolean,
   ) => {
     const name = profile?.displayName ?? "";
-    setVerbandPosts((prev) => applyVote(prev, postId, pollId, optionId, name, voted));
-    setVereinPosts((prev) => applyVote(prev, postId, pollId, optionId, name, voted));
+    setVerbandPosts((prev) =>
+      applyVote(prev, postId, pollId, optionId, name, voted),
+    );
+    setVereinPosts((prev) =>
+      applyVote(prev, postId, pollId, optionId, name, voted),
+    );
     setGruppePosts(
-      (prev) => applyVote(prev, postId, pollId, optionId, name, voted) as GroupPost[],
+      (prev) =>
+        applyVote(prev, postId, pollId, optionId, name, voted) as GroupPost[],
     );
     if (voted) voteForOption(postId, pollId, optionId);
     else removeVote(postId, pollId, optionId);
@@ -245,7 +258,11 @@ export default function BulletinBoardPage() {
           ? ((isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined)
           : undefined;
 
-    const created = await createPost(scope, { title, content, polls }, targetId);
+    const created = await createPost(
+      scope,
+      { title, content, polls },
+      targetId,
+    );
     const post = await getPostById(created.id);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
     else if (scope === "verein") setVereinPosts((prev) => [post, ...prev]);
@@ -392,9 +409,7 @@ export default function BulletinBoardPage() {
                 setPostToEdit(post);
                 setEditOpen(true);
               }}
-              showDelete={
-                isTrainer || post.creatorId === profile.userId
-              }
+              showDelete={isTrainer || post.creatorId === profile.userId}
               onDelete={() => {
                 setPostToDelete(post);
                 setDeleteOpen(true);
@@ -450,7 +465,11 @@ export default function BulletinBoardPage() {
                               <span className="break-all">{opt.text}</span>
                               <span
                                 className="text-gray-400 cursor-default shrink-0"
-                                title={opt.votes.length > 0 ? opt.votes.join(", ") : undefined}
+                                title={
+                                  opt.votes.length > 0
+                                    ? opt.votes.join(", ")
+                                    : undefined
+                                }
                               >
                                 {opt.votes.length}
                               </span>

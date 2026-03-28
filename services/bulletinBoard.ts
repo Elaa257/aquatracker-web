@@ -36,7 +36,11 @@ function mapPolls(polls: PollModel[]) {
     id: p.poll_id,
     title: p.text,
     multiChoice: p.multi_choice,
-    options: p.options.map((o) => ({ id: o.option_id, text: o.text, votes: o.votes })),
+    options: p.options.map((o) => ({
+      id: o.option_id,
+      text: o.text,
+      votes: o.votes,
+    })),
   }));
 }
 

@@ -140,7 +140,11 @@ export default function CreatePostModal(props: CreatePostModalProps) {
       colorVariant={ColorVariant.DEFAULT}
       submitText={isEdit ? "Speichern" : "Erstellen"}
       onSubmit={() => {
-        props.onSubmitPost?.(postTitle, postText, isEdit ? undefined : cleanPolls(polls));
+        props.onSubmitPost?.(
+          postTitle,
+          postText,
+          isEdit ? undefined : cleanPolls(polls),
+        );
       }}
     >
       <div className="flex flex-col gap-3 w-full min-w-full grow">
@@ -172,78 +176,82 @@ export default function CreatePostModal(props: CreatePostModalProps) {
 
         {!isEdit && polls.length > 0 && <hr className="border-card-alt" />}
 
-        {!isEdit && polls.map((poll, pi) => (
-          <div
-            key={pi}
-            data-cy={`poll-container-${pi}`}
-            className="flex flex-col gap-2 p-3 rounded-lg border border-card-alt"
-          >
-            <div className="flex items-end gap-2">
-              <div className="flex-1">
-                <TextInput
-                  title={`Umfrage ${pi + 1}`}
-                  data-cy={`poll-title-${pi}`}
-                  value={poll.title}
-                  onChange={(
-                    e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
-                  ) =>
-                    dispatch({
-                      type: "setPollTitle",
-                      index: pi,
-                      value: e.target.value,
-                    })
-                  }
-                />
-              </div>
-              <button
-                type="button"
-                onClick={() => dispatch({ type: "removePoll", index: pi })}
-                className="mb-1 text-gray-400 hover:text-red-500 transition"
-              >
-                <TrashIcon className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div data-cy={`poll-options-${pi}`} className="flex flex-col gap-2">
-              {poll.options.map((value, oi) => (
-                <div key={oi} className="flex items-center gap-2">
-                  <span className="text-sm text-gray-400 w-5 shrink-0">
-                    {oi + 1}.
-                  </span>
-                  <EditablePollOption
-                    value={value}
-                    showDeleteBtn={poll.options.length > 2}
+        {!isEdit &&
+          polls.map((poll, pi) => (
+            <div
+              key={pi}
+              data-cy={`poll-container-${pi}`}
+              className="flex flex-col gap-2 p-3 rounded-lg border border-card-alt"
+            >
+              <div className="flex items-end gap-2">
+                <div className="flex-1">
+                  <TextInput
+                    title={`Umfrage ${pi + 1}`}
+                    data-cy={`poll-title-${pi}`}
+                    value={poll.title}
                     onChange={(
                       e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
                     ) =>
                       dispatch({
-                        type: "updateOption",
-                        pollIndex: pi,
-                        optIndex: oi,
+                        type: "setPollTitle",
+                        index: pi,
                         value: e.target.value,
-                      })
-                    }
-                    onDelete={() =>
-                      dispatch({
-                        type: "removeOption",
-                        pollIndex: pi,
-                        optIndex: oi,
                       })
                     }
                   />
                 </div>
-              ))}
-            </div>
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: "removePoll", index: pi })}
+                  className="mb-1 text-gray-400 hover:text-red-500 transition"
+                >
+                  <TrashIcon className="h-5 w-5" />
+                </button>
+              </div>
 
-            <Button
-              onClick={() => dispatch({ type: "addOption", pollIndex: pi })}
-              className="border border-dashed border-card-alt"
-            >
-              <PlusIcon className="h-4 w-4 mr-1" />
-              Option hinzufügen
-            </Button>
-          </div>
-        ))}
+              <div
+                data-cy={`poll-options-${pi}`}
+                className="flex flex-col gap-2"
+              >
+                {poll.options.map((value, oi) => (
+                  <div key={oi} className="flex items-center gap-2">
+                    <span className="text-sm text-gray-400 w-5 shrink-0">
+                      {oi + 1}.
+                    </span>
+                    <EditablePollOption
+                      value={value}
+                      showDeleteBtn={poll.options.length > 2}
+                      onChange={(
+                        e: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+                      ) =>
+                        dispatch({
+                          type: "updateOption",
+                          pollIndex: pi,
+                          optIndex: oi,
+                          value: e.target.value,
+                        })
+                      }
+                      onDelete={() =>
+                        dispatch({
+                          type: "removeOption",
+                          pollIndex: pi,
+                          optIndex: oi,
+                        })
+                      }
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <Button
+                onClick={() => dispatch({ type: "addOption", pollIndex: pi })}
+                className="border border-dashed border-card-alt"
+              >
+                <PlusIcon className="h-4 w-4 mr-1" />
+                Option hinzufügen
+              </Button>
+            </div>
+          ))}
 
         {!isEdit && (
           <Button

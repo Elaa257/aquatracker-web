@@ -52,7 +52,11 @@ export default function LoginForm() {
             required
           />
         </div>
-        {error && <p data-cy="login-error" className="text-error text-sm text-center">{error}</p>}
+        {error && (
+          <p data-cy="login-error" className="text-error text-sm text-center">
+            {error}
+          </p>
+        )}
         <button
           data-cy="login-submit"
           type="submit"
