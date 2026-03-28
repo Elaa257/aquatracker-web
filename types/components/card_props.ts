@@ -7,7 +7,7 @@ import {
   ProfileType,
   TrainerProfile,
 } from "@/types/dto/UserProfile";
-import { GroupMembers, TrainingGroup } from "@/types/dto/TrainingGroup";
+import { TrainingGroup } from "@/types/dto/TrainingGroup";
 
 export interface CardProps {
   children: ReactNode;
@@ -43,8 +43,8 @@ export interface ParentProfileCardProps extends ProfileCardProps {
 
 export interface TrainerProfileCardProps extends ProfileCardProps {
   profile: TrainerProfile;
-  onChildSelect?: (child: GroupMembers | null) => void;
+  onChildSelect?: (child: ChildProfile | null) => void;
 }
 
-type TrainerChildSelectFunc = (child: GroupMembers | null) => void;
+type TrainerChildSelectFunc = (child: ChildProfile | null) => void;
 type ParentChildSelectFunc = (child: ChildProfile | null) => void;
