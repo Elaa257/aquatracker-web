@@ -28,13 +28,14 @@ export const EditTrainingTimesModal = ({
   onSave: (updatedGroup: TrainingGroup) => void;
 }) => {
   const [times, setTimes] = useState(() => {
-    const match = group.times.match(
+    // todo
+    /*const match = group.times.match(
       /^(\w+),\s*(\d{1,2}:\d{2})\s*Uhr\s*-\s*(\d{1,2}:\d{2})\s*Uhr$/,
-    );
+    );*/
     return {
-      weekday: match?.[1] ?? "",
-      from: match?.[2] ?? "",
-      to: match?.[3] ?? "",
+      weekday: "", //match?.[1] ?? "",
+      from: "", //match?.[2] ?? "",
+      to: "", //match?.[3] ?? "",
     };
   });
 

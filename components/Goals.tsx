@@ -54,9 +54,9 @@ export const Goals = ({
         )}
 
         <ul className="space-y-2">
-          {goals.map((goal) => (
+          {goals.map((goal, index) => (
             <li
-              key={goal.id}
+              key={index}
               className="flex items-center gap-3 rounded-lg bg-surface border border-info px-3 py-2 text-sm"
             >
               <div className="flex-shrink-0">

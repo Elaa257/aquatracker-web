@@ -32,7 +32,7 @@ export const EditCheckListModal = ({
     const newId = Date.now();
     setElements((prev) => [
       ...prev,
-      { id: newId, checkListElementId: newId, text: "" },
+      { check_list_id: newId, check_list_element_id: newId, text: "" },
     ]);
   };
 
@@ -53,7 +53,7 @@ export const EditCheckListModal = ({
     >
       <div className="flex flex-col gap-2 mt-2">
         {elements.map((el, index) => (
-          <div key={el.id} className="flex items-center gap-2">
+          <div key={el.check_list_id} className="flex items-center gap-2">
             <input
               type="text"
               value={el.text}

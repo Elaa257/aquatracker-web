@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -14,6 +14,7 @@ import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
+import { useProfile } from "@/hooks/useProfile";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -21,7 +22,10 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-
+  const { setProfile: setGlobalProfile } = useProfile();
+  useEffect(() => {
+    setGlobalProfile(currentProfile);
+  }, [currentProfile, setGlobalProfile]);
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]

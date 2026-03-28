@@ -6,7 +6,6 @@ import Post from "./post";
 import CheckboxList from "../basic/checkbox_list";
 import TextInput from "../basic/text_input";
 import { useState } from "react";
-import { report } from "process";
 
 export default function ReportPostModal(props: ReportPostModalProps) {
   const [reportReason, setReportReason] = useState("");

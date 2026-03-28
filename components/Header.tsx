@@ -11,7 +11,6 @@ import { ColorVariant } from "@/types/theme/color_variants";
 
 export default function Header() {
   const { setIsEditProfileOpen } = useModal();
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (

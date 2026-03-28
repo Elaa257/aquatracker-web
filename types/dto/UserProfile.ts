@@ -37,3 +37,35 @@ export interface ParentProfile extends UserProfile {
   role: Role.parent;
   children?: ChildProfile[];
 }
+
+export interface UserProfileResponse {
+  userId: number;
+  login_name: string;
+  display_name: string;
+  image_path: string;
+  club?: Club;
+  role: Role;
+}
+
+export interface ChildProfileResponse extends UserProfileResponse {
+  role: Role.child;
+  groups: TrainingGroup[];
+  trainingData: PerformanceData[];
+  competitionData: PerformanceData[];
+  trainingGoals: TrainingGoal[];
+}
+
+export interface ParentProfileResponse extends UserProfileResponse {
+  role: Role.parent;
+  children?: ChildProfile[];
+}
+
+export interface TrainerProfileResponse extends UserProfileResponse {
+  role: Role.trainer;
+  groups: TrainingGroup[];
+}
+
+export type ProfileResponseType =
+  | TrainerProfileResponse
+  | ChildProfileResponse
+  | ParentProfileResponse;

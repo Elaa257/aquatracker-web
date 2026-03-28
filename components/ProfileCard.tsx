@@ -6,20 +6,36 @@ import { ParentProfileCard } from "@/components/ParentProfileCard";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Image from "next/image";
-import { ProfileCardProps } from "@/types/components/card_props";
+import {
+  ParentProfileCardProps,
+  ProfileCardProps,
+  TrainerProfileCardProps,
+} from "@/types/components/card_props";
 import { TrainerProfileCard } from "@/components/TrainerProfileCards";
 import Button from "@/components/basic/button";
 import { useModal } from "@/components/layout/ModalContext";
 
-export const ProfileCard = ({
-  profile,
-  selectedChild,
-  onChildSelect,
-  onTrainingsGroupSelect,
-  selectedGroup,
-  onAddChild,
-}: ProfileCardProps) => {
+export const ProfileCard = (props: ProfileCardProps) => {
   const { setIsEditProfileOpen } = useModal();
+  const {
+    profile,
+    selectedChild,
+    onTrainingsGroupSelect,
+    selectedGroup,
+    onAddChild,
+  } = props;
+
+  const isTrainerProps = (
+    props: ProfileCardProps,
+  ): props is TrainerProfileCardProps => {
+    return props.profile.role === Role.trainer;
+  };
+
+  const isParentProps = (
+    props: ProfileCardProps,
+  ): props is ParentProfileCardProps => {
+    return props.profile.role === Role.parent;
+  };
 
   return (
     <div>
@@ -59,24 +75,24 @@ export const ProfileCard = ({
           />
         )}
 
-        {profile.role === Role.parent && (
+        {profile.role === Role.parent && isParentProps(props) && (
           <ParentProfileCard
             onTrainingsGroupSelect={onTrainingsGroupSelect}
             selectedChild={selectedChild}
             selectedGroup={selectedGroup}
             profile={profile}
-            onChildSelect={onChildSelect}
+            onChildSelect={props.onChildSelect}
             onAddChild={onAddChild}
           />
         )}
 
-        {profile.role === Role.trainer && (
+        {profile.role === Role.trainer && isTrainerProps(props) && (
           <TrainerProfileCard
             profile={profile}
             onTrainingsGroupSelect={onTrainingsGroupSelect}
             selectedGroup={selectedGroup}
             selectedChild={selectedChild}
-            onChildSelect={onChildSelect}
+            onChildSelect={props.onChildSelect}
           />
         )}
       </div>

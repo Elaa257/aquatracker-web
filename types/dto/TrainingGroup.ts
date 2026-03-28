@@ -1,23 +1,38 @@
-import { ChildProfile, TrainerProfile } from "@/types/dto/UserProfile";
+import { UserProfileResponse } from "@/types/dto/UserProfile";
 
 export interface CheckListElement {
-  id: number;
-  checkListElementId: number;
+  check_list_id: number;
+  check_list_element_id: number;
   text: string;
 }
 
 export interface CheckList {
-  id: number;
-  groupId: number;
+  check_list_id: number;
+  group_id: number;
   name: string;
   elements: CheckListElement[];
 }
 
 export interface TrainingGroup {
-  id: number;
-  trainer?: TrainerProfile;
+  group_id: number;
+  trainer: Omit<
+    UserProfileResponse,
+    "userId" | "image_path" | "club" | "role"
+  > & { user_id: number };
   name: string;
   times: string;
-  checkList: CheckList[];
-  members: ChildProfile[];
+  check_list: CheckList[];
+  members: GroupMembers[];
+}
+
+export interface GroupMembers {
+  userId: number;
+  display_name: string;
+  image_path?: string;
+}
+
+export interface GroupMembersResponse {
+  userId: number;
+  display_name: string;
+  image_path?: string;
 }

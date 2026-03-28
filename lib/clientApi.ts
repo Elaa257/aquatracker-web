@@ -3,6 +3,7 @@
 import { ProfileType } from "@/types/dto/UserProfile";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
+import { Club } from "@/types/dto/Club";
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -26,6 +27,31 @@ export function getProfile() {
 
 export function getGroups() {
   return apiFetch<TrainingGroup[]>("/api/groups");
+}
+
+export function getGroup(id: number) {
+  return apiFetch<TrainingGroup>(`/api/groups/${id}`);
+}
+
+export function updateGroup(
+  groupId: number,
+  data: { name: string; times: string; trainer_id: number },
+) {
+  return apiFetch<void>(`/api/groups/${groupId}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export function createGroup(data: {
+  name: string;
+  times: string;
+  trainer_id: number;
+}) {
+  return apiFetch<void>(`/api/groups`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
 }
 
 export function deleteUser(userId: number) {
@@ -74,5 +100,58 @@ export function createTrainingWithPerformance(data: {
   return apiFetch<PerformanceData>("/api/trainings/with-performance", {
     method: "POST",
     body: JSON.stringify(data),
+  });
+}
+
+export async function getAllClubs(): Promise<Club[]> {
+  return apiFetch("/api/clubs", { method: "GET" });
+}
+
+export async function createClub(data: {
+  name: string;
+  email: string;
+  phone?: string;
+}): Promise<{ clubId: number }> {
+  return await apiFetch("/api/clubs", {
+    method: "POST",
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+    }),
+  });
+}
+
+export async function getClub(id: number): Promise<Club> {
+  return apiFetch(`/api/clubs/${id}`, {
+    method: "GET",
+  });
+}
+
+export async function updateClub(
+  id: number,
+  data: { name: string; email: string; phone?: string },
+): Promise<{ status: string }> {
+  const res = await apiFetch<{ status: string }>(`/api/clubs/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+    }),
+  });
+  return res;
+}
+
+export async function deletClub(id: number): Promise<void> {
+  return apiFetch(`/api/clubs/${id}`, {
+    method: "DELETE",
+  });
+}
+
+export async function joinClub(clubId: number): Promise<{ status: string }> {
+  return apiFetch(`api/clubs/join`, {
+    method: "POST",
+    body: JSON.stringify({ clubId }),
   });
 }
