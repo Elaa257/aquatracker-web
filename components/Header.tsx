@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/16/solid";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NavButtons } from "@/components/NavButtons";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";

@@ -46,7 +46,7 @@ export async function update(
       phone: data.phone ?? null,
     }),
   });
-  return res
+  return res;
 }
 
 export async function remove(id: number): Promise<void> {
@@ -56,11 +56,10 @@ export async function remove(id: number): Promise<void> {
   });
 }
 
-
 export async function joinClub(clubId: number): Promise<void> {
   return apiFetch(`/clubs/join`, {
     method: "POST",
     headers: await authHeader(),
-    body: JSON.stringify({ clubId })
-  })
+    body: JSON.stringify({ clubId }),
+  });
 }

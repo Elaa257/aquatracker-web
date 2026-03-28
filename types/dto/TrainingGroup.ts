@@ -1,4 +1,4 @@
-import { ChildProfile, ProfileResponseType, TrainerProfile, UserProfileResponse } from "@/types/dto/UserProfile";
+import { UserProfileResponse } from "@/types/dto/UserProfile";
 
 export interface CheckListElement {
   check_list_id: number;
@@ -15,7 +15,10 @@ export interface CheckList {
 
 export interface TrainingGroup {
   group_id: number;
-  trainer: Omit<UserProfileResponse, "userId" | "image_path" | "club" | "role"> & { user_id: number }
+  trainer: Omit<
+    UserProfileResponse,
+    "userId" | "image_path" | "club" | "role"
+  > & { user_id: number };
   name: string;
   times: string;
   check_list: CheckList[];

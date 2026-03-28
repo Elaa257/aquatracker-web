@@ -33,9 +33,9 @@ export const TrainerDashboard = ({
     PerformanceWithMember[]
   >([]);
 
-  const [allTrainingData, setAllTrainingData] = useState<PerformanceWithMember[]>([]);
+  const [allTrainingData] = useState<PerformanceWithMember[]>([]);
 
-  const [allCompetitionData, setAllCompetitionData] = useState<PerformanceWithMember[]>([]);
+  const [allCompetitionData] = useState<PerformanceWithMember[]>([]);
 
   const handleOpenAddModal = () => {
     setIsAddModalOpen(true);
@@ -76,7 +76,6 @@ export const TrainerDashboard = ({
       [goalId]: !currentStatus,
     }));
   };
-
 
   return (
     <div className="flex flex-col gap-4 w-full">

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Modal from "./basic/modal";
 import TextInput from "./basic/text_input";
 import Dropdown from "./basic/dropdown";
@@ -22,7 +22,6 @@ const ClubModal = ({
   mode,
   clubData,
   clubsList = [],
-
 }: ClubModalProps) => {
   const [name, setName] = useState(clubData?.name || "");
   const [email, setEmail] = useState(clubData?.email || "");
@@ -37,12 +36,14 @@ const ClubModal = ({
   const { createClub, updateClub, joinClub } = useClub();
 
   const handleSubmit = () => {
-    if (mode === "create") createClub({
-      name,
-      email,
-      phone
-    });
-    if (mode === "edit" && clubData) updateClub(clubData.club_id, { name, email, phone });
+    if (mode === "create")
+      createClub({
+        name,
+        email,
+        phone,
+      });
+    if (mode === "edit" && clubData)
+      updateClub(clubData.club_id, { name, email, phone });
     if (mode === "join" && selectedClub) joinClub(selectedClub.club_id);
     setOpen(false);
   };

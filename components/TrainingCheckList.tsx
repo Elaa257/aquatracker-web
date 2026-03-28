@@ -23,7 +23,9 @@ export const TrainingCheckList = ({
   ) => {
     // TODO: connect to backend
     const updatedCheckList = (group.check_list ?? []).map((cl) =>
-      cl.check_list_id === checkListId ? { ...cl, elements: updatedElements } : cl,
+      cl.check_list_id === checkListId
+        ? { ...cl, elements: updatedElements }
+        : cl,
     );
     onGroupUpdate?.({ ...group, check_list: updatedCheckList });
   };

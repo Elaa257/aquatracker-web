@@ -1,5 +1,5 @@
 import Button from "@/components/basic/button";
-import { ProfileType, Role, TrainerProfile } from "@/types/dto/UserProfile";
+import { Role, TrainerProfile } from "@/types/dto/UserProfile";
 import { ColorVariant } from "@/types/theme/color_variants";
 import {
   ArrowLeftEndOnRectangleIcon,
@@ -12,8 +12,7 @@ import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { TrainerClubButton } from "./TrainerClubButton";
-import { useEffect, useState } from "react";
-import { getProfile } from "@/lib/clientApi";
+import { useEffect } from "react";
 import { TrainerGroupButton } from "./TrainerGroupButton";
 import { useProfile } from "@/hooks/useProfile";
 
@@ -36,18 +35,17 @@ export function NavButtons({
 
   const { isSignedIn, logout, user } = useAuth();
 
-
   const { profile, getProfile } = useProfile();
-
 
   useEffect(() => {
     if (isSignedIn) getProfile();
-  }, [isSignedIn])
+  }, [isSignedIn, getProfile]);
 
   return (
     <div
-      className={`flex ${mobile ? "flex-col w-full" : "flex-row"
-        } gap-2 items-center`}
+      className={`flex ${
+        mobile ? "flex-col w-full" : "flex-row"
+      } gap-2 items-center`}
     >
       {isSignedIn && (
         <Button
@@ -118,18 +116,23 @@ export function NavButtons({
         </div>
       )}
 
+      {isSignedIn &&
+        isProfilePage &&
+        profile &&
+        user?.role === Role.trainer && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerClubButton profile={profile as TrainerProfile} />
+          </div>
+        )}
 
-      {isSignedIn && isProfilePage && profile && user?.role === Role.trainer && (
-        <div className="w-full md:w-auto flex justify-center">
-          <TrainerClubButton profile={profile as TrainerProfile} />
-        </div>
-      )}
-
-      {isSignedIn && isProfilePage && profile && user?.role === Role.trainer && (
-        <div className="w-full md:w-auto flex justify-center">
-          <TrainerGroupButton profile={profile as TrainerProfile} />
-        </div>
-      )}
+      {isSignedIn &&
+        isProfilePage &&
+        profile &&
+        user?.role === Role.trainer && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerGroupButton />
+          </div>
+        )}
 
       {isSignedIn ? (
         <Button

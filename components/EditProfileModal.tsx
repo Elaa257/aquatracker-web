@@ -257,7 +257,10 @@ export const EditProfileModal = ({
                       Verfügbare Gruppen
                     </span>
                     {allGroups
-                      .filter((g) => !childGroups.find((cg) => cg.group_id === g.group_id))
+                      .filter(
+                        (g) =>
+                          !childGroups.find((cg) => cg.group_id === g.group_id),
+                      )
                       .map((g) => (
                         <div
                           key={g.group_id}

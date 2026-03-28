@@ -6,7 +6,6 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { toast } from "sonner";
 import { TrashIcon } from "@heroicons/react/20/solid";
-import { useAuth } from "@/hooks/useAuth";
 import { useGroup } from "@/hooks/useGroup";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/hooks/useProfile";
@@ -28,14 +27,9 @@ const WEEKDAYS = [
   "Sonntag",
 ];
 
-const GroupModal = ({
-  open,
-  setOpen,
-  mode,
-  groupData,
-}: GroupModalProps) => {
-  const router = useRouter()
-  const { createGroup, updateGroup } = useGroup()
+const GroupModal = ({ open, setOpen, mode, groupData }: GroupModalProps) => {
+  const router = useRouter();
+  const { createGroup, updateGroup } = useGroup();
   const [name, setName] = useState(groupData?.name || "");
   const [times, setTimes] = useState(() => {
     const match = groupData?.times.match(
@@ -57,11 +51,16 @@ const GroupModal = ({
       return;
     }
     const timeStr = `${times.weekday}, ${times.from} Uhr - ${times.to} Uhr`;
-    if (mode === "create" && profile){
+    if (mode === "create" && profile) {
       await createGroup({ name, times: timeStr, trainer_id: profile.userId! });
-      router.refresh()
+      router.refresh();
     }
-    if (mode === "edit" && groupData && profile) updateGroup(groupData.group_id, { name, times: timeStr, trainer_id: profile.userId! });
+    if (mode === "edit" && groupData && profile)
+      updateGroup(groupData.group_id, {
+        name,
+        times: timeStr,
+        trainer_id: profile.userId!,
+      });
     setOpen(false);
   };
 

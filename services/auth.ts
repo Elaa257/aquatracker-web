@@ -1,16 +1,4 @@
-import {
-  ChildProfile,
-  ParentProfile,
-  UserProfileResponse,
-  ProfileResponseType,
-  ProfileType,
-  Role,
-  TrainerProfile,
-} from "@/types/dto/UserProfile";
-import { TrainingGroup } from "@/types/dto/TrainingGroup";
-import { Club } from "@/types/dto/Club";
-import { PerformanceData } from "@/types/dto/PerformanceData";
-import { TrainingGoal } from "@/types/dto/TrainingGoal";
+import { ProfileResponseType, ProfileType } from "@/types/dto/UserProfile";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/client";
 
@@ -94,52 +82,14 @@ type RawClub = {
   phone?: string | null;
 };
 
-function mapPerformance(p: RawPerformance): PerformanceData {
-  return {
-    id: p.performance_id,
-    childId: p.child_id,
-    swimStyle: p.swim_style ?? "",
-    distanceM: p.distance_m ?? 0,
-    timeMS: p.time_ms ?? 0,
-    feedback: p.feedback ?? "",
-    training: p.training_id
-      ? {
-        id: p.training_id,
-        date: p.training_date ?? "",
-        group: { group_id: p.training_group_id } as TrainingGroup,
-      }
-      : undefined,
-    competition: p.competition_id
-      ? {
-        id: p.competition_id,
-        date: p.competition_date ?? "",
-        startTime: p.competition_start_time ?? "",
-        endTime: p.competition_end_time ?? "",
-        club: { club_id: p.competition_club_id } as Club,
-      }
-      : undefined,
-  };
-}
-
-function mapGoal(g: RawGoal): TrainingGoal {
-  return {
-    id: g.goal_id,
-    childId: g.child_id,
-    description: g.description ?? "",
-    endDate: g.end_date ?? "",
-    status: g.status === "completed",
-  };
-}
-
-
 function buildProfile(raw: ProfileResponseType): ProfileType {
   return {
     loginName: raw.login_name,
     displayName: raw.display_name,
     imagePath: raw.image_path,
     club: raw.club,
-    ...raw
-  }
+    ...raw,
+  };
 }
 
 export async function verify(): Promise<boolean> {
@@ -154,7 +104,7 @@ export async function getProfile(): Promise<ProfileType | undefined> {
   const raw = await apiFetch<ProfileResponseType>("/profile", {
     method: "GET",
     headers: await authHeader(),
-    cache: 'no-cache',
+    cache: "no-cache",
   });
 
   console.log("[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:", raw);

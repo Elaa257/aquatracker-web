@@ -72,12 +72,16 @@ export async function getAll(): Promise<TrainingGroup[]> {
 export async function create(data: {
   name: string;
   times: string;
-  trainer_id: number
+  trainer_id: number;
 }): Promise<TrainingGroup> {
   const raw = await apiFetch<RawGroup>("/groups", {
     method: "POST",
     headers: await authHeader(),
-    body: JSON.stringify({ name: data.name, times: data.times, trainer_id: data.trainer_id }),
+    body: JSON.stringify({
+      name: data.name,
+      times: data.times,
+      trainer_id: data.trainer_id,
+    }),
   });
   return mapGroup(raw);
 }

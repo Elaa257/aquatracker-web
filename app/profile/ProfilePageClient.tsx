@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -23,6 +23,9 @@ export default function ProfilePageClient({
 }) {
   const [profile, setProfile] = useState(currentProfile);
   const { setProfile: setGlobalProfile } = useProfile();
+  useEffect(() => {
+    setGlobalProfile(currentProfile);
+  }, [currentProfile, setGlobalProfile]);
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]

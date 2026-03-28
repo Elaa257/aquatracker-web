@@ -17,9 +17,9 @@ export const TrainingHours = ({
   onGroupUpdate?: (group: TrainingGroup) => void;
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
-  const { updateGroup, loading } = useGroup();
+  const { updateGroup } = useGroup();
 
-  const handleSave = async  (updatedGroup: TrainingGroup) => {
+  const handleSave = async (updatedGroup: TrainingGroup) => {
     // TODO: connect to backend
     onGroupUpdate?.(updatedGroup);
     await updateGroup(group.group_id, {

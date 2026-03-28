@@ -4,7 +4,6 @@ import { ProfileType } from "@/types/dto/UserProfile";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
 import { Club } from "@/types/dto/Club";
-import { getToken } from "./sessions";
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -34,12 +33,25 @@ export function getGroup(id: number) {
   return apiFetch<TrainingGroup>(`/api/groups/${id}`);
 }
 
-export function updateGroup(groupId: number, data: { name: string, times: string, trainer_id: number }) {
-  return apiFetch<void>(`/api/groups/${groupId}`, { method: "PUT", body: JSON.stringify(data) });
+export function updateGroup(
+  groupId: number,
+  data: { name: string; times: string; trainer_id: number },
+) {
+  return apiFetch<void>(`/api/groups/${groupId}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
 }
 
-export function createGroup(data: { name: string, times: string, trainer_id: number }){
-  return apiFetch<void>(`/api/groups`, { method: "POST", body: JSON.stringify(data) });
+export function createGroup(data: {
+  name: string;
+  times: string;
+  trainer_id: number;
+}) {
+  return apiFetch<void>(`/api/groups`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
 }
 
 export function deleteUser(userId: number) {
@@ -91,7 +103,6 @@ export function createTrainingWithPerformance(data: {
   });
 }
 
-
 export async function getAllClubs(): Promise<Club[]> {
   return apiFetch("/api/clubs", { method: "GET" });
 }
@@ -129,7 +140,7 @@ export async function updateClub(
       phone: data.phone ?? null,
     }),
   });
-  return res
+  return res;
 }
 
 export async function deletClub(id: number): Promise<void> {
@@ -141,6 +152,6 @@ export async function deletClub(id: number): Promise<void> {
 export async function joinClub(clubId: number): Promise<{ status: string }> {
   return apiFetch(`api/clubs/join`, {
     method: "POST",
-    body: JSON.stringify({ clubId })
-  })
+    body: JSON.stringify({ clubId }),
+  });
 }

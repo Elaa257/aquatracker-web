@@ -6,7 +6,11 @@ import { ParentProfileCard } from "@/components/ParentProfileCard";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Image from "next/image";
-import { ParentProfileCardProps, ProfileCardProps, TrainerProfileCardProps } from "@/types/components/card_props";
+import {
+  ParentProfileCardProps,
+  ProfileCardProps,
+  TrainerProfileCardProps,
+} from "@/types/components/card_props";
 import { TrainerProfileCard } from "@/components/TrainerProfileCards";
 import Button from "@/components/basic/button";
 import { useModal } from "@/components/layout/ModalContext";
@@ -21,14 +25,17 @@ export const ProfileCard = (props: ProfileCardProps) => {
     onAddChild,
   } = props;
 
-  const isTrainerProps = (props: ProfileCardProps): props is TrainerProfileCardProps => {
-    return props.profile.role === Role.trainer
-  }
+  const isTrainerProps = (
+    props: ProfileCardProps,
+  ): props is TrainerProfileCardProps => {
+    return props.profile.role === Role.trainer;
+  };
 
-  const isParentProps = (props: ProfileCardProps): props is ParentProfileCardProps => {
-    return props.profile.role === Role.parent
-  }
-
+  const isParentProps = (
+    props: ProfileCardProps,
+  ): props is ParentProfileCardProps => {
+    return props.profile.role === Role.parent;
+  };
 
   return (
     <div>

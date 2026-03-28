@@ -12,17 +12,20 @@ export const TrainerProfileCard = ({
   onChildSelect,
   selectedGroup,
 }: TrainerProfileCardProps) => {
-
   const { getGroup } = useGroup();
-  const [localGroup, setGroup] = useState(profile.groups.length > 0 ? profile.groups : []);
+  const [localGroup, setGroup] = useState(
+    profile.groups.length > 0 ? profile.groups : [],
+  );
   useProfile.subscribe((state) => {
     if (state.profile) {
       setGroup((state.profile as TrainerProfile).groups);
-    }});
+    }
+  });
 
-  const groupOptions = localGroup.length > 0
-    ? localGroup.map((group) => `${group.name}`)
-    : ["Keine Optionen verfügbar"];
+  const groupOptions =
+    localGroup.length > 0
+      ? localGroup.map((group) => `${group.name}`)
+      : ["Keine Optionen verfügbar"];
 
   const memberOptions = selectedGroup?.members
     ? [

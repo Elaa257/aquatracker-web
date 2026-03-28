@@ -39,10 +39,10 @@ export interface ParentProfile extends UserProfile {
 }
 
 export interface UserProfileResponse {
-  userId: number,
-  login_name: string,
-  display_name: string,
-  image_path: string,
+  userId: number;
+  login_name: string;
+  display_name: string;
+  image_path: string;
   club?: Club;
   role: Role;
 }
@@ -65,4 +65,7 @@ export interface TrainerProfileResponse extends UserProfileResponse {
   groups: TrainingGroup[];
 }
 
-export type ProfileResponseType = TrainerProfileResponse | ChildProfileResponse | ParentProfileResponse;
+export type ProfileResponseType =
+  | TrainerProfileResponse
+  | ChildProfileResponse
+  | ParentProfileResponse;
