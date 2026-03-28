@@ -68,36 +68,70 @@ export async function registerUser(data: {
 
 export async function loginUser(login_name: string, password: string) {
   try {
-    console.log(
-      "[LOGIN] attempting login for:",
-      login_name,
-      "| API_BASE_URL:",
-      process.env.API_BASE_URL || "https://dev.aquatracker.tech/api",
-    );
-    const response = await apiClient("/auth/login", {
+    const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
+
+    const res = await fetch(`${url}/auth/login`, {
       method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ login_name, password }),
     });
-    console.log("[LOGIN] response:", JSON.stringify(response, null, 2));
+
+    const rawText = await res.text();
+    let data: Record<string, unknown> = {};
+    try {
+      data = JSON.parse(rawText);
+    } catch { /* not json */ }
+
+    if (res.status === 403 && data.requiresAcceptance) {
+      return {
+        requiresAcceptance: true as const,
+        pendingToken: data.pendingToken as string,
+      };
+    }
+
+    if (!res.ok) {
+      const msg = (data.message as string) || (data.error as string) || "API request failed";
+      throw new Error(`[${res.status}] ${msg}`);
+    }
 
     const cookieStore = await cookies();
-    cookieStore.set("session", response.token, {
+    cookieStore.set("session", data.token as string, {
       httpOnly: true,
       secure: false,
       sameSite: "lax",
     });
-
-    cookieStore.set("client", response.token, {
+    cookieStore.set("client", data.token as string, {
       httpOnly: false,
       secure: false,
       sameSite: "lax",
     });
 
-    return response.user;
+    return data.user as Record<string, unknown>;
   } catch (error) {
     console.error("Login error:", error);
     throw error;
   }
+}
+
+export async function acceptPrivacy(pendingToken: string) {
+  const response = await apiClient("/auth/accept-privacy", {
+    method: "POST",
+    body: JSON.stringify({ pendingToken }),
+  });
+
+  const cookieStore = await cookies();
+  cookieStore.set("session", response.token, {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+  });
+  cookieStore.set("client", response.token, {
+    httpOnly: false,
+    secure: false,
+    sameSite: "lax",
+  });
+
+  return response.user;
 }
 
 export async function logoutUser() {
