@@ -8,17 +8,10 @@ import { useEffect, useState } from "react";
 import { NavButtons } from "@/components/NavButtons";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { useAuth } from "@/hooks/useAuth";
-import { ProfileType } from "@/types/dto/UserProfile";
-import { getProfile } from "@/lib/clientApi";
 
 export default function Header() {
   const { setIsEditProfileOpen } = useModal();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const { isSignedIn } = useAuth();
-
-
 
   return (
     <header className="w-full px-4 md:px-6 py-4 bg-primary text-on-color-variant">

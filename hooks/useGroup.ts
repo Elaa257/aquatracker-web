@@ -3,6 +3,7 @@ import { createGroup, getGroup, getGroups, updateGroup } from "@/lib/clientApi";
 import { Club } from "@/types/dto/Club"
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { create } from "zustand";
+import { useProfile } from "./useProfile";
 
 type TrainingGroupAction = {
     getGroups: () => Promise<void>;
@@ -42,5 +43,6 @@ export const useGroup = create<TrainingGroupStore>((set, get) => ({
         set({ loading: true })
          await createGroup(data);
         await get().getGroups();
+        useProfile.getState().getProfile();
     },
 }))

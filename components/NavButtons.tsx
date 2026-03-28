@@ -15,6 +15,7 @@ import { TrainerClubButton } from "./TrainerClubButton";
 import { useEffect, useState } from "react";
 import { getProfile } from "@/lib/clientApi";
 import { TrainerGroupButton } from "./TrainerGroupButton";
+import { useProfile } from "@/hooks/useProfile";
 
 type NavButtonsProps = {
   mobile?: boolean;
@@ -36,17 +37,11 @@ export function NavButtons({
   const { isSignedIn, logout, user } = useAuth();
 
 
-  const [profile, setProfile] = useState<ProfileType>()
+  const { profile, getProfile } = useProfile();
 
 
   useEffect(() => {
-    const getUserProfile = async () => {
-      const res = await getProfile()
-      setProfile(res);
-      console.log(profile, "LOG")
-    }
-    console.log(isSignedIn)
-    if (isSignedIn) getUserProfile();
+    if (isSignedIn) getProfile();
   }, [isSignedIn])
 
   return (

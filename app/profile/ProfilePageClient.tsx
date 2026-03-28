@@ -14,6 +14,7 @@ import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
+import { useProfile } from "@/hooks/useProfile";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -21,7 +22,7 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-
+  const { setProfile: setGlobalProfile } = useProfile();
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]

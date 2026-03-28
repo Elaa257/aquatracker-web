@@ -33,6 +33,10 @@ export const TrainerDashboard = ({
     PerformanceWithMember[]
   >([]);
 
+  const [allTrainingData, setAllTrainingData] = useState<PerformanceWithMember[]>([]);
+
+  const [allCompetitionData, setAllCompetitionData] = useState<PerformanceWithMember[]>([]);
+
   const handleOpenAddModal = () => {
     setIsAddModalOpen(true);
   };
@@ -73,19 +77,6 @@ export const TrainerDashboard = ({
     }));
   };
 
-  const allTrainingData = group.members.flatMap((member) =>
-    member.trainingData.map((data) => ({
-      ...data,
-      memberName: member.displayName,
-    })),
-  );
-
-  const allCompetitionData = group.members.flatMap((member) =>
-    member.competitionData.map((data) => ({
-      ...data,
-      memberName: member.displayName,
-    })),
-  );
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -172,7 +163,7 @@ export const TrainerDashboard = ({
               content:
                 allTrainingData.length > 0 ? (
                   <TimeTable
-                    data={allTrainingData}
+                    data={[]}
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."

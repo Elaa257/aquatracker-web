@@ -154,6 +154,7 @@ export async function getProfile(): Promise<ProfileType | undefined> {
   const raw = await apiFetch<ProfileResponseType>("/profile", {
     method: "GET",
     headers: await authHeader(),
+    cache: 'no-cache',
   });
 
   console.log("[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:", raw);

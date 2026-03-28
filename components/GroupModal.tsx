@@ -9,6 +9,7 @@ import { TrashIcon } from "@heroicons/react/20/solid";
 import { useAuth } from "@/hooks/useAuth";
 import { useGroup } from "@/hooks/useGroup";
 import { useRouter } from "next/navigation";
+import { useProfile } from "@/hooks/useProfile";
 
 interface GroupModalProps {
   open: boolean;
@@ -47,8 +48,7 @@ const GroupModal = ({
     };
   });
 
-  const { user } = useAuth();
-  console.log(user);
+  const { profile } = useProfile();
 
   const handleSubmit = async () => {
     if (times.from >= times.to) {
@@ -57,11 +57,11 @@ const GroupModal = ({
       return;
     }
     const timeStr = `${times.weekday}, ${times.from} Uhr - ${times.to} Uhr`;
-    if (mode === "create"){
-      await createGroup({ name, times: timeStr, trainer_id: user!.userId! });
+    if (mode === "create" && profile){
+      await createGroup({ name, times: timeStr, trainer_id: profile.userId! });
       router.refresh()
     }
-    if (mode === "edit" && groupData) updateGroup(groupData.group_id, { name, times: timeStr, trainer_id: user!.userId! });
+    if (mode === "edit" && groupData && profile) updateGroup(groupData.group_id, { name, times: timeStr, trainer_id: profile.userId! });
     setOpen(false);
   };
 
