@@ -196,7 +196,7 @@ export const EditProfileModal = ({
 
             <TextInput
               type={TextInputType.TEXT}
-              title="Name"
+              title="Anzeigename"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
             />

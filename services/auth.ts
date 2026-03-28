@@ -73,7 +73,7 @@ type RawGroup = {
 };
 
 type RawUser = {
-  user_id: number;
+  userId: number;
   club_id?: number | null;
   login_name: string;
   display_name: string;

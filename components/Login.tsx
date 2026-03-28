@@ -33,10 +33,10 @@ export default function LoginForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <TextInput
-            title="Login Name"
+            title="Benutzername"
             name="loginName"
             className="w-full"
-            placeholder="Dein Login Name"
+            placeholder="Dein Benutzername"
             required
           />
         </div>
@@ -58,7 +58,7 @@ export default function LoginForm() {
           Anmelden
         </button>
       </form>
-      <div className="mt-6 text-center text-gray-500 text-sm">
+      <div className="mt-6 text-center text-on-surface-alt text-sm">
         <span>
           Benötigst du Hilfe? Kontaktiere deine Schwimmtrainerin oder deinen
           Schwimmtrainer.
