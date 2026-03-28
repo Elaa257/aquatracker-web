@@ -89,7 +89,10 @@ export const TrainerDashboard = ({
               content:
                 (selectedChild.trainingData ?? []).length > 0 ? (
                   <TimeTable
-                    data={[...(selectedChild.trainingData ?? []), ...trainingEntries]}
+                    data={[
+                      ...(selectedChild.trainingData ?? []),
+                      ...trainingEntries,
+                    ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={handleOpenAddModal}
