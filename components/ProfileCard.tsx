@@ -14,6 +14,7 @@ import {
 import { TrainerProfileCard } from "@/components/TrainerProfileCards";
 import Button from "@/components/basic/button";
 import { useModal } from "@/components/layout/ModalContext";
+import { avatarMap } from "@/types/mapping/avatarMap";
 
 export const ProfileCard = (props: ProfileCardProps) => {
   const { setIsEditProfileOpen } = useModal();
@@ -42,7 +43,11 @@ export const ProfileCard = (props: ProfileCardProps) => {
       <div className="flex justify-center">
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           <Image
-            src={profile.imagePath || "/default-avatar.svg"}
+            src={
+              profile.imagePath
+                ? avatarMap[profile.imagePath]
+                : "/default-avatar.svg"
+            }
             alt={"Profilbild"}
             width={170}
             height={170}
