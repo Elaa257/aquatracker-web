@@ -52,6 +52,25 @@ export default function LegalNotice() {
           80999 München
         </p>
 
+        <h2 className="text-2xl font-semibold mt-8 mb-4">
+          Bildquellen / Illustrationen
+        </h2>
+
+        <ul className="list-disc list-inside mb-4 text-sm">
+          <li>
+            Cartoon-Illustrationen von Freepik –{" "}
+            <a
+              href="https://www.freepik.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:underline"
+            >
+              www.freepik.com
+            </a>
+          </li>
+          <li>Logo: selbst erstellt</li>
+        </ul>
+
         <small className="text-sm italic">
           Quelle:{" "}
           <a

@@ -21,7 +21,7 @@ export default function ProfileImageSelector({ value, onChange }: Props) {
   };
 
   const handleDeleteProfileImage = () => {
-      handleSelect("");
+    handleSelect("");
   };
 
   return (
