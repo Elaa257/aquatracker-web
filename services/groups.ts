@@ -1,5 +1,5 @@
 import { ChildProfile, Role } from "@/types/dto/UserProfile";
-import { CheckList, TrainingGroup } from "@/types/dto/TrainingGroup";
+import { CheckList, GroupTime, TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/client";
@@ -10,10 +10,11 @@ async function authHeader() {
 }
 
 type RawGroup = {
-  group_id: number;
+  group_id?: number;
+  groupId?: number;
   name: string;
   times?: string | null;
-  trainerId?: number | null;
+  trainer_id?: number | null;
 };
 
 type RawUser = {
@@ -36,14 +37,34 @@ type RawChecklist = {
   }[];
 };
 
+type RawGroupTime = {
+  group_time_id: number;
+  group_id: number;
+  weekday: string;
+  start_time: string;
+  end_time: string;
+  location: string;
+};
+
 function mapGroup(raw: RawGroup): TrainingGroup {
   return {
-    group_id: raw.group_id,
+    group_id: raw.group_id ?? raw.groupId ?? 0,
     name: raw.name,
     times: raw.times ?? "",
     trainer: undefined as never,
     check_list: [],
     members: [],
+  };
+}
+
+function mapGroupTime(raw: RawGroupTime): GroupTime {
+  return {
+    group_time_id: raw.group_time_id,
+    group_id: raw.group_id,
+    weekday: raw.weekday,
+    start_time: raw.start_time,
+    end_time: raw.end_time,
+    location: raw.location,
   };
 }
 
@@ -87,11 +108,71 @@ export async function create(data: {
 }
 
 export async function get(id: number): Promise<TrainingGroup> {
-  const raw = await apiFetch<RawGroup>(`/groups/${id}`, {
-    method: "GET",
+  const headers = await authHeader();
+  const [raw, rawTimes, checklists, rawMembers] = await Promise.all([
+    apiFetch<RawGroup>(`/groups/${id}`, { method: "GET", headers }),
+    apiFetch<RawGroupTime[]>(`/groups/${id}/times`, {
+      method: "GET",
+      headers,
+    }).catch(() => [] as RawGroupTime[]),
+    getChecklists(id).catch(() => [] as CheckList[]),
+    apiFetch<RawUser[]>(`/groups/${id}/members`, {
+      method: "GET",
+      headers,
+    }).catch(() => [] as RawUser[]),
+  ]);
+  const group = mapGroup(raw);
+  group.group_times = rawTimes.map(mapGroupTime);
+  group.check_list = checklists;
+  group.members = rawMembers.map((u) => ({
+    user_id: u.user_id,
+    display_name: u.display_name,
+    image_path: u.image_path ?? undefined,
+  }));
+  return group;
+}
+
+export async function createGroupTime(
+  groupId: number,
+  data: {
+    weekday: string;
+    start_time: string;
+    end_time: string;
+    location: string;
+  },
+): Promise<{ groupTimeId: number }> {
+  return apiFetch(`/groups/${groupId}/times`, {
+    method: "POST",
+    headers: await authHeader(),
+    body: JSON.stringify(data),
+  });
+}
+
+export async function updateGroupTime(
+  groupId: number,
+  timeId: number,
+  data: {
+    weekday: string;
+    start_time: string;
+    end_time: string;
+    location: string;
+  },
+): Promise<void> {
+  return apiFetch(`/groups/${groupId}/times/${timeId}`, {
+    method: "PUT",
+    headers: await authHeader(),
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteGroupTime(
+  groupId: number,
+  timeId: number,
+): Promise<void> {
+  return apiFetch(`/groups/${groupId}/times/${timeId}`, {
+    method: "DELETE",
     headers: await authHeader(),
   });
-  return mapGroup(raw);
 }
 
 export async function update(

@@ -13,6 +13,15 @@ export interface CheckList {
   elements: CheckListElement[];
 }
 
+export interface GroupTime {
+  group_time_id: number;
+  group_id: number;
+  weekday: string;
+  start_time: string;
+  end_time: string;
+  location: string;
+}
+
 export interface TrainingGroup {
   group_id: number;
   trainer: Omit<
@@ -21,6 +30,7 @@ export interface TrainingGroup {
   > & { user_id: number };
   name: string;
   times: string;
+  group_times?: GroupTime[];
   check_list: CheckList[];
   members: GroupMembers[];
 }
