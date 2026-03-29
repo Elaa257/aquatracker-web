@@ -1,5 +1,11 @@
 "use client";
-import { createGroup, getGroup, getGroups, updateGroup } from "@/lib/clientApi";
+import {
+  createGroup,
+  getGroup,
+  getGroups,
+  joinGroup,
+  updateGroup,
+} from "@/lib/clientApi";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { create } from "zustand";
 import { useProfile } from "./useProfile";
@@ -16,6 +22,7 @@ type TrainingGroupAction = {
     times: string;
     trainer_id: number;
   }) => Promise<void>;
+  joinGroup: (groupId: number, userId: number) => Promise<void>;
 };
 
 type TrainingGroupStore = {
@@ -49,5 +56,11 @@ export const useGroup = create<TrainingGroupStore>((set, get) => ({
     await createGroup(data);
     await get().getGroups();
     useProfile.getState().getProfile();
+  },
+  joinGroup: async (groupId, userId) => {
+    set({ loading: true });
+    await joinGroup(groupId, userId);
+    await useProfile.getState().getProfile();
+    set({ loading: false });
   },
 }));

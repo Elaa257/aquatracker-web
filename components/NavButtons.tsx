@@ -110,11 +110,14 @@ export function NavButtons({
         </Button>
       )}
 
-      {isSignedIn && isProfilePage && user?.role === Role.trainer && (
-        <div className="w-full md:w-auto flex justify-center">
-          <TrainerInviteButton />
-        </div>
-      )}
+      {isSignedIn &&
+        isProfilePage &&
+        user?.role === Role.trainer &&
+        profile?.club && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerInviteButton />
+          </div>
+        )}
 
       {isSignedIn &&
         isProfilePage &&

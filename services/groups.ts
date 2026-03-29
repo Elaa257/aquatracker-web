@@ -10,7 +10,7 @@ async function authHeader() {
 }
 
 type RawGroup = {
-  groupId: number;
+  group_id: number;
   name: string;
   times?: string | null;
   trainerId?: number | null;
@@ -38,7 +38,7 @@ type RawChecklist = {
 
 function mapGroup(raw: RawGroup): TrainingGroup {
   return {
-    group_id: raw.groupId,
+    group_id: raw.group_id,
     name: raw.name,
     times: raw.times ?? "",
     trainer: undefined as never,

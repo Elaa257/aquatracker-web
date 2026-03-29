@@ -131,3 +131,11 @@ export async function getCurrentUser() {
     return null;
   }
 }
+
+import { get as getGroupFromServer } from "@/services/groups";
+
+export async function fetchGroupAction(groupId: number) {
+  // Because this file has "use server", it's allowed to use cookies() safely under the hood!
+  const group = await getGroupFromServer(groupId);
+  return group;
+}

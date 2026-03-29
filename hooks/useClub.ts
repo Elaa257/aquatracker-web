@@ -8,6 +8,7 @@ import {
 } from "@/lib/clientApi";
 import { Club } from "@/types/dto/Club";
 import { create } from "zustand";
+import { useProfile } from "./useProfile";
 
 type ClubAction = {
   getClubs: () => Promise<void>;
@@ -63,5 +64,6 @@ export const useClub = create<ClubStore>((set, get) => ({
       set({ errors: "Failed to join club", loading: false });
       return;
     }
+    useProfile.getState().getProfile();
   },
 }));

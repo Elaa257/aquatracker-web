@@ -3,7 +3,7 @@ import { useGroup } from "@/hooks/useGroup";
 import { useProfile } from "@/hooks/useProfile";
 import { TrainerProfileCardProps } from "@/types/components/card_props";
 import { ChildProfile, Role, TrainerProfile } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const TrainerProfileCard = ({
   profile,
@@ -16,11 +16,6 @@ export const TrainerProfileCard = ({
   const [localGroup, setGroup] = useState(
     profile.groups.length > 0 ? profile.groups : [],
   );
-  useProfile.subscribe((state) => {
-    if (state.profile) {
-      setGroup((state.profile as TrainerProfile).groups);
-    }
-  });
 
   const groupOptions =
     localGroup.length > 0
@@ -62,6 +57,15 @@ export const TrainerProfileCard = ({
       } as ChildProfile);
     }
   };
+
+  useEffect(() => {
+    const unsubscribe = useProfile.subscribe((state) => {
+      if (state.profile) {
+        setGroup((state.profile as TrainerProfile).groups);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   return (
     <div>

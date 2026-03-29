@@ -15,6 +15,8 @@ import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { useProfile } from "@/hooks/useProfile";
+import { useSearchParams } from "next/navigation";
+import JoinGroupModal from "@/components/JoinGroupModal";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -31,6 +33,10 @@ export default function ProfilePageClient({
       ? profile.children[0]
       : null,
   );
+
+  const searchParams = useSearchParams();
+  const groupId = searchParams.get("joinGroup") || undefined;
+  const [joinGroupOpen, setJoinGroupOpen] = useState(!!groupId);
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
@@ -157,11 +163,7 @@ export default function ProfilePageClient({
           open={addChildOpen}
           setOpen={setAddChildOpen}
           parentId={profile.userId}
-          onChildAdded={(newChild) => {
-            setProfile({
-              ...profile,
-              children: [...(profile.children ?? []), newChild],
-            });
+          onChildAdded={() => {
             setAddChildOpen(false);
           }}
         />
@@ -178,6 +180,14 @@ export default function ProfilePageClient({
             onDeleteChildProfile={(profile) => setProfile(profile)}
           />
         )}
+
+      {profile.role === Role.parent && (
+        <JoinGroupModal
+          open={joinGroupOpen}
+          setOpen={setJoinGroupOpen}
+          groupId={groupId ? Number(groupId) : 2}
+        />
+      )}
     </SubPageWrapper>
   );
 }

@@ -50,6 +50,7 @@ export const TrainerDashboard = ({
   >({});
 
   const getChildGoals = (child: ChildProfile): TrainingGoal[] => {
+    if (!child.trainingGoals) return [];
     const staticGoals = child.trainingGoals.map((g) =>
       goalStatusOverrides[g.id] !== undefined
         ? { ...g, status: goalStatusOverrides[g.id] }
