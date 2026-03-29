@@ -8,7 +8,7 @@ export function handleError(e: unknown): NextResponse {
   ) {
     return NextResponse.json({ error: message }, { status: 401 });
   }
-  if (message.toLowerCase().includes("not found")) {
+  if (/not.?found/i.test(message)) {
     return NextResponse.json({ error: message }, { status: 404 });
   }
   return NextResponse.json({ error: message }, { status: 500 });

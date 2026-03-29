@@ -35,7 +35,7 @@ export function getGroup(id: number) {
 
 export function updateGroup(
   groupId: number,
-  data: { name: string; times: string; trainer_id: number },
+  data: { name: string; times?: string; trainer_id: number },
 ) {
   return apiFetch<void>(`/api/groups/${groupId}`, {
     method: "PUT",
@@ -43,14 +43,37 @@ export function updateGroup(
   });
 }
 
-export function createGroup(data: {
-  name: string;
-  times: string;
-  trainer_id: number;
-}) {
-  return apiFetch<void>(`/api/groups`, {
+export function createGroup(data: { name: string; trainer_id: number }) {
+  return apiFetch<{ group_id: number }>(`/api/groups`, {
     method: "POST",
     body: JSON.stringify(data),
+  });
+}
+
+export function createGroupTime(
+  groupId: number,
+  data: {
+    weekday: string;
+    start_time: string;
+    end_time: string;
+    location: string;
+  },
+) {
+  return apiFetch<{ groupTimeId: number }>(`/api/groups/${groupId}/times`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteGroupTime(groupId: number, timeId: number) {
+  return apiFetch<void>(`/api/groups/${groupId}/times/${timeId}`, {
+    method: "DELETE",
+  });
+}
+
+export function removeGroupMember(groupId: number, userId: number) {
+  return apiFetch<void>(`/api/groups/${groupId}/members/${userId}`, {
+    method: "DELETE",
   });
 }
 

@@ -15,7 +15,7 @@ type TrainingGroupAction = {
   getGroup: (id: number) => Promise<void>;
   updateGroup: (
     id: number,
-    data: { name: string; times: string; trainer_id: number },
+    data: { name: string; trainer_id: number; times?: string },
   ) => Promise<void>;
   createGroup: (data: {
     name: string;

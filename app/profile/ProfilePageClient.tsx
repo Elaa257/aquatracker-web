@@ -17,6 +17,7 @@ import { useModal } from "@/components/layout/ModalContext";
 import { useProfile } from "@/hooks/useProfile";
 import { useSearchParams } from "next/navigation";
 import JoinGroupModal from "@/components/JoinGroupModal";
+import { useGroup } from "@/hooks/useGroup";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -41,6 +42,19 @@ export default function ProfilePageClient({
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
+
+  const { getGroup, data: groupStoreData } = useGroup();
+  useEffect(() => {
+    if (profile.role === Role.trainer && selectedGroup?.group_id) {
+      getGroup(selectedGroup.group_id);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (groupStoreData) {
+      setSelectedGroup(groupStoreData); // eslint-disable-line
+    }
+  }, [groupStoreData]);
 
   // For parents: reset selected group when child changes (groups belong to the child).
   // For trainers: keep the group when selecting a member.
