@@ -12,12 +12,16 @@ interface AddChildModalProps {
   setOpen: (open: boolean) => void;
   parentId: number;
   onChildAdded: () => void;
+  clubId?: number;
+  groupId?: number;
 }
 
 export const AddChildModal = ({
   open,
   setOpen,
   onChildAdded,
+  clubId,
+  groupId,
 }: AddChildModalProps) => {
   const [loginName, setLoginName] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -52,6 +56,8 @@ export const AddChildModal = ({
         loginName,
         displayName,
         password,
+        ...(clubId ? { clubId } : {}),
+        ...(groupId ? { groupId } : {}),
       });
       onChildAdded();
       reset();

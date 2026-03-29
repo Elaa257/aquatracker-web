@@ -6,10 +6,13 @@ import { Suspense } from "react";
 export default async function Register({
   searchParams,
 }: {
-  searchParams: Promise<{ callback?: string }>;
+  searchParams: Promise<{ callback?: string; group?: string }>;
 }) {
-  const { callback } = await searchParams;
-  const callbackUrl = callback || "/profile";
+  const { callback, group } = await searchParams;
+  let callbackUrl = callback || "/profile";
+  if (group && callbackUrl !== "/profile") {
+    callbackUrl = `${callbackUrl}&group=${group}`;
+  }
   return (
     <SubPageWrapper>
       <Suspense fallback={<div>Lade Registrierungsoptionen...</div>}>

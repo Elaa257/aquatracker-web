@@ -69,6 +69,8 @@ export function createChild(data: {
   loginName: string;
   displayName: string;
   password: string;
+  clubId?: number;
+  groupId?: number;
 }) {
   return apiFetch(`/api/users/children`, {
     method: "POST",

@@ -60,6 +60,7 @@ export const useGroup = create<TrainingGroupStore>((set, get) => ({
   joinGroup: async (groupId, userId) => {
     set({ loading: true });
     await joinGroup(groupId, userId);
+    await useProfile.getState().getProfile();
     set({ loading: false });
   },
 }));

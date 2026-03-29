@@ -85,6 +85,8 @@ export async function createChild(data: {
   loginName: string;
   displayName: string;
   password: string;
+  clubId?: number;
+  groupId?: number;
 }): Promise<boolean> {
   const res = await apiFetch(`/users/children`, {
     method: "POST",
@@ -93,6 +95,8 @@ export async function createChild(data: {
       login_name: data.loginName,
       display_name: data.displayName,
       password: data.password,
+      ...(data.clubId ? { club_id: data.clubId } : {}),
+      ...(data.groupId ? { group_id: data.groupId } : {}),
     }),
   });
   if (!res) throw new Error("Child created but could not be retrieved");

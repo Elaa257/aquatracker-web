@@ -1,21 +1,21 @@
 "use client";
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
-import { SubmitEvent, useEffect } from "react";
+import { useEffect } from "react";
 import TextInput from "./basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 
-export default function LoginForm() {
+export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
   const { login, isSignedIn, error } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (isSignedIn) {
-      router.replace("/profile");
+      router.replace(callbackUrl ? decodeURIComponent(callbackUrl) : "/profile");
     }
-  }, [isSignedIn, router]);
+  }, [isSignedIn, router, callbackUrl]);
 
-  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {

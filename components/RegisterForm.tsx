@@ -129,7 +129,7 @@ export default function RegisterForm({ role }: { role: string }) {
       <div className="mt-6 text-center text-on-surface-alt text-sm">
         <span>
           Du hast schon ein Konto?{" "}
-          <a href="/login" className="text-primary hover:underline">
+          <a href={`/login?callback=${encodeURIComponent(callback)}`} className="text-primary hover:underline">
             Anmelden
           </a>
         </span>

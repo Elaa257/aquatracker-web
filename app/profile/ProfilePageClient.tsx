@@ -63,9 +63,12 @@ export default function ProfilePageClient({
     setConfirmDeleteOpen(true);
   };
 
-  if (groupId) {
-    setJoinGroupOpen(true);
-  }
+  useEffect(() => {
+    if (groupId) {
+      setJoinGroupOpen(true);
+    }
+  }, [groupId]);
+
   return (
     <SubPageWrapper>
       <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">
@@ -184,11 +187,11 @@ export default function ProfilePageClient({
           />
         )}
 
-      {groupId && profile.role === Role.parent && (
+      {profile.role === Role.parent && (
         <JoinGroupModal
           open={joinGroupOpen}
           setOpen={setJoinGroupOpen}
-          groupId={Number(groupId)}
+          groupId={groupId ? Number(groupId) : undefined}
         />
       )}
     </SubPageWrapper>

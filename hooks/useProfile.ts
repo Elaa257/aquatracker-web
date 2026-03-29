@@ -10,6 +10,8 @@ type ProfileAction = {
     loginName: string;
     displayName: string;
     password: string;
+    clubId?: number;
+    groupId?: number;
   }) => Promise<void>;
 };
 
@@ -32,6 +34,8 @@ export const useProfile = create<ProfileStore>((set, get) => ({
     loginName: string;
     displayName: string;
     password: string;
+    clubId?: number;
+    groupId?: number;
   }) => {
     set({ loading: true });
     await createChild(data);
