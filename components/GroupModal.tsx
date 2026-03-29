@@ -163,7 +163,7 @@ const GroupModal = ({ open, setOpen, mode, groupData }: GroupModalProps) => {
             </span>
             <ul className="list-disc list-inside text-on-surface text-sm">
               {groupData.members.map((member) => (
-                <li key={member.userId} className="flex flex-row gap-2">
+                <li key={member.user_id} className="flex flex-row gap-2">
                   <span>{member.display_name}</span>
                   <button
                     onClick={() =>

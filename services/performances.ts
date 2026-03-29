@@ -43,6 +43,33 @@ export async function update(
   });
 }
 
+export async function create(data: {
+  groupId: number;
+  childId: number;
+  swimStyle: string;
+  distanceM: number;
+  date: string;
+  timeMS: number;
+  feedback?: string;
+}): Promise<PerformanceData> {
+  return apiFetch<PerformanceData>(
+    `/groups/${data.groupId}/members/${data.childId}/performances`,
+    {
+      method: "POST",
+      headers: await authHeader(),
+      body: JSON.stringify({
+        child_id: data.childId,
+        type: "training",
+        date: new Date(data.date).toISOString(),
+        time_ms: data.timeMS ?? null,
+        distance_m: data.distanceM ?? null,
+        swim_style: data.swimStyle ?? null,
+        feedback: data.feedback ?? null,
+      }),
+    },
+  );
+}
+
 export async function remove(id: number): Promise<void> {
   return apiFetch(`/performances/${id}`, {
     method: "DELETE",

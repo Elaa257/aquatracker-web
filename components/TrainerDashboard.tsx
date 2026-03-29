@@ -11,7 +11,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import Button from "@/components/basic/button";
 import { AddPerformanceModal } from "@/components/AddPerformanceModal";
-import { createTrainingWithPerformance } from "@/lib/clientApi";
+import { createPerformance } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
 import { toast } from "sonner";
 
@@ -249,10 +249,12 @@ export const TrainerDashboard = ({
         <AddPerformanceModal
           open={isAddModalOpen}
           setOpen={setIsAddModalOpen}
+          gruppe={group.name}
+          kind={selectedChild?.displayName}
           onAdd={async (formData) => {
             if (selectedChild) {
               try {
-                const performance = await createTrainingWithPerformance({
+                const performance = await createPerformance({
                   groupId: group.group_id,
                   childId: selectedChild.userId,
                   swimStyle: formData.swimStyle,

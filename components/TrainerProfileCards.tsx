@@ -51,7 +51,7 @@ export const TrainerProfileCard = ({
     const member = selectedGroup?.members?.[index - 1];
     if (member && onChildSelect) {
       onChildSelect({
-        userId: member.userId,
+        userId: member.user_id,
         displayName: member.display_name,
         loginName: member.display_name,
         role: Role.child,

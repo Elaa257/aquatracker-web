@@ -26,7 +26,7 @@ export interface TrainingGroup {
 }
 
 export interface GroupMembers {
-  userId: number;
+  user_id: number;
   display_name: string;
   image_path?: string;
 }
