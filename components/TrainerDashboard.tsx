@@ -78,6 +78,8 @@ export const TrainerDashboard = ({
     }));
   };
 
+  console.debug("[TrainerDashboard] selectedChild:", selectedChild);
+
   return (
     <div className="flex flex-col gap-4 w-full">
       {selectedChild ? (
@@ -86,9 +88,12 @@ export const TrainerDashboard = ({
             {
               name: "Training",
               content:
-                [].length > 0 ? (
+                (selectedChild.trainingData ?? []).length > 0 ? (
                   <TimeTable
-                    data={[...selectedChild.trainingData, ...trainingEntries]}
+                    data={[
+                      ...(selectedChild.trainingData ?? []),
+                      ...trainingEntries,
+                    ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={handleOpenAddModal}
@@ -111,9 +116,12 @@ export const TrainerDashboard = ({
             {
               name: "Wettkampf",
               content:
-                [].length > 0 ? (
+                (selectedChild.competitionData ?? []).length > 0 ? (
                   <TimeTable
-                    data={[...competitionEntries]}
+                    data={[
+                      ...(selectedChild.competitionData ?? []),
+                      ...competitionEntries,
+                    ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={() => {
