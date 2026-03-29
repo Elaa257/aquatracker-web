@@ -191,7 +191,7 @@ export default function ProfilePageClient({
         <JoinGroupModal
           open={joinGroupOpen}
           setOpen={setJoinGroupOpen}
-          groupId={groupId ? Number(groupId) : undefined}
+          groupId={groupId ? Number(groupId) : 2}
         />
       )}
     </SubPageWrapper>

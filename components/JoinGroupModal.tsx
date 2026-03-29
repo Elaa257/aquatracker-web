@@ -9,6 +9,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { ChildProfile, ParentProfile } from "@/types/dto/UserProfile";
 import { useRouter } from "next/navigation";
 import { AddChildModal } from "./AddChildModal";
+import { fetchGroupAction } from "@/lib/actions";
 
 interface JoinGroupModalProps {
   open: boolean;
@@ -24,7 +25,7 @@ const JoinGroupModal = ({ open, setOpen, groupId }: JoinGroupModalProps) => {
   const router = useRouter();
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(null);
   const [addChildOpen, setAddChildOpen] = useState(false);
-  const { groups, getGroups, joinGroup } = useGroup();
+  const { groups, joinGroup } = useGroup();
 
   const handleSubmit = async () => {
     if (selectedGroup && selectedChild) {
@@ -35,21 +36,22 @@ const JoinGroupModal = ({ open, setOpen, groupId }: JoinGroupModalProps) => {
   };
 
   useEffect(() => {
-    if (open) getGroups();
-  }, [open, getGroups]);
-
-  useEffect(() => {
-    const unsub = useGroup.subscribe((state) => {
-      if (state.groups.length > 0 && groupId) {
-        const group = state.groups.find((g) => g.group_id === groupId);
-        if (group) {
-          setSelectedGroup(group);
+    const fetchSingleGroup = async () => {
+      if (open && groupId) {
+        try {
+          console.log("Fetching single group for ID:", groupId);
+          const fetchedGroup = await fetchGroupAction(groupId); 
+          setSelectedGroup(fetchedGroup); 
+          console.log("Here is the single group:", fetchedGroup);
+          
+        } catch (error) {
+          console.error("Oops, failed to fetch the group:", error);
         }
       }
-    });
+    };
 
-    return () => unsub();
-  }, [groupId, groups]);
+    fetchSingleGroup();
+  }, [open, groupId]);
 
   useEffect(() => {
     getProfile();
