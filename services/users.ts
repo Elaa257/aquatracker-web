@@ -81,9 +81,11 @@ export async function getChildren(id: number): Promise<ChildProfile[]> {
   });
 }
 
-export async function createChild(
-  data: { loginName: string; displayName: string; password: string },
-): Promise<boolean> {
+export async function createChild(data: {
+  loginName: string;
+  displayName: string;
+  password: string;
+}): Promise<boolean> {
   const res = await apiFetch(`/users/children`, {
     method: "POST",
     headers: await authHeader(),

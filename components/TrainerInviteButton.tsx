@@ -13,7 +13,7 @@ import {
 import { ShareIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import { useState } from "react";
-import { createInviteAction, getTrainerGroups } from "@/lib/invite-actions";
+import { getTrainerGroups } from "@/lib/invite-actions";
 import { InviteLinkModal } from "@/components/InviteLinkModal";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import Button from "@/components/basic/button";

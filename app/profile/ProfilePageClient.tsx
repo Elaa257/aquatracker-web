@@ -16,7 +16,6 @@ import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { useProfile } from "@/hooks/useProfile";
 import { useSearchParams } from "next/navigation";
-import { useGroup } from "@/hooks/useGroup";
 import JoinGroupModal from "@/components/JoinGroupModal";
 
 export default function ProfilePageClient({
@@ -25,7 +24,7 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-  const { setProfile: setGlobalProfile, getProfile } = useProfile();
+  const { setProfile: setGlobalProfile } = useProfile();
   const [joinGroupOpen, setJoinGroupOpen] = useState(false);
   useEffect(() => {
     setGlobalProfile(currentProfile);
@@ -64,12 +63,9 @@ export default function ProfilePageClient({
     setConfirmDeleteOpen(true);
   };
 
-  useEffect(() => {
-    if (groupId) {
-      setJoinGroupOpen(true);
-    }
-  }, [groupId]);
-
+  if (groupId) {
+    setJoinGroupOpen(true);
+  }
   return (
     <SubPageWrapper>
       <div className="p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-[380px_minmax(0,1fr)] gap-4 lg:gap-8">

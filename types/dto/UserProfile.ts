@@ -70,7 +70,6 @@ export type ProfileResponseType =
   | ChildProfileResponse
   | ParentProfileResponse;
 
-
 export interface RegisterRequest {
   login_name: string;
   display_name: string;
@@ -83,4 +82,3 @@ export interface LoginRequest {
   login_name: string;
   password: string;
 }
-

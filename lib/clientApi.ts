@@ -65,9 +65,11 @@ export function updateUser(userId: number, data: object) {
   });
 }
 
-export function createChild(
-  data: { loginName: string; displayName: string; password: string },
-) {
+export function createChild(data: {
+  loginName: string;
+  displayName: string;
+  password: string;
+}) {
   return apiFetch(`/api/users/children`, {
     method: "POST",
     body: JSON.stringify(data),

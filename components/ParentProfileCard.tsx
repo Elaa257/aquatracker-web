@@ -15,7 +15,6 @@ export const ParentProfileCard = ({
   selectedGroup,
   onAddChild,
 }: ParentProfileCardProps) => {
-  const { profile: parentProfile } = useProfile();
   const [localChildren, setChildren] = useState(profile.children ?? []);
   const options =
     localChildren.length > 0

@@ -13,10 +13,7 @@ export const AuthContext = createContext<{
   isSignedIn: boolean;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   login: (login_name: string, password: string) => Promise<void>;
-  signUp: (
-    data: RegisterRequest,
-    callbackUrl?: string,
-  ) => Promise<void>;
+  signUp: (data: RegisterRequest, callbackUrl?: string) => Promise<void>;
   logout: () => Promise<void>;
 }>({
   user: null,
@@ -73,10 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
-  const signUp = async (
-    data: RegisterRequest,
-    callbackUrl?: string,
-  ) => {
+  const signUp = async (data: RegisterRequest, callbackUrl?: string) => {
     setLoading(true);
     setError(null);
 

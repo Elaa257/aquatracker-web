@@ -50,6 +50,7 @@ export const TrainerDashboard = ({
   >({});
 
   const getChildGoals = (child: ChildProfile): TrainingGoal[] => {
+    if (!child.trainingGoals) return [];
     const staticGoals = child.trainingGoals.map((g) =>
       goalStatusOverrides[g.id] !== undefined
         ? { ...g, status: goalStatusOverrides[g.id] }
@@ -85,7 +86,7 @@ export const TrainerDashboard = ({
             {
               name: "Training",
               content:
-                selectedChild.trainingData.length > 0 ? (
+                [].length > 0 ? (
                   <TimeTable
                     data={[...selectedChild.trainingData, ...trainingEntries]}
                     isTrainer={true}
@@ -110,12 +111,9 @@ export const TrainerDashboard = ({
             {
               name: "Wettkampf",
               content:
-                selectedChild.competitionData.length > 0 ? (
+                [].length > 0 ? (
                   <TimeTable
-                    data={[
-                      ...selectedChild.competitionData,
-                      ...competitionEntries,
-                    ]}
+                    data={[...competitionEntries]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={() => {

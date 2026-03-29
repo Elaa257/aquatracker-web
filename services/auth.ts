@@ -1,4 +1,8 @@
-import { ProfileResponseType, ProfileType, Role } from "@/types/dto/UserProfile";
+import {
+  ProfileResponseType,
+  ProfileType,
+  Role,
+} from "@/types/dto/UserProfile";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/client";
 

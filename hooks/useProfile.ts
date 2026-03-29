@@ -1,6 +1,6 @@
 "use client";
 import { createChild, getProfile } from "@/lib/clientApi";
-import { ProfileType, Role } from "@/types/dto/UserProfile";
+import { ProfileType } from "@/types/dto/UserProfile";
 import { create } from "zustand";
 
 type ProfileAction = {

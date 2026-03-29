@@ -1,6 +1,7 @@
 import { getProfile } from "@/services/auth";
 import ProfilePageClient from "./ProfilePageClient";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 export default async function ProfilePage() {
   const profile = await getProfile();
@@ -9,5 +10,9 @@ export default async function ProfilePage() {
     notFound();
   }
 
-  return <ProfilePageClient currentProfile={profile} />;
+  return (
+    <Suspense fallback={<div>Lade Profil...</div>}>
+      <ProfilePageClient currentProfile={profile} />
+    </Suspense>
+  );
 }

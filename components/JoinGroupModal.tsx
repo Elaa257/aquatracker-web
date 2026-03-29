@@ -1,12 +1,8 @@
 "use client";
 import Modal from "./basic/modal";
-import TextInput from "./basic/text_input";
 import Dropdown from "./basic/dropdown";
 import { useEffect, useState } from "react";
-import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { Club } from "@/types/dto/Club";
-import { useClub } from "@/hooks/useClub";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { useGroup } from "@/hooks/useGroup";
 import { useProfile } from "@/hooks/useProfile";
@@ -20,7 +16,6 @@ interface JoinGroupModalProps {
 }
 
 const JoinGroupModal = ({ open, setOpen, groupId }: JoinGroupModalProps) => {
-  const [search] = useState("");
   const { profile, getProfile } = useProfile();
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     null,
@@ -40,16 +35,21 @@ const JoinGroupModal = ({ open, setOpen, groupId }: JoinGroupModalProps) => {
   }, [open, getGroups]);
 
   useEffect(() => {
-    if (groupId) {
-      const group = groups.find((g) => g.group_id === groupId);
-      console.log(groups);
-      if (group) setSelectedGroup(group);
-    }
+    const unsub = useGroup.subscribe((state) => {
+      if (state.groups.length > 0 && groupId) {
+        const group = state.groups.find((g) => g.group_id === groupId);
+        if (group) {
+          setSelectedGroup(group);
+        }
+      }
+    });
+
+    return () => unsub();
   }, [groupId, groups]);
 
   useEffect(() => {
-    if (!profile) getProfile();
-  }, [profile]);
+    getProfile();
+  }, [getProfile]);
 
   return (
     <Modal

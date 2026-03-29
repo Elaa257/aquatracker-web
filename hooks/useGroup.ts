@@ -1,5 +1,11 @@
 "use client";
-import { createGroup, getGroup, getGroups, joinGroup, updateGroup } from "@/lib/clientApi";
+import {
+  createGroup,
+  getGroup,
+  getGroups,
+  joinGroup,
+  updateGroup,
+} from "@/lib/clientApi";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { create } from "zustand";
 import { useProfile } from "./useProfile";
@@ -55,5 +61,5 @@ export const useGroup = create<TrainingGroupStore>((set, get) => ({
     set({ loading: true });
     await joinGroup(groupId, userId);
     set({ loading: false });
-  }
+  },
 }));

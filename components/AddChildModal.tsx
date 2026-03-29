@@ -5,7 +5,6 @@ import Modal from "@/components/basic/modal";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
-import { ChildProfile } from "@/types/dto/UserProfile";
 import { useProfile } from "@/hooks/useProfile";
 
 interface AddChildModalProps {
@@ -18,7 +17,6 @@ interface AddChildModalProps {
 export const AddChildModal = ({
   open,
   setOpen,
-  parentId,
   onChildAdded,
 }: AddChildModalProps) => {
   const [loginName, setLoginName] = useState("");

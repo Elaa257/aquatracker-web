@@ -1,12 +1,9 @@
 "use server";
-import Button from "@/components/basic/button";
 import { InviteDetails } from "@/components/InviteDetails";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
-import { useAuth } from "@/hooks/useAuth";
-import { getSession, getToken } from "@/lib/sessions";
+import { getSession } from "@/lib/sessions";
 import { getProfile } from "@/services/auth";
-import { getInvite, joinByInvite } from "@/services/invites";
-import { ColorVariant } from "@/types/theme/color_variants";
+import { getInvite } from "@/services/invites";
 import { redirect } from "next/navigation";
 
 export default async function JoinClubPage({
