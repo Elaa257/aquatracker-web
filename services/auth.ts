@@ -1,4 +1,4 @@
-import { ProfileResponseType, ProfileType } from "@/types/dto/UserProfile";
+import { ProfileResponseType, ProfileType, Role } from "@/types/dto/UserProfile";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/client";
 
@@ -82,7 +82,7 @@ type RawClub = {
   phone?: string | null;
 };
 
-function buildProfile(raw: ProfileResponseType): ProfileType {
+function buildProfile(raw: ProfileResponseType) {
   return {
     loginName: raw.login_name,
     displayName: raw.display_name,
@@ -90,6 +90,37 @@ function buildProfile(raw: ProfileResponseType): ProfileType {
     club: raw.club,
     ...raw,
   };
+}
+
+function resolveProfileType(profile: ProfileResponseType): ProfileType {
+  switch (profile.role) {
+    case "trainer":
+      return {
+        ...buildProfile(profile),
+        role: Role.trainer,
+        groups: profile.groups ?? [],
+      };
+    case "child":
+      return {
+        ...buildProfile(profile),
+        role: Role.child,
+        groups: profile.groups ?? [],
+        trainingData: profile.trainingData ?? [],
+        competitionData: profile.competitionData ?? [],
+        trainingGoals: profile.trainingGoals ?? [],
+      };
+    case "parent":
+      return {
+        ...buildProfile(profile),
+        role: Role.parent,
+        children: (profile.children ?? []).map((child) => ({
+          ...buildProfile(child),
+          ...child,
+        })),
+      };
+    default:
+      throw new Error(`Unknown role: ${profile.role}`);
+  }
 }
 
 export async function verify(): Promise<boolean> {
@@ -104,7 +135,6 @@ export async function getProfile(): Promise<ProfileType | undefined> {
   const raw = await apiFetch<ProfileResponseType>("/profile", {
     method: "GET",
     headers: await authHeader(),
-    cache: "no-cache",
   });
 
   console.log("[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:", raw);
@@ -116,5 +146,5 @@ export async function getProfile(): Promise<ProfileType | undefined> {
     return undefined;
   }
 
-  return buildProfile(raw);
+  return resolveProfileType(raw);
 }

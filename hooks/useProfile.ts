@@ -1,11 +1,16 @@
 "use client";
-import { getProfile } from "@/lib/clientApi";
-import { ProfileType } from "@/types/dto/UserProfile";
+import { createChild, getProfile } from "@/lib/clientApi";
+import { ProfileType, Role } from "@/types/dto/UserProfile";
 import { create } from "zustand";
 
 type ProfileAction = {
   setProfile: (profile: ProfileType) => void;
   getProfile: () => Promise<void>;
+  createChild: (data: {
+    loginName: string;
+    displayName: string;
+    password: string;
+  }) => Promise<void>;
 };
 
 type ProfileStore = {
@@ -14,7 +19,7 @@ type ProfileStore = {
   errors?: string;
 } & ProfileAction;
 
-export const useProfile = create<ProfileStore>((set) => ({
+export const useProfile = create<ProfileStore>((set, get) => ({
   profile: null,
   loading: false,
   getProfile: async () => {
@@ -23,4 +28,14 @@ export const useProfile = create<ProfileStore>((set) => ({
     set({ profile: data, loading: false });
   },
   setProfile: (profile) => set({ profile }),
+  createChild: async (data: {
+    loginName: string;
+    displayName: string;
+    password: string;
+  }) => {
+    set({ loading: true });
+    await createChild(data);
+    set({ loading: false });
+    await get().getProfile();
+  },
 }));

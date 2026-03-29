@@ -66,10 +66,9 @@ export function updateUser(userId: number, data: object) {
 }
 
 export function createChild(
-  parentId: number,
   data: { loginName: string; displayName: string; password: string },
 ) {
-  return apiFetch(`/api/users/${parentId}/children`, {
+  return apiFetch(`/api/users/children`, {
     method: "POST",
     body: JSON.stringify(data),
   });
@@ -153,5 +152,29 @@ export async function joinClub(clubId: number): Promise<{ status: string }> {
   return apiFetch(`api/clubs/join`, {
     method: "POST",
     body: JSON.stringify({ clubId }),
+  });
+}
+
+export async function createInvitation(
+  clubId: number,
+): Promise<{ inviteToken: string }> {
+  return apiFetch(`/api/invites`, {
+    method: "POST",
+    body: JSON.stringify({ club_id: clubId }),
+  });
+}
+
+export async function getInvitation(
+  code: string,
+): Promise<{ inviteToken: string }> {
+  return apiFetch(`/api/invites/${code}`, {
+    method: "GET",
+  });
+}
+
+export async function joinByInvite(code: string) {
+  return apiFetch(`/api/invites/join`, {
+    method: "POST",
+    body: JSON.stringify({ inviteToken: code }),
   });
 }

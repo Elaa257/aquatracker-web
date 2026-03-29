@@ -57,7 +57,7 @@ export interface ChildProfileResponse extends UserProfileResponse {
 
 export interface ParentProfileResponse extends UserProfileResponse {
   role: Role.parent;
-  children?: ChildProfile[];
+  children?: ChildProfileResponse[];
 }
 
 export interface TrainerProfileResponse extends UserProfileResponse {
@@ -69,3 +69,18 @@ export type ProfileResponseType =
   | TrainerProfileResponse
   | ChildProfileResponse
   | ParentProfileResponse;
+
+
+export interface RegisterRequest {
+  login_name: string;
+  display_name: string;
+  password: string;
+  role: string;
+  hasAccepted: boolean;
+}
+
+export interface LoginRequest {
+  login_name: string;
+  password: string;
+}
+

@@ -6,13 +6,13 @@ import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { ChildProfile } from "@/types/dto/UserProfile";
-import { createChild } from "@/lib/clientApi";
+import { useProfile } from "@/hooks/useProfile";
 
 interface AddChildModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
   parentId: number;
-  onChildAdded: (child: ChildProfile) => void;
+  onChildAdded: () => void;
 }
 
 export const AddChildModal = ({
@@ -26,6 +26,7 @@ export const AddChildModal = ({
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const { createChild } = useProfile();
 
   const reset = () => {
     setLoginName("");
@@ -49,16 +50,12 @@ export const AddChildModal = ({
     }
 
     try {
-      const newChild = (await createChild(parentId, {
+      await createChild({
         loginName,
         displayName,
         password,
-      })) as ChildProfile;
-      if (!newChild) {
-        setError("Kind konnte nicht erstellt werden.");
-        return false;
-      }
-      onChildAdded(newChild);
+      });
+      onChildAdded();
       reset();
       return true;
     } catch {

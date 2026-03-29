@@ -12,3 +12,13 @@ export async function clearSession() {
   cookieStore.delete("session");
   cookieStore.delete("client");
 }
+
+export async function getSession() {
+  try {
+    const token = await getToken();
+    const isSignedIn = !!token;
+    return { isSignedIn, token };
+  } catch {
+    return { isSignedIn: false, token: null };
+  }
+}

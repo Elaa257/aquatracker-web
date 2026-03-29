@@ -1,11 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CardWithHeading } from "@/components/CardWithHeading";
 import { SubPageWrapper } from "@/components/layout/SubPageWrapper";
+import Link from "next/link";
 
 export default function Register() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callback = searchParams.get("callback") || "/profile";
+  console.log("Callback URL:", callback);
   return (
     <SubPageWrapper>
       <div className="flex flex-col items-center justify-center flex-1">
@@ -13,7 +17,11 @@ export default function Register() {
         <div className="flex flex-col md:flex-row gap-8 w-full max-w-2xl py-20 items-center justify-center">
           <button
             className="w-full md:w-1/2"
-            onClick={() => router.push("/register/parent")}
+            onClick={() =>
+              router.push(
+                "/register/parent?callback=" + encodeURIComponent(callback),
+              )
+            }
           >
             <CardWithHeading
               heading="Als Elternteil registrieren"
@@ -28,7 +36,11 @@ export default function Register() {
           </button>
           <button
             className="w-full md:w-1/2"
-            onClick={() => router.push("/register/trainer")}
+            onClick={() =>
+              router.push(
+                "/register/trainer?callback=" + encodeURIComponent(callback),
+              )
+            }
           >
             <CardWithHeading
               heading="Als Trainerin oder Trainer registrieren"
@@ -41,6 +53,14 @@ export default function Register() {
               </p>
             </CardWithHeading>
           </button>
+        </div>
+        <div className="mt-6 text-center text-on-surface-alt text-sm">
+          <span>
+            Du hast schon ein Konto?{" "}
+            <Link href={`/login?callback=${encodeURIComponent(callback)}`} className="text-primary hover:underline">
+              Anmelden
+            </Link>
+          </span>
         </div>
       </div>
     </SubPageWrapper>

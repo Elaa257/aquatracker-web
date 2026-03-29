@@ -18,6 +18,8 @@ import { InviteLinkModal } from "@/components/InviteLinkModal";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
+import { createInvitation } from "@/lib/clientApi";
+import { useProfile } from "@/hooks/useProfile";
 
 export const TrainerInviteButton = () => {
   // Group selection step (Eltern flow)
@@ -27,7 +29,7 @@ export const TrainerInviteButton = () => {
     null,
   );
   const [groupDropdownOpen, setGroupDropdownOpen] = useState(false);
-
+  const { profile } = useProfile();
   // Invite link result
   const [inviteModalOpen, setInviteModalOpen] = useState(false);
   const [inviteUrl, setInviteUrl] = useState("");
@@ -51,12 +53,13 @@ export const TrainerInviteButton = () => {
 
   const handleParentInvite = async () => {
     if (!selectedGroup) return;
+    if (!profile?.club) return;
     setIsLoading(true);
     try {
-      const { inviteToken } = await createInviteAction();
+      const { inviteToken } = await createInvitation(profile?.club?.club_id);
       const base = process.env.NEXT_PUBLIC_APP_URL ?? "";
       setInviteUrl(
-        `${base}/register/parent?invite=${inviteToken}&group=${selectedGroup.group_id}`,
+        `${base}/join?invite=${inviteToken}&group=${selectedGroup.group_id}`,
       );
       setInviteRole("parent");
       setGroupStepOpen(false);
@@ -70,10 +73,11 @@ export const TrainerInviteButton = () => {
 
   const handleTrainerInvite = async () => {
     setIsLoading(true);
+    if (!profile?.club) return;
     try {
-      const { inviteToken } = await createInviteAction();
+      const { inviteToken } = await createInvitation(profile?.club?.club_id);
       const base = process.env.NEXT_PUBLIC_APP_URL ?? "";
-      setInviteUrl(`${base}/register/trainer?invite=${inviteToken}`);
+      setInviteUrl(`${base}/join?invite=${inviteToken}`);
       setInviteRole("trainer");
       setInviteModalOpen(true);
     } catch (e) {

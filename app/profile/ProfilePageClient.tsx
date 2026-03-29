@@ -15,6 +15,9 @@ import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { useProfile } from "@/hooks/useProfile";
+import { useSearchParams } from "next/navigation";
+import { useGroup } from "@/hooks/useGroup";
+import JoinGroupModal from "@/components/JoinGroupModal";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -22,7 +25,8 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-  const { setProfile: setGlobalProfile } = useProfile();
+  const { setProfile: setGlobalProfile, getProfile } = useProfile();
+  const [joinGroupOpen, setJoinGroupOpen] = useState(false);
   useEffect(() => {
     setGlobalProfile(currentProfile);
   }, [currentProfile, setGlobalProfile]);
@@ -31,6 +35,9 @@ export default function ProfilePageClient({
       ? profile.children[0]
       : null,
   );
+
+  const searchParams = useSearchParams();
+  const groupId = searchParams.get("joinGroup") || undefined;
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
@@ -56,6 +63,12 @@ export default function ProfilePageClient({
     setSelectedProfileId(selectedProfileId);
     setConfirmDeleteOpen(true);
   };
+
+  useEffect(() => {
+    if (groupId) {
+      setJoinGroupOpen(true);
+    }
+  }, [groupId]);
 
   return (
     <SubPageWrapper>
@@ -157,11 +170,7 @@ export default function ProfilePageClient({
           open={addChildOpen}
           setOpen={setAddChildOpen}
           parentId={profile.userId}
-          onChildAdded={(newChild) => {
-            setProfile({
-              ...profile,
-              children: [...(profile.children ?? []), newChild],
-            });
+          onChildAdded={() => {
             setAddChildOpen(false);
           }}
         />
@@ -178,6 +187,14 @@ export default function ProfilePageClient({
             onDeleteChildProfile={(profile) => setProfile(profile)}
           />
         )}
+
+      {groupId && profile.role === Role.parent && (
+        <JoinGroupModal
+          open={joinGroupOpen}
+          setOpen={setJoinGroupOpen}
+          groupId={Number(groupId)}
+        />
+      )}
     </SubPageWrapper>
   );
 }

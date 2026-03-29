@@ -1,6 +1,7 @@
 "use client";
 import { loginUser, logoutUser, registerUser } from "@/lib/actions";
 import { decodeToken, getClientToken } from "@/lib/decode";
+import { RegisterRequest } from "@/types/dto/UserProfile";
 import { User } from "@/types/user";
 import { useRouter } from "next/navigation";
 import { createContext, useEffect, useState } from "react";
@@ -13,11 +14,8 @@ export const AuthContext = createContext<{
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   login: (login_name: string, password: string) => Promise<void>;
   signUp: (
-    login_name: string,
-    display_name: string,
-    password: string,
-    role: string,
-    hasAccepted: boolean,
+    data: RegisterRequest,
+    callbackUrl?: string,
   ) => Promise<void>;
   logout: () => Promise<void>;
 }>({
@@ -76,24 +74,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const signUp = async (
-    login_name: string,
-    display_name: string,
-    password: string,
-    role: string,
-    hasAccepted: boolean,
+    data: RegisterRequest,
+    callbackUrl?: string,
   ) => {
     setLoading(true);
     setError(null);
+
     try {
       const user = await registerUser({
-        login_name: login_name,
-        display_name: display_name,
-        password: password,
-        role: role,
-        hasAccepted: hasAccepted,
+        login_name: data.login_name,
+        display_name: data.display_name,
+        password: data.password,
+        role: data.role,
+        hasAccepted: data.hasAccepted,
       });
       setUser(user);
       setIsSignedIn(true);
+      router.replace(decodeURIComponent(callbackUrl || "/"));
     } catch {
       setError("Registration failed. Please try again.");
     } finally {
@@ -112,7 +109,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           userId: decoded.userId,
           role: decoded.role,
         });
-        console.log(decoded);
         setIsSignedIn(true);
       }
     }
