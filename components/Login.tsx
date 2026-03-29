@@ -11,7 +11,9 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
 
   useEffect(() => {
     if (isSignedIn) {
-      router.replace(callbackUrl ? decodeURIComponent(callbackUrl) : "/profile");
+      router.replace(
+        callbackUrl ? decodeURIComponent(callbackUrl) : "/profile",
+      );
     }
   }, [isSignedIn, router, callbackUrl]);
 

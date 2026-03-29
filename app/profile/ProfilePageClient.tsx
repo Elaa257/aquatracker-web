@@ -25,7 +25,6 @@ export default function ProfilePageClient({
 }) {
   const [profile, setProfile] = useState(currentProfile);
   const { setProfile: setGlobalProfile } = useProfile();
-  const [joinGroupOpen, setJoinGroupOpen] = useState(false);
   useEffect(() => {
     setGlobalProfile(currentProfile);
   }, [currentProfile, setGlobalProfile]);
@@ -37,6 +36,7 @@ export default function ProfilePageClient({
 
   const searchParams = useSearchParams();
   const groupId = searchParams.get("joinGroup") || undefined;
+  const [joinGroupOpen, setJoinGroupOpen] = useState(!!groupId);
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
@@ -62,12 +62,6 @@ export default function ProfilePageClient({
     setSelectedProfileId(selectedProfileId);
     setConfirmDeleteOpen(true);
   };
-
-  useEffect(() => {
-    if (groupId) {
-      setJoinGroupOpen(true);
-    }
-  }, [groupId]);
 
   return (
     <SubPageWrapper>

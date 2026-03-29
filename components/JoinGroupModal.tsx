@@ -40,10 +40,9 @@ const JoinGroupModal = ({ open, setOpen, groupId }: JoinGroupModalProps) => {
       if (open && groupId) {
         try {
           console.log("Fetching single group for ID:", groupId);
-          const fetchedGroup = await fetchGroupAction(groupId); 
-          setSelectedGroup(fetchedGroup); 
+          const fetchedGroup = await fetchGroupAction(groupId);
+          setSelectedGroup(fetchedGroup);
           console.log("Here is the single group:", fetchedGroup);
-          
         } catch (error) {
           console.error("Oops, failed to fetch the group:", error);
         }
