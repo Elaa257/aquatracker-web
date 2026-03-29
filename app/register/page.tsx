@@ -10,7 +10,6 @@ export default async function Register({
 }) {
   const { callback } = await searchParams;
   const callbackUrl = callback || "/profile";
-  console.log("Callback URL:", callbackUrl);
   return (
     <SubPageWrapper>
       <Suspense fallback={<div>Lade Registrierungsoptionen...</div>}>

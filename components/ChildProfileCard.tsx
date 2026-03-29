@@ -19,8 +19,6 @@ export const ChildProfileCard = ({
     (g) => g.group_id === selectedGroupId,
   );
 
-  console.log(profile.club?.name);
-
   return (
     <>
       <TextInput

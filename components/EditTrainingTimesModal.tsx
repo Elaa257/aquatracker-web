@@ -27,7 +27,6 @@ export const EditTrainingTimesModal = ({
   setOpen: (open: boolean) => void;
   onSave: (updatedGroup: TrainingGroup) => void;
 }) => {
-  console.log(group.times);
   const [times, setTimes] = useState(() => {
     const match = group.times.match(
       /^(\w+),\s*(\d{1,2}:\d{2})\s*Uhr\s*-\s*(\d{1,2}:\d{2})\s*Uhr$/,
