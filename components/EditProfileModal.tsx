@@ -100,24 +100,14 @@ export const EditProfileModal = ({
 
     try {
       const updatedProfile = {
-        displayName: selectedProfile.displayName,
-        login_name: selectedProfile.loginName,
+        displayName: displayName,
         imagePath: avatarId,
-        club_id: selectedProfile.club?.club_id,
-        role: selectedProfile.role,
         ...(password ? { password } : {}),
       };
 
-      const savedProfile = await updateUser(
-        selectedProfile.userId,
-        updatedProfile,
-      );
+      await updateUser(selectedProfile.userId, updatedProfile);
 
-      const profileToPropagate =
-        selectedProfile.role === Role.child
-          ? ({ ...selectedProfile, groups: childGroups } as ChildProfile)
-          : (savedProfile ?? selectedProfile);
-      onSave(profileToPropagate);
+      onSave(selectedProfile.userId, selectedProfile.role);
       return true;
     } catch {
       setError("Änderungen konnten nicht gespeichert werden.");

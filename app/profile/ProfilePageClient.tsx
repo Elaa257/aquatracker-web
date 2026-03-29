@@ -141,18 +141,27 @@ export default function ProfilePageClient({
           setOpen={setIsEditProfileOpen}
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
-          onSave={async (updatedProfile) => {
+          onSave={async (updatedProfileId, updatedProfileRole) => {
             const refreshedProfile = (await fetch("/api/auth/profile").then(
               (r) => r.json(),
             )) as ProfileType;
-            if (
-              profile.role === Role.parent &&
-              updatedProfile.role === Role.child
-            ) {
-              setSelectedChild(updatedProfile as ChildProfile);
-            }
+
             if (refreshedProfile) {
               setProfile(refreshedProfile);
+              setGlobalProfile(refreshedProfile);
+
+              if (
+                refreshedProfile.role === Role.parent &&
+                updatedProfileRole === Role.child
+              ) {
+                const updatedChild = refreshedProfile.children?.find(
+                  (c) => c.userId === updatedProfileId,
+                );
+
+                if (updatedChild) {
+                  setSelectedChild(updatedChild);
+                }
+              }
             }
           }}
         />

@@ -29,7 +29,7 @@ export default function ProfileImageSelector({ value, onChange }: Props) {
       {/* Aktuelles Bild */}
       <div className="w-28 h-28 rounded-full overflow-hidden">
         <Image
-          src={avatarMap[selected] || "/default-avatar.svg"}
+          src={value ? avatarMap[value] : "/default-avatar.svg"}
           alt="Profilbild"
           width={170}
           height={170}

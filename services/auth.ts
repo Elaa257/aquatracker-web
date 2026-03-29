@@ -120,6 +120,7 @@ function resolveProfileType(profile: ProfileResponseType): ProfileType {
         children: (profile.children ?? []).map((child) => ({
           ...buildProfile(child),
           ...child,
+          role: Role.child,
         })),
       };
     default:
@@ -141,15 +142,7 @@ export async function getProfile(): Promise<ProfileType | undefined> {
     headers: await authHeader(),
   });
 
-  console.log(
-    "[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:\n",
-    JSON.stringify(raw, null, 2),
-  );
-
   if (!raw || Object.keys(raw).length === 0) {
-    console.error(
-      "Profil-Daten sind leer - check den ProfileController im Backend!",
-    );
     return undefined;
   }
 
