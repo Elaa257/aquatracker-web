@@ -91,6 +91,21 @@ export function leaveGroup(groupId: number, userId: number) {
   });
 }
 
+export function createPerformance(data: {
+  groupId: number;
+  childId: number;
+  swimStyle: string;
+  distanceM: number;
+  date: string;
+  timeMS: number;
+  feedback?: string;
+}) {
+  return apiFetch<PerformanceData>("/api/performances", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
 export function createTrainingWithPerformance(data: {
   groupId: number;
   childId: number;

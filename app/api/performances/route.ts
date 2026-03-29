@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAll } from "@/services/performances";
+import { create, getAll } from "@/services/performances";
 import { handleError } from "@/app/api/_lib/routeHandler";
 
 export async function GET(req: NextRequest) {
@@ -12,6 +12,25 @@ export async function GET(req: NextRequest) {
       ...(swimStyle ? { swimStyle } : {}),
     });
     return NextResponse.json(data);
+  } catch (e) {
+    return handleError(e);
+  }
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const { groupId, childId, swimStyle, distanceM, date, timeMS, feedback } =
+      await req.json();
+    const performance = await create({
+      groupId,
+      childId,
+      swimStyle,
+      distanceM,
+      date,
+      timeMS,
+      feedback,
+    });
+    return NextResponse.json(performance, { status: 201 });
   } catch (e) {
     return handleError(e);
   }

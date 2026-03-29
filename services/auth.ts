@@ -141,7 +141,10 @@ export async function getProfile(): Promise<ProfileType | undefined> {
     headers: await authHeader(),
   });
 
-  console.log("[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:", raw);
+  console.log(
+    "[DEBUG] Daten vom RICHTIGEN Profile-Endpunkt:\n",
+    JSON.stringify(raw, null, 2),
+  );
 
   if (!raw || Object.keys(raw).length === 0) {
     console.error(
