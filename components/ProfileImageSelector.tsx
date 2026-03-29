@@ -44,7 +44,7 @@ export default function ProfileImageSelector({ value, onChange }: Props) {
             key={avatarMap[img]}
             onClick={() => handleSelect(img)}
             className={`w-16 h-16 rounded-full overflow-hidden border-2 ${
-              selected === img ? "border-primary" : "border-transparent"
+              value === img ? "border-primary" : "border-transparent"
             }`}
           >
             <Image
