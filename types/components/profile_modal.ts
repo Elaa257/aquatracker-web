@@ -1,6 +1,7 @@
 import {
   ParentProfile,
   ProfileType,
+  Role,
   TrainerProfile,
 } from "@/types/dto/UserProfile";
 
@@ -17,5 +18,5 @@ export interface EditProfileModalProps {
   setOpen: (value: boolean) => void;
   profile: ProfileType;
   openDeleteConfirm: (userId: number) => void;
-  onSave: (updatedProfile: ProfileType) => void;
+  onSave: (updatedProfileId: number, updatedProfileRole: Role) => void;
 }
