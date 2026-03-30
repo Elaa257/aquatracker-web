@@ -14,6 +14,7 @@ import { AddPerformanceModal } from "@/components/AddPerformanceModal";
 import { createPerformance } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
 import { toast } from "sonner";
+import { Placeholder } from "@/components/Placeholder";
 
 export const TrainerDashboard = ({
   group,
@@ -78,8 +79,6 @@ export const TrainerDashboard = ({
     }));
   };
 
-  console.debug("[TrainerDashboard] selectedChild:", selectedChild);
-
   return (
     <div className="flex flex-col gap-4 w-full">
       {selectedChild ? (
@@ -99,16 +98,22 @@ export const TrainerDashboard = ({
                     onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Trainingsdaten vorhanden
-                    </p>
+                  <div className="p-6 md:p-4 space-y-1 flex flex-col items-center">
+                    <Placeholder
+                      heading={"Keine Trainingsdaten vorhanden"}
+                      text={"Klicke auf das Plus, um Einträge hinzuzufügen"}
+                    />
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
                       onClick={handleOpenAddModal}
                     >
-                      <PlusIcon className="size-6" />
+                      <div className="flex gap-2 items-center">
+                        <span className={`font-medium text-base`}>
+                          Eintrag hinzufügen
+                        </span>
+
+                        <PlusIcon className="size-6" />
+                      </div>
                     </Button>
                   </div>
                 ),
@@ -130,19 +135,25 @@ export const TrainerDashboard = ({
                     }}
                   />
                 ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Wettkampfdaten vorhanden
-                    </p>
+                  <div className="p-6 md:p-4 space-y-1 flex flex-col items-center">
+                    <Placeholder
+                      heading={"Keine Wettkampfdaten vorhanden"}
+                      text={"Klicke auf das Plus, um Einträge hinzuzufügen"}
+                    />
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
                       onClick={() => {
                         setIsCompetition(true);
                         handleOpenAddModal();
                       }}
                     >
-                      <PlusIcon className="size-6" />
+                      <div className="flex gap-2 items-center">
+                        <span className={`font-medium text-base`}>
+                          Eintrag hinzufügen
+                        </span>
+
+                        <PlusIcon className="size-6" />
+                      </div>
                     </Button>
                   </div>
                 ),
@@ -175,13 +186,13 @@ export const TrainerDashboard = ({
                     onAddClickAction={handleOpenAddModal}
                   />
                 ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Trainingsdaten vorhanden
-                    </p>
+                  <div className="p-6 md:p-4 space-y-1 flex flex-col items-center">
+                    <Placeholder
+                      heading={"Keine Trainingsdaten vorhanden"}
+                      text={"Klicke auf das Plus, um Einträge hinzuzufügen"}
+                    />
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
                       onClick={() => {
                         if (!selectedChild) {
                           toast.warning("Bitte wähle zuerst ein Kind aus.");
@@ -190,7 +201,13 @@ export const TrainerDashboard = ({
                         handleOpenAddModal();
                       }}
                     >
-                      <PlusIcon className="size-6" />
+                      <div className="flex gap-2 items-center">
+                        <span className={`font-medium text-base`}>
+                          Eintrag hinzufügen
+                        </span>
+
+                        <PlusIcon className="size-6" />
+                      </div>
                     </Button>
                   </div>
                 ),
@@ -210,13 +227,13 @@ export const TrainerDashboard = ({
                     }}
                   />
                 ) : (
-                  <div>
-                    <p className="p-4 sm:p-6 text-sm text-gray-500">
-                      Keine Wettkampfdaten vorhanden
-                    </p>
+                  <div className="p-6 md:p-4 space-y-1 flex flex-col items-center">
+                    <Placeholder
+                      heading={"Keine Wettkampfdaten vorhanden"}
+                      text={"Klicke auf das Plus, um Einträge hinzuzufügen"}
+                    />
                     <Button
                       colorVariant={ColorVariant.DEFAULT}
-                      isIconButton
                       onClick={() => {
                         if (!selectedChild) {
                           toast.warning("Bitte wähle zuerst ein Kind aus.");
@@ -226,7 +243,13 @@ export const TrainerDashboard = ({
                         handleOpenAddModal();
                       }}
                     >
-                      <PlusIcon className="size-6" />
+                      <div className="flex gap-2 items-center">
+                        <span className={`font-medium text-base`}>
+                          Eintrag hinzufügen
+                        </span>
+
+                        <PlusIcon className="size-6" />
+                      </div>
                     </Button>
                   </div>
                 ),

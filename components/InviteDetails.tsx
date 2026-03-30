@@ -4,6 +4,7 @@ import Button from "./basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
 import { redirect } from "next/navigation";
 import { joinByInvite } from "@/lib/clientApi";
+import { Card } from "@/components/Card";
 
 export function InviteDetails({
   invite,
@@ -15,20 +16,20 @@ export function InviteDetails({
   group?: number;
 }) {
   return (
-    <div className="max-w-md mx-auto mt-10">
+    <Card className="max-w-md mx-auto mt-10">
       {invite ? (
         <div className="flex flex-col items-center gap-4">
           <p className="text-center text-lg">
             <strong>{inviteInfo.club_name}</strong> hat dich eingeladen!
             <br />
-            Klicke auf dem Knopf um beizutreten.
+            Klicke auf den Button, um beizutreten.
           </p>
           <Button
             onClick={async () => {
               await joinByInvite(invite);
               redirect(`/profile${group ? `?joinGroup=${group}` : ""}`);
             }}
-            colorVariant={ColorVariant.SUCCESS}
+            colorVariant={ColorVariant.DEFAULT}
           >
             Beitreten
           </Button>
@@ -36,9 +37,9 @@ export function InviteDetails({
       ) : (
         <p className="text-center text-lg">
           Ungültiger Einladungslink. Bitte überprüfe deine E-Mail oder
-          kontaktiere den Vereinstrainer.
+          kontaktiere deinen Trainer.
         </p>
       )}
-    </div>
+    </Card>
   );
 }

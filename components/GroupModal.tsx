@@ -16,6 +16,7 @@ import {
 } from "@/lib/clientApi";
 import { useRouter } from "next/navigation";
 import { useProfile } from "@/hooks/useProfile";
+import Button from "@/components/basic/button";
 
 interface Session {
   group_time_id?: number;
@@ -205,13 +206,13 @@ const GroupModal = ({ open, setOpen, mode, groupData }: GroupModalProps) => {
               className="rounded border border-outline bg-card px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
             />
             {sessions.length > 1 && (
-              <button
-                type="button"
+              <Button
                 onClick={() => removeSession(index)}
-                className="ml-auto text-red-500 hover:text-red-700"
+                className="ml-auto bg-transparent text-red-500 hover:text-red-700"
+                isIconButton={true}
               >
                 <TrashIcon className="h-4 w-4" />
-              </button>
+              </Button>
             )}
           </div>
           <TextInput

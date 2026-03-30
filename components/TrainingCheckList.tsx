@@ -51,6 +51,11 @@ export const TrainingCheckList = ({
           </div>
 
           <ul className="space-y-2">
+            {list.elements.length === 0 && (
+              <p className="text-sm text-gray-500">
+                Noch keine Einträge vorhanden
+              </p>
+            )}
             {list.elements.map((element, index) => (
               <li
                 key={index}

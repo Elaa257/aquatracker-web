@@ -15,6 +15,7 @@ import {
 import { useState } from "react";
 import Button from "@/components/basic/button";
 import { ColorVariant } from "@/types/theme/color_variants";
+import { Role } from "@/types/dto/UserProfile";
 
 interface InviteLinkModalProps {
   open: boolean;
@@ -64,7 +65,7 @@ export const InviteLinkModal = ({
 
             <div className="px-5 pb-2">
               <p className="text-sm text-gray-500">
-                {role === "parent"
+                {role === Role.parent
                   ? "Teile diesen Link mit einem Elternteil. Er ist einmalig und verfällt nach 7 Tagen."
                   : "Teile diesen Link mit einem neuen Trainer. Er ist einmalig und verfällt nach 7 Tagen."}
               </p>
@@ -85,7 +86,7 @@ export const InviteLinkModal = ({
                   title="Link kopieren"
                 >
                   {copied ? (
-                    <CheckIcon className="size-4 text-green-500" />
+                    <CheckIcon className="size-4 text-success" />
                   ) : (
                     <ClipboardDocumentIcon className="size-4" />
                   )}

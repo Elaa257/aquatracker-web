@@ -13,11 +13,11 @@ export const TrainingHours = ({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-md font-semibold text-on-surface">
-          Trainingsinfos
+          Trainingsinformationen
         </h2>
       </div>
 
-      {group.group_times === undefined ? null : group.group_times.length > 0 ? (
+      {group.group_times && group.group_times.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {group.group_times.map((t) => (
             <li
@@ -31,7 +31,7 @@ export const TrainingHours = ({
         </ul>
       ) : (
         <p className="rounded-lg bg-info text-on-info px-3 py-2 text-sm sm:text-base">
-          Keine Trainingszeiten
+          Keine Trainingszeiten vorhanden
         </p>
       )}
     </div>

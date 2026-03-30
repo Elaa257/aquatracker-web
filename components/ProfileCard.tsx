@@ -12,12 +12,9 @@ import {
   TrainerProfileCardProps,
 } from "@/types/components/card_props";
 import { TrainerProfileCard } from "@/components/TrainerProfileCards";
-import Button from "@/components/basic/button";
-import { useModal } from "@/components/layout/ModalContext";
 import { avatarMap } from "@/types/mapping/avatarMap";
 
 export const ProfileCard = (props: ProfileCardProps) => {
-  const { setIsEditProfileOpen } = useModal();
   const {
     profile,
     selectedChild,
@@ -55,14 +52,6 @@ export const ProfileCard = (props: ProfileCardProps) => {
           />
         </div>
       </div>
-
-      {profile.role !== Role.child && (
-        <div className="flex justify-center mt-3">
-          <Button onClick={() => setIsEditProfileOpen(true)}>
-            Profil bearbeiten
-          </Button>
-        </div>
-      )}
 
       <div className="mt-6 space-y-3">
         <TextInput
