@@ -20,36 +20,43 @@ export default function ReportPostModal(props: ReportPostModalProps) {
       colorVariant={ColorVariant.WARNING}
       submitText="Melden"
       autoCloseOnSubmit={false}
-      onSubmit={() => {
-        if (!reportReason) setReportAnnotation("Bitte trage einen Grund ein");
-        else props.setOpen(false);
-        // TODO: actually report the post
+      onSubmit={async () => {
+        if (!reportReason) {
+          setReportAnnotation("Bitte trage einen Grund ein");
+        } else {
+          await props.onReport?.(reportReason);
+          props.setOpen(false);
+        }
       }}
     >
       <Post
         title={props.post.title}
         profilePicture={
           <div className="bg-on-surface h-full w-full rounded-full"></div>
-        } // TODO: profile picture handling. this will be implemented in a future issue.
+        }
         userName={props.post.createdBy}
       >
         {props.post.content}
-        {props.post.poll && (
-          <div className="mt-5">
-            <CheckboxList
-              title={props.post.poll.title}
-              onChange={console.log}
-              elements={props.post.poll.options.map((option) => ({
-                title: option.text,
-                checked: false,
-                showOnly: true,
-              }))}
-            />
+        {props.post.polls && props.post.polls.length > 0 && (
+          <div className="mt-5 flex flex-col gap-3">
+            {props.post.polls.map((poll, i) => (
+              <CheckboxList
+                key={i}
+                title={poll.title}
+                onChange={console.log}
+                elements={poll.options.map((option) => ({
+                  title: option.text,
+                  checked: false,
+                  showOnly: true,
+                }))}
+              />
+            ))}
           </div>
         )}
       </Post>
       <div className="mt-2" />
       <TextInput
+        data-cy="report-reason-input"
         highlight={reportAnnotation != ""}
         annotation={reportAnnotation}
         value={reportReason}

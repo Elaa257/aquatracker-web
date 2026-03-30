@@ -88,11 +88,11 @@ type RawClub = {
 
 function buildProfile(raw: ProfileResponseType) {
   return {
+    userId: raw.userId,
     loginName: raw.login_name,
     displayName: raw.display_name,
     imagePath: raw.image_path,
     club: raw.club,
-    ...raw,
   };
 }
 

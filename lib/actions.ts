@@ -1,7 +1,10 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { clearSession, getToken } from "./sessions";
+import { clearSession } from "./sessions";
+import { getProfile } from "@/services/auth";
+import * as users from "@/services/users";
+import type { ProfileType } from "@/types/dto/UserProfile";
 
 export async function apiClient(endpoint: string, options: RequestInit) {
   const url = process.env.API_BASE_URL || "https://dev.aquatracker.tech/api";
@@ -109,27 +112,31 @@ export async function logoutUser() {
   }
 }
 
-export async function loginAction(formData: FormData) {
-  const data = {
-    login_name: formData.get("loginName") as string,
-    password: formData.get("password") as string,
-  };
-
-  return await loginUser(data.login_name, data.password);
+export async function getCurrentUser() {
+  return getProfile();
 }
 
-export async function getCurrentUser() {
-  try {
-    return await apiClient("/auth/profile", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${await getToken()}`,
-      },
-    });
-  } catch (error) {
-    console.error("Get current user error:", error);
-    return null;
-  }
+export async function getCurrentUserProfile() {
+  return getProfile();
+}
+
+export async function updateProfile(
+  profile: ProfileType,
+  currentPassword?: string,
+) {
+  return users.update(profile.userId, {
+    ...profile,
+    password: currentPassword,
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function uploadProfileImage(_file: File) {
+  throw new Error("uploadProfileImage not yet implemented");
+}
+
+export async function deleteProfile(userId: number) {
+  return users.remove(userId);
 }
 
 import { get as getGroupFromServer } from "@/services/groups";
