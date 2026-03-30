@@ -33,7 +33,7 @@ export default function ReportPostModal(props: ReportPostModalProps) {
         title={props.post.title}
         profilePicture={
           <div className="bg-on-surface h-full w-full rounded-full"></div>
-        } // TODO: profile picture handling. this will be implemented in a future issue.
+        }
         userName={props.post.createdBy}
       >
         {props.post.content}
