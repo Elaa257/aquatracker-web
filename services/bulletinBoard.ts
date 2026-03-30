@@ -19,6 +19,7 @@ interface PollModel {
 interface BoardModel {
   board_id: number;
   creator_id: number;
+  creator_name?: string | null;
   title: string;
   text?: string | null;
   date?: string | null;
@@ -49,7 +50,7 @@ function mapBoard(b: BoardModel): Post {
     id: b.board_id,
     title: b.title,
     content: b.text ?? "",
-    createdBy: String(b.creator_id),
+    createdBy: b.creator_name ?? String(b.creator_id),
     creatorId: b.creator_id,
     date: b.date ?? null,
     polls: mapPolls(b.polls ?? []),
@@ -62,7 +63,7 @@ function mapGroupBoard(b: GroupBoardModel): GroupPost {
     id: b.board_id,
     title: b.title,
     content: b.text ?? "",
-    createdBy: String(b.creator_id),
+    createdBy: b.creator_name ?? String(b.creator_id),
     creatorId: b.creator_id,
     date: b.date ?? null,
     groupId: b.group_id,
@@ -124,6 +125,7 @@ export async function createPost(
   scope: PostScope,
   data: CreatePostData,
   targetId?: number,
+  displayName?: string,
 ): Promise<Post> {
   const token = await getToken();
   const payload = JSON.parse(
@@ -153,7 +155,7 @@ export async function createPost(
     id: board_id ?? Date.now(),
     title: data.title,
     content: data.content,
-    createdBy: String(payload.userId),
+    createdBy: displayName ?? String(payload.userId),
     creatorId: payload.userId,
     polls: data.polls ?? [],
   };

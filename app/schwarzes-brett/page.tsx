@@ -263,7 +263,7 @@ export default function BulletinBoardPage() {
   ) => {
     const targetId =
       scope === PostScope.Verein
-        ? profile?.club?.id
+        ? profile?.club?.club_id
         : scope === PostScope.Gruppe
           ? ((isTrainer ? selectedGroupId : selectedChildGroupId) ?? undefined)
           : undefined;
@@ -272,6 +272,7 @@ export default function BulletinBoardPage() {
       scope,
       { title, content, polls },
       targetId,
+      profile?.displayName,
     );
     const post = await getPostById(created.id);
     if (scope === "verband") setVerbandPosts((prev) => [post, ...prev]);
@@ -330,7 +331,7 @@ export default function BulletinBoardPage() {
           <Dropdown
             title={
               selectedGroupId
-                ? (trainerProfile.groups.find((g) => g.id === selectedGroupId)
+                ? (trainerProfile.groups.find((g) => g.group_id === selectedGroupId)
                     ?.name ?? "Alle Gruppen")
                 : "Alle Gruppen"
             }
@@ -341,7 +342,7 @@ export default function BulletinBoardPage() {
             openToRight
             onSelect={(i) => {
               if (i === 0) setSelectedGroupId(null);
-              else setSelectedGroupId(trainerProfile.groups[i - 1].id);
+              else setSelectedGroupId(trainerProfile.groups[i - 1].group_id);
             }}
           />
         </div>
@@ -372,7 +373,7 @@ export default function BulletinBoardPage() {
                   selectedChildGroupId
                     ? (parentProfile.children?.[
                         selectedChildIndex
-                      ]?.groups.find((g) => g.id === selectedChildGroupId)
+                      ]?.groups.find((g) => g.group_id === selectedChildGroupId)
                         ?.name ?? "Alle Gruppen")
                     : "Alle Gruppen"
                 }
@@ -388,7 +389,7 @@ export default function BulletinBoardPage() {
                   else
                     setSelectedChildGroupId(
                       parentProfile.children![selectedChildIndex].groups[i - 1]
-                        .id,
+                        .group_id,
                     );
                 }}
               />
@@ -440,14 +441,14 @@ export default function BulletinBoardPage() {
                         : (parentProfile?.children?.flatMap((c) => c.groups) ??
                           []);
                     const groupName = allGroups.find(
-                      (g) => g.id === groupId,
+                      (g) => g.group_id === groupId,
                     )?.name;
                     // When parent views all posts (no child selected), show
                     // which child(ren) are in this group.
                     const childBadges =
                       isParent && selectedChildIndex === null
                         ? (parentProfile?.children ?? []).filter((c) =>
-                            c.groups.some((g) => g.id === groupId),
+                            c.groups.some((g) => g.group_id === groupId),
                           )
                         : [];
                     return (
@@ -544,10 +545,10 @@ export default function BulletinBoardPage() {
             : scope === PostScope.Verein
               ? `Verein - ${profile?.club?.name ?? ""}`
               : isTrainer
-                ? (trainerProfile?.groups.find((g) => g.id === selectedGroupId)
+                ? (trainerProfile?.groups.find((g) => g.group_id === selectedGroupId)
                     ?.name ?? "Gruppe")
                 : (parentProfile?.children?.[selectedChildIndex!]?.groups.find(
-                    (g) => g.id === selectedChildGroupId,
+                    (g) => g.group_id === selectedChildGroupId,
                   )?.name ?? "Gruppe")
         }
       />

@@ -37,8 +37,9 @@ export async function createPost(
   scope: PostScope,
   data: CreatePostData,
   targetId?: number,
+  displayName?: string,
 ) {
-  return createBulletinBoardPost(scope, data, targetId);
+  return createBulletinBoardPost(scope, data, targetId, displayName);
 }
 
 export async function getProfile() {

@@ -88,36 +88,14 @@ type RawClub = {
 
 function buildProfile(raw: ProfileResponseType) {
   return {
-    id: g.group_id ?? g.id ?? 0,
-    name: g.name,
-    times: g.times ?? "",
-    trainer,
-    checkList: (g.check_list || []).map((cl) => ({
-      id: cl.check_list_id,
-      groupId: cl.group_id,
-      name: cl.name ?? "",
-      elements: (cl.elements || []).map((e) => ({
-        id: e.check_list_element_id,
-        checkListElementId: e.check_list_element_id,
-        text: e.text ?? "",
-      })),
-    })),
-    members: [],
-  };
-}
-
-async function buildProfile(raw: RawUser): Promise<ProfileType> {
-  const club: Club | undefined = raw.club ? mapClub(raw.club) : undefined;
-
-  const base = {
     userId: raw.userId,
     loginName: raw.login_name,
     displayName: raw.display_name,
     imagePath: raw.image_path,
     club: raw.club,
-    ...raw,
   };
 }
+
 
 function resolveProfileType(profile: ProfileResponseType): ProfileType {
   switch (profile.role) {
