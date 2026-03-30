@@ -52,14 +52,24 @@ export default function ProfilePageClient({
 
   const { getGroup, data: groupStoreData } = useGroup();
   useEffect(() => {
-    if (profile.role === Role.trainer && selectedGroup?.group_id) {
+    if (selectedGroup?.group_id) {
       getGroup(selectedGroup.group_id);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const handleGroupSelect = (group: TrainingGroup | null) => {
+    setSelectedGroup(group);
+    if (group?.group_id) {
+      getGroup(group.group_id);
+    }
+  };
+
   useEffect(() => {
     if (groupStoreData) {
-      setSelectedGroup(groupStoreData); // eslint-disable-line
+      setSelectedGroup((prev) => ({
+        ...groupStoreData,
+        trainer: groupStoreData.trainer ?? prev?.trainer,
+      }));
     }
   }, [groupStoreData]);
 
@@ -94,7 +104,7 @@ export default function ProfilePageClient({
               selectedChild={selectedChild || null}
               selectedGroup={selectedGroup}
               onChildSelect={handleChildSelect}
-              onTrainingsGroupSelect={setSelectedGroup}
+              onTrainingsGroupSelect={handleGroupSelect}
               onAddChild={
                 profile.role === Role.parent
                   ? () => setAddChildOpen(true)

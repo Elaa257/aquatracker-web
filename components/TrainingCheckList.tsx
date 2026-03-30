@@ -5,6 +5,12 @@ import { CheckList, TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PencilIcon } from "@heroicons/react/16/solid";
 import { EditCheckListModal } from "@/components/EditCheckListModal";
 import Button from "@/components/basic/button";
+import {
+  createChecklistElement,
+  updateChecklistElement,
+  deleteChecklistElement,
+} from "@/lib/clientApi";
+import { toast } from "sonner";
 
 export const TrainingCheckList = ({
   group,
@@ -17,17 +23,54 @@ export const TrainingCheckList = ({
 }) => {
   const [editingList, setEditingList] = useState<CheckList | null>(null);
 
-  const handleSave = (
+  const handleSave = async (
     checkListId: number,
     updatedElements: CheckList["elements"],
   ) => {
-    // TODO: connect to backend
+    const originalElements =
+      (group.check_list ?? []).find((cl) => cl.check_list_id === checkListId)
+        ?.elements ?? [];
+
+    const originalIds = new Set(
+      originalElements.map((e) => e.check_list_element_id),
+    );
+    const updatedIds = new Set(
+      updatedElements.map((e) => e.check_list_element_id),
+    );
+
+    const toDelete = originalElements.filter(
+      (e) => !updatedIds.has(e.check_list_element_id),
+    );
+    const toCreate = updatedElements.filter(
+      (e) => !originalIds.has(e.check_list_element_id),
+    );
+    const toUpdate = updatedElements.filter((e) => {
+      if (!originalIds.has(e.check_list_element_id)) return false;
+      const original = originalElements.find(
+        (o) => o.check_list_element_id === e.check_list_element_id,
+      );
+      return original?.text !== e.text;
+    });
+
     const updatedCheckList = (group.check_list ?? []).map((cl) =>
       cl.check_list_id === checkListId
         ? { ...cl, elements: updatedElements }
         : cl,
     );
     onGroupUpdate?.({ ...group, check_list: updatedCheckList });
+
+    try {
+      await Promise.all([
+        ...toDelete.map((e) => deleteChecklistElement(e.check_list_element_id)),
+        ...toCreate.map((e) => createChecklistElement(checkListId, e.text)),
+        ...toUpdate.map((e) =>
+          updateChecklistElement(e.check_list_element_id, e.text),
+        ),
+      ]);
+    } catch {
+      onGroupUpdate?.({ ...group });
+      toast.error("Checkliste konnte nicht gespeichert werden.");
+    }
   };
 
   return (

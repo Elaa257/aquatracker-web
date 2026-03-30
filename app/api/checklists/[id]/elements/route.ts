@@ -10,7 +10,7 @@ export async function POST(
     const { id } = await params;
     const { text } = await request.json();
     await createElement(Number(id), text);
-    return new NextResponse(null, { status: 201 });
+    return new NextResponse(null, { status: 204 });
   } catch (e) {
     return handleError(e);
   }
