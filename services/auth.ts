@@ -5,7 +5,23 @@ import {
 } from "@/types/dto/UserProfile";
 import { getToken } from "@/lib/sessions";
 import { apiFetch } from "@/lib/client";
+import { PerformanceData } from "@/types/dto/PerformanceData";
 
+function mapRawPerformance(
+  p: RawPerformance,
+): PerformanceData & { memberName?: string } {
+  return {
+    id: p.performance_id,
+    childId: p.child_id,
+    memberName: p.child_name,
+    type: p.type,
+    date: p.date,
+    swimStyle: p.swim_style,
+    distanceM: p.distance_m,
+    timeMS: p.time_ms,
+    feedback: p.feedback ?? "",
+  };
+}
 async function authHeader() {
   return { Authorization: `Bearer ${await getToken()}` };
 }
@@ -31,18 +47,13 @@ type RawChecklist = {
 type RawPerformance = {
   performance_id: number;
   child_id: number;
-  training_id?: number | null;
-  competition_id?: number | null;
-  time_ms?: number | null;
-  distance_m?: number | null;
-  swim_style?: string | null;
+  child_name?: string;
+  type: "training" | "competition";
+  date: string;
+  time_ms: number;
+  distance_m: number;
+  swim_style: string;
   feedback?: string | null;
-  training_date?: string;
-  training_group_id?: number;
-  competition_date?: string;
-  competition_start_time?: string;
-  competition_end_time?: string;
-  competition_club_id?: number;
 };
 
 type RawGoal = {
@@ -109,8 +120,8 @@ function resolveProfileType(profile: ProfileResponseType): ProfileType {
         ...buildProfile(profile),
         role: Role.child,
         groups: profile.groups ?? [],
-        trainingData: profile.trainingData ?? [],
-        competitionData: profile.competitionData ?? [],
+        trainingData: profile.trainingData.map(mapRawPerformance) ?? [],
+        competitionData: profile.competitionData.map(mapRawPerformance) ?? [],
         trainingGoals: profile.trainingGoals ?? [],
       };
     case "parent":
@@ -121,6 +132,8 @@ function resolveProfileType(profile: ProfileResponseType): ProfileType {
           ...buildProfile(child),
           ...child,
           role: Role.child,
+          trainingData: child.trainingData.map(mapRawPerformance) ?? [],
+          competitionData: child.competitionData.map(mapRawPerformance) ?? [],
         })),
       };
     default:

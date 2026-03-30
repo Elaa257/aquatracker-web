@@ -57,7 +57,7 @@ export const TimeTable = ({
   const tableData = data
     ? data.map((row) => [
         ...(showName ? [row.memberName] : []),
-        row.training?.date ?? row.competition?.date,
+        new Date(row.date ?? "").toLocaleDateString("de-DE"),
         row.swimStyle,
         `${row.distanceM} m`,
         formatMilliseconds(row.timeMS),
@@ -95,7 +95,7 @@ export const TimeTable = ({
         <Modal
           open={isModalOpen}
           setOpen={setIsModalOpen}
-          title={`Feedback vom ${selectedRow.training?.date ?? selectedRow.competition?.date}`}
+          title={`Feedback vom ${new Date(selectedRow.date ?? "").toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}`}
           colorVariant={ColorVariant.DEFAULT}
           customButtons={[
             {

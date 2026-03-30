@@ -17,9 +17,10 @@ export async function apiFetch<T = unknown>(
   });
 
   if (!res.ok) {
-    const errorData = await res.json();
-    console.log("API error:", errorData);
-    throw new Error(errorData.error || "API request failed");
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(
+      (errorData as { error?: string }).error || `HTTP ${res.status}`,
+    );
   }
 
   if (res.status === 204) return undefined as T;

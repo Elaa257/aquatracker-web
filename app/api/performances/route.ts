@@ -19,13 +19,22 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const { groupId, childId, swimStyle, distanceM, date, timeMS, feedback } =
-      await req.json();
+    const {
+      groupId,
+      childId,
+      swimStyle,
+      type,
+      distanceM,
+      date,
+      timeMS,
+      feedback,
+    } = await req.json();
     const performance = await create({
       groupId,
       childId,
       swimStyle,
       distanceM,
+      type,
       date,
       timeMS,
       feedback,

@@ -143,7 +143,7 @@ const GroupModal = ({ open, setOpen, mode, groupData }: GroupModalProps) => {
       });
       await Promise.all(
         (groupData.group_times ?? []).map((t) =>
-          deleteGroupTime(groupData.group_id, t.group_time_id),
+          deleteGroupTime(groupData.group_id, t.group_time_id).catch(() => {}),
         ),
       );
       await Promise.all(

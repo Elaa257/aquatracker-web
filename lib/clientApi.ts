@@ -4,6 +4,7 @@ import { ProfileType } from "@/types/dto/UserProfile";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
 import { Club } from "@/types/dto/Club";
+import { TrainingGoal } from "@/types/dto/TrainingGoal";
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -114,11 +115,90 @@ export function leaveGroup(groupId: number, userId: number) {
   });
 }
 
+export type RawPerformance = {
+  performance_id: number;
+  child_id: number;
+  child_name?: string;
+  type: "training" | "competition";
+  date: string;
+  time_ms: number;
+  distance_m: number;
+  swim_style: string;
+  feedback?: string | null;
+};
+
+function mapRawPerformance(
+  p: RawPerformance,
+): PerformanceData & { memberName?: string } {
+  return {
+    id: p.performance_id,
+    childId: p.child_id,
+    memberName: p.child_name,
+    type: p.type,
+    date: p.date,
+    swimStyle: p.swim_style,
+    distanceM: p.distance_m,
+    timeMS: p.time_ms,
+    feedback: p.feedback ?? "",
+  };
+}
+
+export async function getGroupPerformancesForChild(
+  groupId: number,
+  childId: number,
+): Promise<{ performances: PerformanceData[] }> {
+  const raw = await apiFetch<{ performances: RawPerformance[] }>(
+    `/api/groups/${groupId}/performances?childId=${childId}`,
+  );
+  return { performances: raw.performances.map(mapRawPerformance) };
+}
+
+export async function getGroupPerformances(
+  groupId: number,
+  childId?: number,
+): Promise<{ performances: PerformanceData[] }> {
+  const query = childId != null ? `?childId=${childId}` : "";
+  const raw = await apiFetch<{ performances: RawPerformance[] }>(
+    `/api/groups/${groupId}/performances${query}`,
+  );
+  return { performances: raw.performances.map(mapRawPerformance) };
+}
+
+export function getGoals(groupId: number, childId: number) {
+  return apiFetch<TrainingGoal[]>(
+    `/api/groups/${groupId}/members/${childId}/goals`,
+  );
+}
+
+export function createGoal(
+  groupId: number,
+  childId: number,
+  data: { description: string; status: boolean },
+) {
+  return apiFetch<TrainingGoal>(
+    `/api/groups/${groupId}/members/${childId}/goals`,
+    { method: "POST", body: JSON.stringify(data) },
+  );
+}
+
+export function updateGoal(
+  groupId: number,
+  childId: number,
+  goalId: number,
+  data: { description: string; status: boolean },
+) {
+  return apiFetch<void>(
+    `/api/groups/${groupId}/members/${childId}/goals/${goalId}`,
+    { method: "PUT", body: JSON.stringify(data) },
+  );
+}
+
 export function createPerformance(data: {
   groupId: number;
   childId: number;
   swimStyle: string;
   distanceM: number;
+  type: "training" | "competition";
   date: string;
   timeMS: number;
   feedback?: string;
