@@ -96,7 +96,6 @@ function buildProfile(raw: ProfileResponseType) {
   };
 }
 
-
 function resolveProfileType(profile: ProfileResponseType): ProfileType {
   switch (profile.role) {
     case "trainer":

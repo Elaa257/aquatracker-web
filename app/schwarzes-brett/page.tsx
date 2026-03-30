@@ -331,8 +331,9 @@ export default function BulletinBoardPage() {
           <Dropdown
             title={
               selectedGroupId
-                ? (trainerProfile.groups.find((g) => g.group_id === selectedGroupId)
-                    ?.name ?? "Alle Gruppen")
+                ? (trainerProfile.groups.find(
+                    (g) => g.group_id === selectedGroupId,
+                  )?.name ?? "Alle Gruppen")
                 : "Alle Gruppen"
             }
             values={[
@@ -545,8 +546,9 @@ export default function BulletinBoardPage() {
             : scope === PostScope.Verein
               ? `Verein - ${profile?.club?.name ?? ""}`
               : isTrainer
-                ? (trainerProfile?.groups.find((g) => g.group_id === selectedGroupId)
-                    ?.name ?? "Gruppe")
+                ? (trainerProfile?.groups.find(
+                    (g) => g.group_id === selectedGroupId,
+                  )?.name ?? "Gruppe")
                 : (parentProfile?.children?.[selectedChildIndex!]?.groups.find(
                     (g) => g.group_id === selectedChildGroupId,
                   )?.name ?? "Gruppe")
