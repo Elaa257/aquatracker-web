@@ -59,7 +59,7 @@ export function TrainerGroupButton() {
         open={isGroupModal}
         setOpen={setGroupModal}
         mode={mode}
-        groupData={data}
+        groupData={mode === "edit" ? data : null}
       />
     </>
   );

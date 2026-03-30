@@ -62,7 +62,7 @@ export const ParentProfileCard = ({
         />
       </div>
 
-      {selectedChild && (
+      {selectedChild && selectedChild.club && (
         <div className="flex flex-col space-y-3 mt-3">
           <TextInput
             type={TextInputType.TEXT}
@@ -84,7 +84,7 @@ export const ParentProfileCard = ({
           {selectedGroup && (
             <TextInput
               type={TextInputType.TEXT}
-              title="Trainer"
+              title="Trainerin oder Trainer"
               value={selectedGroup.trainer?.display_name}
               readOnly
               disabled

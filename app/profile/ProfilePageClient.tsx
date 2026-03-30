@@ -12,12 +12,12 @@ import { EditProfileModal } from "@/components/EditProfileModal";
 import { DeleteProfileModal } from "@/components/DeleteProfileModal";
 import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
-import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
 import { useProfile } from "@/hooks/useProfile";
 import { useSearchParams } from "next/navigation";
 import JoinGroupModal from "@/components/JoinGroupModal";
 import { useGroup } from "@/hooks/useGroup";
+import { Placeholder } from "@/components/Placeholder";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -40,7 +40,11 @@ export default function ProfilePageClient({
   const [joinGroupOpen, setJoinGroupOpen] = useState(!!groupId);
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
-    profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
+    profile.role === Role.trainer && profile.groups
+      ? profile.groups[0]
+      : profile.role === Role.parent && selectedChild?.groups?.length
+        ? selectedChild.groups[0]
+        : null,
   );
 
   const { getGroup, data: groupStoreData } = useGroup();
@@ -97,19 +101,25 @@ export default function ProfilePageClient({
           </Card>
 
           {selectedGroup && (
-            <Card>
+            <div>
               {profile.role === Role.child ? (
-                <TrainingInfo group={selectedGroup} isTrainer={false} />
+                <Card>
+                  <TrainingInfo group={selectedGroup} isTrainer={false} />
+                </Card>
               ) : profile.role === Role.parent && selectedChild ? (
-                <TrainingInfo group={selectedGroup} isTrainer={false} />
+                <Card>
+                  <TrainingInfo group={selectedGroup} isTrainer={false} />
+                </Card>
               ) : profile.role === Role.trainer ? (
-                <TrainingInfo
-                  group={selectedGroup}
-                  isTrainer={true}
-                  onGroupUpdate={setSelectedGroup}
-                />
+                <Card>
+                  <TrainingInfo
+                    group={selectedGroup}
+                    isTrainer={true}
+                    onGroupUpdate={setSelectedGroup}
+                  />
+                </Card>
               ) : null}
-            </Card>
+            </div>
           )}
         </div>
 
@@ -125,25 +135,10 @@ export default function ProfilePageClient({
             />
           ) : (
             <Card className="w-full lg:max-w-4xl">
-              <div className="flex items-center justify-center py-10 text-center text-gray-500">
-                <div className="flex flex-col md:flex-row items-center gap-4">
-                  <div className="flex flex-col gap-2 max-w-xs">
-                    <h2 className="text-lg font-semibold text-gray-800">
-                      Noch nichts ausgewählt
-                    </h2>
-                    <p className="text-base">
-                      Wähle links etwas aus, dann zeige ich dir mehr!
-                    </p>
-                  </div>
-                  <Image
-                    src={"/mascot-happy.svg"}
-                    alt="Maskottchen"
-                    width={160}
-                    height={160}
-                    className="w-18 h-18 md:w-40 md:h-40"
-                  />
-                </div>
-              </div>
+              <Placeholder
+                heading={"Noch nichts ausgewählt"}
+                text={"Wähle links etwas aus, dann zeige ich dir mehr!"}
+              />
             </Card>
           )}
         </div>

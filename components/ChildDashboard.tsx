@@ -3,6 +3,8 @@ import { Goals } from "@/components/Goals";
 import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
 import { ChildProfile } from "@/types/dto/UserProfile";
+import { Placeholder } from "@/components/Placeholder";
+import { formatGenitive } from "@/app/util/formatGenitive";
 
 export const ChildDashboard = ({
   profile,
@@ -30,9 +32,10 @@ export const ChildDashboard = ({
               profile.trainingData.length > 0 ? (
                 <TimeTable data={profile.trainingData} />
               ) : (
-                <p className="p-4 sm:p-6 text-sm text-on-surface">
-                  Keine Trainingsdaten vorhanden
-                </p>
+                <Placeholder
+                  heading={"Noch keine Trainingsdaten vorhanden"}
+                  text={`Hier siehst du Trainingsergebnisse und Fortschritte, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer oder Trainerin` : "dein Trainer oder deine Trainerin"} sie eingetragen hat.`}
+                />
               ),
           },
           {
@@ -41,9 +44,10 @@ export const ChildDashboard = ({
               profile.competitionData.length > 0 ? (
                 <TimeTable data={profile.competitionData} />
               ) : (
-                <p className="p-4 sm:p-6 text-sm text-on-surface">
-                  Keine Wettkampfdaten vorhanden
-                </p>
+                <Placeholder
+                  heading={"Noch keine Wettkampfdaten vorhanden"}
+                  text={`Hier siehst du Wettkampfergebnisse, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer oder Trainerin` : "dein Trainer oder deine Trainerin"} sie eingetragen hat.`}
+                />
               ),
           },
         ]}
