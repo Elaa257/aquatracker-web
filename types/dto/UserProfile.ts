@@ -2,6 +2,7 @@ import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
 import { TrainingGoal } from "@/types/dto/TrainingGoal";
 import { Club } from "@/types/dto/Club";
+import { RawPerformance } from "@/lib/clientApi";
 
 export enum Role {
   trainer = "trainer",
@@ -50,8 +51,8 @@ export interface UserProfileResponse {
 export interface ChildProfileResponse extends UserProfileResponse {
   role: Role.child;
   groups: TrainingGroup[];
-  trainingData: PerformanceData[];
-  competitionData: PerformanceData[];
+  trainingData: RawPerformance[];
+  competitionData: RawPerformance[];
   trainingGoals: TrainingGoal[];
 }
 

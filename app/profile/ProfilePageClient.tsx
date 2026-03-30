@@ -37,7 +37,10 @@ export default function ProfilePageClient({
 
   const searchParams = useSearchParams();
   const groupId = searchParams.get("joinGroup") || undefined;
-  const [joinGroupOpen, setJoinGroupOpen] = useState(!!groupId);
+  const [joinGroupOpen, setJoinGroupOpen] = useState(false);
+  useEffect(() => {
+    if (groupId) Promise.resolve().then(() => setJoinGroupOpen(true));
+  }, [groupId]);
 
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups

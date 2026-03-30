@@ -70,9 +70,9 @@ export const TrainerFeedbackTab = ({
 
       {goals.length > 0 ? (
         <ul className="space-y-2">
-          {goals.map((goal) => (
+          {goals.map((goal, index) => (
             <li
-              key={goal.id}
+              key={index}
               className="flex items-start gap-3 rounded-lg border border-sky-100 bg-white px-3 py-2 text-sm"
             >
               <div className="shrink-0 pt-0.5">

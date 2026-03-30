@@ -11,7 +11,7 @@ type RawGoal = {
   child_id: number;
   end_date: string;
   description: string;
-  status: string;
+  status: number;
 };
 
 function mapGoal(raw: RawGoal): TrainingGoal {
@@ -20,8 +20,7 @@ function mapGoal(raw: RawGoal): TrainingGoal {
     childId: raw.child_id,
     description: raw.description,
     endDate: raw.end_date,
-    status:
-      raw.status === "true" || raw.status === "1" || raw.status === "completed",
+    status: raw.status === 1,
   };
 }
 
@@ -77,5 +76,53 @@ export async function remove(id: number): Promise<void> {
   return apiFetch(`/goals/${id}`, {
     method: "DELETE",
     headers: await authHeader(),
+  });
+}
+
+export async function getForGroupMember(
+  groupId: number,
+  childId: number,
+): Promise<TrainingGoal[]> {
+  const raw = await apiFetch<RawGoal[]>(
+    `/groups/${groupId}/members/${childId}/goals`,
+    { method: "GET", headers: await authHeader() },
+  );
+  return raw.map(mapGoal);
+}
+
+export async function createForGroupMember(
+  groupId: number,
+  childId: number,
+  data: { description: string; status: boolean },
+): Promise<TrainingGoal> {
+  const raw = await apiFetch<RawGoal>(
+    `/groups/${groupId}/members/${childId}/goals`,
+    {
+      method: "POST",
+      headers: await authHeader(),
+      body: JSON.stringify({
+        child_id: childId,
+        description: data.description,
+        status: data.status,
+      }),
+    },
+  );
+  return mapGoal(raw);
+}
+
+export async function updateForGroupMember(
+  groupId: number,
+  childId: number,
+  goalId: number,
+  data: { description: string; status: boolean },
+): Promise<void> {
+  await apiFetch(`/groups/${groupId}/members/${childId}/goals/${goalId}`, {
+    method: "PUT",
+    headers: await authHeader(),
+    body: JSON.stringify({
+      child_id: childId,
+      description: data.description,
+      status: data.status,
+    }),
   });
 }

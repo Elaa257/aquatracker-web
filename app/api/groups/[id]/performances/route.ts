@@ -8,7 +8,9 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const data = await getPerformances(Number(id));
+    const childId = _req.nextUrl.searchParams.get("childId");
+    const filters = childId ? { childId: Number(childId) } : undefined;
+    const data = await getPerformances(Number(id), filters);
     return NextResponse.json(data);
   } catch (e) {
     return handleError(e);

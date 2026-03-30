@@ -227,8 +227,12 @@ export async function removeMember(
   });
 }
 
-export async function getPerformances(id: number): Promise<PerformanceData[]> {
-  return apiFetch(`/groups/${id}/performances`, {
+export async function getPerformances(
+  id: number,
+  filters?: { childId?: number },
+): Promise<PerformanceData[]> {
+  const query = filters?.childId != null ? `?childId=${filters.childId}` : "";
+  return apiFetch(`/groups/${id}/performances${query}`, {
     method: "GET",
     headers: await authHeader(),
   });

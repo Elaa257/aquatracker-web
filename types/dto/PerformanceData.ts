@@ -4,8 +4,8 @@ import { Club } from "@/types/dto/Club";
 export interface PerformanceData {
   id: number;
   childId: number;
-  training: Training | undefined;
-  competition: Competition | undefined;
+  type: "training" | "competition";
+  date: string;
   swimStyle: string;
   distanceM: number;
   timeMS: number;

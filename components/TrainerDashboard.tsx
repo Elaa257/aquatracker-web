@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CardWithTabs } from "@/components/CardWithTabs";
 import { TimeTable } from "@/components/TimeTable";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
@@ -11,10 +11,11 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import Button from "@/components/basic/button";
 import { AddPerformanceModal } from "@/components/AddPerformanceModal";
-import { createPerformance } from "@/lib/clientApi";
+import { getGoals, createGoal, updateGoal } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
 import { toast } from "sonner";
 import { Placeholder } from "@/components/Placeholder";
+import { usePerformances } from "@/hooks/usePerformances";
 
 export const TrainerDashboard = ({
   group,
@@ -27,56 +28,88 @@ export const TrainerDashboard = ({
 
   const [isCompetition, setIsCompetition] = useState(false);
 
-  const [trainingEntries, setTrainingEntries] = useState<
+  const [allTrainingData, setAllTrainingData] = useState<
     PerformanceWithMember[]
   >([]);
-  const [competitionEntries, setCompetitionEntries] = useState<
+  const [allCompetitionData, setAllCompetitionData] = useState<
     PerformanceWithMember[]
   >([]);
 
-  const [allTrainingData] = useState<PerformanceWithMember[]>([]);
+  const { getPerformances, createPerformances } = usePerformances();
 
-  const [allCompetitionData] = useState<PerformanceWithMember[]>([]);
+  useEffect(() => {
+    getPerformances(group.group_id, selectedChild?.userId ?? undefined);
+    const unsubscribe = usePerformances.subscribe((state) => {
+      const allTrainings = state.performances.filter(
+        (p) => p.type === "training",
+      );
+      const allCompetitions = state.performances.filter(
+        (p) => p.type === "competition",
+      );
+      setAllTrainingData(allTrainings);
+      setAllCompetitionData(allCompetitions);
+    });
+    return () => unsubscribe();
+  }, [selectedChild?.userId, group.group_id, getPerformances]);
 
   const handleOpenAddModal = () => {
     setIsAddModalOpen(true);
   };
 
-  // TODO: connect to backend
-  const [localGoalsByChildId, setLocalGoalsByChildId] = useState<
-    Record<number, TrainingGoal[]>
-  >({});
-  const [goalStatusOverrides, setGoalStatusOverrides] = useState<
-    Record<number, boolean>
-  >({});
+  const [fetchedGoals, setFetchedGoals] = useState<TrainingGoal[]>([]);
 
-  const getChildGoals = (child: ChildProfile): TrainingGoal[] => {
-    if (!child.trainingGoals) return [];
-    const staticGoals = child.trainingGoals.map((g) =>
-      goalStatusOverrides[g.id] !== undefined
-        ? { ...g, status: goalStatusOverrides[g.id] }
-        : g,
-    );
-    const localGoals = (localGoalsByChildId[child.userId] ?? []).map((g) =>
-      goalStatusOverrides[g.id] !== undefined
-        ? { ...g, status: goalStatusOverrides[g.id] }
-        : g,
-    );
-    return [...staticGoals, ...localGoals];
+  useEffect(() => {
+    const childId = selectedChild?.userId ?? null;
+    if (!childId) {
+      Promise.resolve().then(() => setFetchedGoals([]));
+      return;
+    }
+    getGoals(group.group_id, childId)
+      .then(setFetchedGoals)
+      .catch((e) => console.error("[TrainerDashboard] goals fetch error:", e));
+  }, [selectedChild?.userId, group.group_id]);
+
+  const handleAddGoal = async (goal: TrainingGoal) => {
+    if (!selectedChild) return;
+    try {
+      await createGoal(group.group_id, selectedChild.userId, {
+        description: goal.description,
+        status: goal.status,
+      });
+      const updated = await getGoals(group.group_id, selectedChild.userId);
+      setFetchedGoals(updated);
+    } catch {
+      toast.error("Ziel konnte nicht gespeichert werden.");
+    }
   };
 
-  const handleAddGoal = (goal: TrainingGoal) => {
-    setLocalGoalsByChildId((prev) => ({
-      ...prev,
-      [goal.childId]: [...(prev[goal.childId] ?? []), goal],
-    }));
-  };
+  const handleToggleGoal = async (goalId: number, currentStatus: boolean) => {
+    if (!selectedChild) return;
+    const newStatus = !currentStatus;
+    const targetGoal = fetchedGoals.find((g) => g.id === goalId);
 
-  const handleToggleGoal = (goalId: number, currentStatus: boolean) => {
-    setGoalStatusOverrides((prev) => ({
-      ...prev,
-      [goalId]: !currentStatus,
-    }));
+    if (!targetGoal) {
+      return;
+    }
+    setFetchedGoals((prev) =>
+      prev.map((goal) =>
+        goal.id === goalId ? { ...goal, status: newStatus } : goal,
+      ),
+    );
+
+    try {
+      await updateGoal(group.group_id, selectedChild.userId, goalId, {
+        description: targetGoal.description,
+        status: newStatus,
+      });
+    } catch {
+      toast.error("Status konnte nicht aktualisiert werden.");
+      setFetchedGoals((prev) =>
+        prev.map((goal) =>
+          goal.id === goalId ? { ...goal, status: currentStatus } : goal,
+        ),
+      );
+    }
   };
 
   return (
@@ -87,12 +120,9 @@ export const TrainerDashboard = ({
             {
               name: "Training",
               content:
-                (selectedChild.trainingData ?? []).length > 0 ? (
+                allTrainingData.length > 0 ? (
                   <TimeTable
-                    data={[
-                      ...(selectedChild.trainingData ?? []),
-                      ...trainingEntries,
-                    ]}
+                    data={allTrainingData}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={handleOpenAddModal}
@@ -121,12 +151,9 @@ export const TrainerDashboard = ({
             {
               name: "Wettkampf",
               content:
-                (selectedChild.competitionData ?? []).length > 0 ? (
+                allCompetitionData.length > 0 ? (
                   <TimeTable
-                    data={[
-                      ...(selectedChild.competitionData ?? []),
-                      ...competitionEntries,
-                    ]}
+                    data={allCompetitionData}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={() => {
@@ -163,7 +190,7 @@ export const TrainerDashboard = ({
               content: (
                 <TrainerFeedbackTab
                   selectedChild={selectedChild}
-                  goals={getChildGoals(selectedChild)}
+                  goals={fetchedGoals}
                   onAddGoal={handleAddGoal}
                   onToggleGoal={handleToggleGoal}
                 />
@@ -179,7 +206,7 @@ export const TrainerDashboard = ({
               content:
                 allTrainingData.length > 0 ? (
                   <TimeTable
-                    data={[]}
+                    data={allTrainingData}
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
@@ -278,49 +305,18 @@ export const TrainerDashboard = ({
           onAdd={async (formData) => {
             if (selectedChild) {
               try {
-                const performance = await createPerformance({
+                await createPerformances({
                   groupId: group.group_id,
                   childId: selectedChild.userId,
                   swimStyle: formData.swimStyle,
-                  distanceM: formData.distanceM,
                   date: formData.date,
+                  distanceM: formData.distanceM,
                   timeMS: formData.timeMS,
                   feedback: formData.feedback,
+                  type: isCompetition ? "competition" : "training",
                 });
-                const newEntry: PerformanceWithMember = {
-                  ...performance,
-                  memberName: selectedChild.displayName,
-                };
-                if (isCompetition) {
-                  setCompetitionEntries((prev) => [...prev, newEntry]);
-                  setIsCompetition(false);
-                } else {
-                  setTrainingEntries((prev) => [...prev, newEntry]);
-                }
               } catch {
                 toast.error("Eintrag konnte nicht gespeichert werden.");
-              }
-            } else {
-              // Fallback: local-only entry (no groupId/childId available)
-              const newEntry: PerformanceWithMember = {
-                id: Date.now(),
-                childId: 0,
-                training: {
-                  id: 0,
-                  group: {} as TrainingGroup,
-                  date: formData.date,
-                },
-                competition: undefined,
-                swimStyle: formData.swimStyle,
-                distanceM: formData.distanceM,
-                timeMS: formData.timeMS,
-                feedback: formData.feedback,
-              };
-              if (isCompetition) {
-                setCompetitionEntries((prev) => [...prev, newEntry]);
-                setIsCompetition(false);
-              } else {
-                setTrainingEntries((prev) => [...prev, newEntry]);
               }
             }
             setIsAddModalOpen(false);

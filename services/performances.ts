@@ -47,6 +47,7 @@ export async function create(data: {
   groupId: number;
   childId: number;
   swimStyle: string;
+  type: "training" | "competition";
   distanceM: number;
   date: string;
   timeMS: number;
@@ -59,7 +60,7 @@ export async function create(data: {
       headers: await authHeader(),
       body: JSON.stringify({
         child_id: data.childId,
-        type: "training",
+        type: data.type,
         date: new Date(data.date).toISOString(),
         time_ms: data.timeMS ?? null,
         distance_m: data.distanceM ?? null,
