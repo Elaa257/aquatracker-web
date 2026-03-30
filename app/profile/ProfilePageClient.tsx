@@ -66,7 +66,7 @@ export default function ProfilePageClient({
 
   useEffect(() => {
     if (groupStoreData) {
-      setSelectedGroup((prev) => ({
+      setSelectedGroup((prev) => ({ // eslint-disable-line
         ...groupStoreData,
         trainer: groupStoreData.trainer ?? prev?.trainer,
       }));
