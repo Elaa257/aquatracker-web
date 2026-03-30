@@ -11,7 +11,7 @@ import { ColorVariant } from "@/types/theme/color_variants";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import Button from "@/components/basic/button";
 import { AddPerformanceModal } from "@/components/AddPerformanceModal";
-import { createTrainingWithPerformance } from "@/lib/clientApi";
+import { createPerformance } from "@/lib/clientApi";
 import { PerformanceWithMember } from "@/types/dto/PerformanceData";
 import { toast } from "sonner";
 
@@ -33,6 +33,10 @@ export const TrainerDashboard = ({
     PerformanceWithMember[]
   >([]);
 
+  const [allTrainingData] = useState<PerformanceWithMember[]>([]);
+
+  const [allCompetitionData] = useState<PerformanceWithMember[]>([]);
+
   const handleOpenAddModal = () => {
     setIsAddModalOpen(true);
   };
@@ -46,6 +50,7 @@ export const TrainerDashboard = ({
   >({});
 
   const getChildGoals = (child: ChildProfile): TrainingGoal[] => {
+    if (!child.trainingGoals) return [];
     const staticGoals = child.trainingGoals.map((g) =>
       goalStatusOverrides[g.id] !== undefined
         ? { ...g, status: goalStatusOverrides[g.id] }
@@ -73,19 +78,7 @@ export const TrainerDashboard = ({
     }));
   };
 
-  const allTrainingData = group.members.flatMap((member) =>
-    member.trainingData.map((data) => ({
-      ...data,
-      memberName: member.displayName,
-    })),
-  );
-
-  const allCompetitionData = group.members.flatMap((member) =>
-    member.competitionData.map((data) => ({
-      ...data,
-      memberName: member.displayName,
-    })),
-  );
+  console.debug("[TrainerDashboard] selectedChild:", selectedChild);
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -95,9 +88,12 @@ export const TrainerDashboard = ({
             {
               name: "Training",
               content:
-                selectedChild.trainingData.length > 0 ? (
+                (selectedChild.trainingData ?? []).length > 0 ? (
                   <TimeTable
-                    data={[...selectedChild.trainingData, ...trainingEntries]}
+                    data={[
+                      ...(selectedChild.trainingData ?? []),
+                      ...trainingEntries,
+                    ]}
                     isTrainer={true}
                     memberName={selectedChild.displayName}
                     onAddClickAction={handleOpenAddModal}
@@ -120,10 +116,10 @@ export const TrainerDashboard = ({
             {
               name: "Wettkampf",
               content:
-                selectedChild.competitionData.length > 0 ? (
+                (selectedChild.competitionData ?? []).length > 0 ? (
                   <TimeTable
                     data={[
-                      ...selectedChild.competitionData,
+                      ...(selectedChild.competitionData ?? []),
                       ...competitionEntries,
                     ]}
                     isTrainer={true}
@@ -172,7 +168,7 @@ export const TrainerDashboard = ({
               content:
                 allTrainingData.length > 0 ? (
                   <TimeTable
-                    data={allTrainingData}
+                    data={[]}
                     showName={true}
                     isTrainer={true}
                     addDisabledReason="Bitte wähle zuerst ein Gruppenmitglied aus."
@@ -254,11 +250,13 @@ export const TrainerDashboard = ({
         <AddPerformanceModal
           open={isAddModalOpen}
           setOpen={setIsAddModalOpen}
+          gruppe={group.name}
+          kind={selectedChild?.displayName}
           onAdd={async (formData) => {
             if (selectedChild) {
               try {
-                const performance = await createTrainingWithPerformance({
-                  groupId: group.id,
+                const performance = await createPerformance({
+                  groupId: group.group_id,
                   childId: selectedChild.userId,
                   swimStyle: formData.swimStyle,
                   distanceM: formData.distanceM,

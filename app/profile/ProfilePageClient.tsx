@@ -2,7 +2,7 @@
 
 import { ProfileCard } from "@/components/ProfileCard";
 import { ChildProfile, ProfileType, Role } from "@/types/dto/UserProfile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrainingInfo } from "@/components/TrainingInfo";
 import { Card } from "@/components/Card";
 import { ChildDashboard } from "@/components/ChildDashboard";
@@ -14,6 +14,10 @@ import { AddChildModal } from "@/components/AddChildModal";
 import { TrainerDashboard } from "@/components/TrainerDashboard";
 import Image from "next/image";
 import { useModal } from "@/components/layout/ModalContext";
+import { useProfile } from "@/hooks/useProfile";
+import { useSearchParams } from "next/navigation";
+import JoinGroupModal from "@/components/JoinGroupModal";
+import { useGroup } from "@/hooks/useGroup";
 
 export default function ProfilePageClient({
   currentProfile,
@@ -21,16 +25,36 @@ export default function ProfilePageClient({
   currentProfile: ProfileType;
 }) {
   const [profile, setProfile] = useState(currentProfile);
-
+  const { setProfile: setGlobalProfile } = useProfile();
+  useEffect(() => {
+    setGlobalProfile(currentProfile);
+  }, [currentProfile, setGlobalProfile]);
   const [selectedChild, setSelectedChild] = useState<ChildProfile | null>(
     profile.role === Role.parent && profile.children
       ? profile.children[0]
       : null,
   );
 
+  const searchParams = useSearchParams();
+  const groupId = searchParams.get("joinGroup") || undefined;
+  const [joinGroupOpen, setJoinGroupOpen] = useState(!!groupId);
+
   const [selectedGroup, setSelectedGroup] = useState<TrainingGroup | null>(
     profile.role === Role.trainer && profile.groups ? profile.groups[0] : null,
   );
+
+  const { getGroup, data: groupStoreData } = useGroup();
+  useEffect(() => {
+    if (profile.role === Role.trainer && selectedGroup?.group_id) {
+      getGroup(selectedGroup.group_id);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (groupStoreData) {
+      setSelectedGroup(groupStoreData); // eslint-disable-line
+    }
+  }, [groupStoreData]);
 
   // For parents: reset selected group when child changes (groups belong to the child).
   // For trainers: keep the group when selecting a member.
@@ -131,18 +155,27 @@ export default function ProfilePageClient({
           setOpen={setIsEditProfileOpen}
           profile={profile}
           openDeleteConfirm={(userId) => openDeleteConfirm(userId)}
-          onSave={async (updatedProfile) => {
+          onSave={async (updatedProfileId, updatedProfileRole) => {
             const refreshedProfile = (await fetch("/api/auth/profile").then(
               (r) => r.json(),
             )) as ProfileType;
-            if (
-              profile.role === Role.parent &&
-              updatedProfile.role === Role.child
-            ) {
-              setSelectedChild(updatedProfile as ChildProfile);
-            }
+
             if (refreshedProfile) {
               setProfile(refreshedProfile);
+              setGlobalProfile(refreshedProfile);
+
+              if (
+                refreshedProfile.role === Role.parent &&
+                updatedProfileRole === Role.child
+              ) {
+                const updatedChild = refreshedProfile.children?.find(
+                  (c) => c.userId === updatedProfileId,
+                );
+
+                if (updatedChild) {
+                  setSelectedChild(updatedChild);
+                }
+              }
             }
           }}
         />
@@ -153,11 +186,7 @@ export default function ProfilePageClient({
           open={addChildOpen}
           setOpen={setAddChildOpen}
           parentId={profile.userId}
-          onChildAdded={(newChild) => {
-            setProfile({
-              ...profile,
-              children: [...(profile.children ?? []), newChild],
-            });
+          onChildAdded={() => {
             setAddChildOpen(false);
           }}
         />
@@ -174,6 +203,14 @@ export default function ProfilePageClient({
             onDeleteChildProfile={(profile) => setProfile(profile)}
           />
         )}
+
+      {profile.role === Role.parent && (
+        <JoinGroupModal
+          open={joinGroupOpen}
+          setOpen={setJoinGroupOpen}
+          groupId={groupId ? Number(groupId) : 2}
+        />
+      )}
     </SubPageWrapper>
   );
 }

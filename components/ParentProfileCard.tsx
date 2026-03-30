@@ -3,6 +3,9 @@ import { TextInputType } from "@/types/basic_components/text_input";
 import TextInput from "@/components/basic/text_input";
 import { ParentProfileCardProps } from "@/types/components/card_props";
 import Button from "@/components/basic/button";
+import { useProfile } from "@/hooks/useProfile";
+import { useEffect, useState } from "react";
+import { ParentProfile } from "@/types/dto/UserProfile";
 
 export const ParentProfileCard = ({
   profile,
@@ -12,12 +15,14 @@ export const ParentProfileCard = ({
   selectedGroup,
   onAddChild,
 }: ParentProfileCardProps) => {
-  const options = profile.children
-    ? profile.children.map((child) => `${child.displayName}`)
-    : ["Keine Optionen verfügbar"];
+  const [localChildren, setChildren] = useState(profile.children ?? []);
+  const options =
+    localChildren.length > 0
+      ? localChildren.map((child) => `${child.displayName}`)
+      : ["Keine Optionen verfügbar"];
 
   const handleChildChange = (index: number) => {
-    const child = profile.children ? profile.children[index] : null;
+    const child = localChildren ? localChildren[index] : null;
     if (child && onChildSelect) onChildSelect(child);
     onTrainingsGroupSelect(null);
   };
@@ -27,6 +32,15 @@ export const ParentProfileCard = ({
     const group = selectedChild.groups[index];
     onTrainingsGroupSelect(group);
   };
+
+  useEffect(() => {
+    const unsubscribe = useProfile.subscribe((state) => {
+      if (state.profile) {
+        setChildren((state.profile as ParentProfile).children ?? []);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   return (
     <div>
@@ -71,7 +85,7 @@ export const ParentProfileCard = ({
             <TextInput
               type={TextInputType.TEXT}
               title="Trainer"
-              value={selectedGroup.trainer?.displayName}
+              value={selectedGroup.trainer?.display_name}
               readOnly
               disabled
             />

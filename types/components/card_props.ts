@@ -25,8 +25,8 @@ export interface ProfileCardProps {
   profile: ProfileType;
   selectedChild: ChildProfile | null;
   selectedGroup: TrainingGroup | null;
-  onChildSelect?: (child: ChildProfile | null) => void;
   onTrainingsGroupSelect: (group: TrainingGroup | null) => void;
+  onChildSelect?: TrainerChildSelectFunc | ParentChildSelectFunc;
   onAddChild?: () => void;
 }
 
@@ -38,8 +38,13 @@ export interface ChildProfileCardProps {
 export interface ParentProfileCardProps extends ProfileCardProps {
   profile: ParentProfile;
   onAddChild?: () => void;
+  onChildSelect?: (child: ChildProfile | null) => void;
 }
 
 export interface TrainerProfileCardProps extends ProfileCardProps {
   profile: TrainerProfile;
+  onChildSelect?: (child: ChildProfile | null) => void;
 }
+
+type TrainerChildSelectFunc = (child: ChildProfile | null) => void;
+type ParentChildSelectFunc = (child: ChildProfile | null) => void;

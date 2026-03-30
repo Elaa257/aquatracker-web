@@ -1,5 +1,5 @@
 export interface Club {
-  id: number;
+  club_id: number;
   name: string;
   email: string;
   phone?: string;

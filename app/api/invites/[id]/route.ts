@@ -19,3 +19,20 @@ export async function DELETE(
     return handleError(e);
   }
 }
+
+export async function GET(
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  try {
+    const { id } = await params;
+    const token = await getToken();
+    const invite = await apiFetch(`/invites/${id}`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return NextResponse.json(invite);
+  } catch (e) {
+    return handleError(e);
+  }
+}

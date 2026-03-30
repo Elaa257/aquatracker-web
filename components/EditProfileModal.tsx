@@ -1,6 +1,5 @@
 import { ColorVariant } from "@/types/theme/color_variants";
 import Dropdown from "@/components/basic/dropdown";
-import ProfileImageUpload from "@/components/ProfileImageUpload";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Modal from "@/components/basic/modal";
@@ -10,6 +9,7 @@ import Button from "@/components/basic/button";
 import { EditProfileModalProps } from "@/types/components/profile_modal";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { getGroups, joinGroup, leaveGroup, updateUser } from "@/lib/clientApi";
+import ProfileImageSelector from "@/components/ProfileImageSelector";
 
 export const EditProfileModal = ({
   open,
@@ -32,9 +32,7 @@ export const EditProfileModal = ({
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const [passwordError, setPasswordError] = useState("");
 
-  const [profileImg, setProfileImg] = useState(selectedProfile.imagePath);
-
-  const [fileToUpload, setFileToUpload] = useState<File | null>(null);
+  const [avatarId, setAvatarId] = useState(selectedProfile.imagePath);
 
   const [allGroups, setAllGroups] = useState<TrainingGroup[]>([]);
   const [childGroups, setChildGroups] = useState<TrainingGroup[]>(
@@ -54,13 +52,13 @@ export const EditProfileModal = ({
   }, [selectedProfile]);
 
   const handleJoin = async (group: TrainingGroup) => {
-    await joinGroup(group.id, selectedProfile.userId);
+    await joinGroup(group.group_id, selectedProfile.userId);
     setChildGroups((prev) => [...prev, group]);
   };
 
   const handleLeave = async (group: TrainingGroup) => {
-    await leaveGroup(group.id, selectedProfile.userId);
-    setChildGroups((prev) => prev.filter((g) => g.id !== group.id));
+    await leaveGroup(group.group_id, selectedProfile.userId);
+    setChildGroups((prev) => prev.filter((g) => g.group_id !== group.group_id));
   };
 
   const [error, setError] = useState<string | null>(null);
@@ -70,11 +68,10 @@ export const EditProfileModal = ({
     setPassword("");
     setPasswordConfirm("");
     setCurrentPassword("");
-    setFileToUpload(null);
     setError(null);
     setSelectedProfile(profile);
     setDisplayName(profile.displayName);
-    setProfileImg(profile.imagePath);
+    setAvatarId(profile.imagePath || "");
   };
 
   const handleSelectedProfileChange = (index: number) => {
@@ -82,13 +79,8 @@ export const EditProfileModal = ({
     if (!selected) return;
     setSelectedProfile(selected);
     setDisplayName(selected.displayName);
+    setAvatarId(selected.imagePath || "");
     setPassword("");
-    setProfileImg(selected.imagePath);
-  };
-
-  const handleDeleteProfileImage = () => {
-    setProfileImg("");
-    setFileToUpload(null);
   };
 
   const handleSave = async (): Promise<boolean> => {
@@ -107,31 +99,15 @@ export const EditProfileModal = ({
     }
 
     try {
-      let uploadedUrl = profileImg;
-
-      if (selectedProfile.imagePath !== profileImg && fileToUpload) {
-        // uploadProfileImage not available via API; keep local URL
-        uploadedUrl = URL.createObjectURL(fileToUpload);
-      }
-
       const updatedProfile = {
-        ...selectedProfile,
-        displayName,
-        profileImg: uploadedUrl,
+        displayName: displayName,
+        imagePath: avatarId,
         ...(password ? { password } : {}),
-        currentPassword,
       };
 
-      const savedProfile = await updateUser(
-        selectedProfile.userId,
-        updatedProfile,
-      );
+      await updateUser(selectedProfile.userId, updatedProfile);
 
-      const profileToPropagate =
-        selectedProfile.role === Role.child
-          ? ({ ...selectedProfile, groups: childGroups } as ChildProfile)
-          : (savedProfile ?? selectedProfile);
-      onSave(profileToPropagate);
+      onSave(selectedProfile.userId, selectedProfile.role);
       return true;
     } catch {
       setError("Änderungen konnten nicht gespeichert werden.");
@@ -234,7 +210,7 @@ export const EditProfileModal = ({
                   <div className="flex flex-col gap-1">
                     {childGroups.map((g) => (
                       <div
-                        key={g.id}
+                        key={g.group_id}
                         className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm"
                       >
                         <span>{g.name}</span>
@@ -250,17 +226,20 @@ export const EditProfileModal = ({
                 )}
 
                 {allGroups.filter(
-                  (g) => !childGroups.find((cg) => cg.id === g.id),
+                  (g) => !childGroups.find((cg) => cg.group_id === g.group_id),
                 ).length > 0 && (
                   <div className="flex flex-col gap-1">
                     <span className="text-xs text-gray-500">
                       Verfügbare Gruppen
                     </span>
                     {allGroups
-                      .filter((g) => !childGroups.find((cg) => cg.id === g.id))
+                      .filter(
+                        (g) =>
+                          !childGroups.find((cg) => cg.group_id === g.group_id),
+                      )
                       .map((g) => (
                         <div
-                          key={g.id}
+                          key={g.group_id}
                           className="flex items-center justify-between rounded-md bg-card px-3 py-2 text-sm opacity-70"
                         >
                           <span>{g.name}</span>
@@ -278,26 +257,10 @@ export const EditProfileModal = ({
             )}
 
             <div className="flex flex-col items-center justify-center pt-2 space-y-2">
-              <ProfileImageUpload
-                src={profileImg}
-                alt="Profilbild"
-                onChange={(file) => {
-                  setFileToUpload(file);
-                  const url = URL.createObjectURL(file);
-                  setProfileImg(url);
-                }}
+              <ProfileImageSelector
+                value={avatarId}
+                onChange={(id) => setAvatarId(id)}
               />
-
-              {profileImg && (
-                <Button
-                  onClick={handleDeleteProfileImage}
-                  className="px-2 py-1"
-                >
-                  <span className="text-xs font-extralight">
-                    Profilbild entfernen
-                  </span>
-                </Button>
-              )}
 
               {error && (
                 <p className="text-sm mt-2" color={ColorVariant.ERROR}>

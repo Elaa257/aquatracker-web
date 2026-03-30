@@ -1,5 +1,5 @@
 import Button from "@/components/basic/button";
-import { Role } from "@/types/dto/UserProfile";
+import { Role, TrainerProfile } from "@/types/dto/UserProfile";
 import { ColorVariant } from "@/types/theme/color_variants";
 import {
   ArrowLeftEndOnRectangleIcon,
@@ -11,6 +11,10 @@ import {
 import { TrainerInviteButton } from "@/components/TrainerInviteButton";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { TrainerClubButton } from "./TrainerClubButton";
+import { useEffect } from "react";
+import { TrainerGroupButton } from "./TrainerGroupButton";
+import { useProfile } from "@/hooks/useProfile";
 
 type NavButtonsProps = {
   mobile?: boolean;
@@ -30,6 +34,12 @@ export function NavButtons({
   const isProfilePage = pathname === "/profile";
 
   const { isSignedIn, logout, user } = useAuth();
+
+  const { profile, getProfile } = useProfile();
+
+  useEffect(() => {
+    if (isSignedIn) getProfile();
+  }, [isSignedIn, getProfile]);
 
   return (
     <div
@@ -100,11 +110,32 @@ export function NavButtons({
         </Button>
       )}
 
-      {isSignedIn && isProfilePage && user?.role === Role.trainer && (
-        <div className="w-full md:w-auto flex justify-center">
-          <TrainerInviteButton />
-        </div>
-      )}
+      {isSignedIn &&
+        isProfilePage &&
+        user?.role === Role.trainer &&
+        profile?.club && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerInviteButton />
+          </div>
+        )}
+
+      {isSignedIn &&
+        isProfilePage &&
+        profile &&
+        user?.role === Role.trainer && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerClubButton profile={profile as TrainerProfile} />
+          </div>
+        )}
+
+      {isSignedIn &&
+        isProfilePage &&
+        profile &&
+        user?.role === Role.trainer && (
+          <div className="w-full md:w-auto flex justify-center">
+            <TrainerGroupButton />
+          </div>
+        )}
 
       {isSignedIn ? (
         <Button

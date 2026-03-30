@@ -6,27 +6,48 @@ import { ParentProfileCard } from "@/components/ParentProfileCard";
 import TextInput from "@/components/basic/text_input";
 import { TextInputType } from "@/types/basic_components/text_input";
 import Image from "next/image";
-import { ProfileCardProps } from "@/types/components/card_props";
+import {
+  ParentProfileCardProps,
+  ProfileCardProps,
+  TrainerProfileCardProps,
+} from "@/types/components/card_props";
 import { TrainerProfileCard } from "@/components/TrainerProfileCards";
 import Button from "@/components/basic/button";
 import { useModal } from "@/components/layout/ModalContext";
+import { avatarMap } from "@/types/mapping/avatarMap";
 
-export const ProfileCard = ({
-  profile,
-  selectedChild,
-  onChildSelect,
-  onTrainingsGroupSelect,
-  selectedGroup,
-  onAddChild,
-}: ProfileCardProps) => {
+export const ProfileCard = (props: ProfileCardProps) => {
   const { setIsEditProfileOpen } = useModal();
+  const {
+    profile,
+    selectedChild,
+    onTrainingsGroupSelect,
+    selectedGroup,
+    onAddChild,
+  } = props;
+
+  const isTrainerProps = (
+    props: ProfileCardProps,
+  ): props is TrainerProfileCardProps => {
+    return props.profile.role === Role.trainer;
+  };
+
+  const isParentProps = (
+    props: ProfileCardProps,
+  ): props is ParentProfileCardProps => {
+    return props.profile.role === Role.parent;
+  };
 
   return (
     <div>
       <div className="flex justify-center">
         <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full overflow-hidden">
           <Image
-            src={profile.imagePath || "/default-avatar.svg"}
+            src={
+              profile.imagePath
+                ? avatarMap[profile.imagePath]
+                : "/default-avatar.svg"
+            }
             alt={"Profilbild"}
             width={170}
             height={170}
@@ -59,24 +80,24 @@ export const ProfileCard = ({
           />
         )}
 
-        {profile.role === Role.parent && (
+        {profile.role === Role.parent && isParentProps(props) && (
           <ParentProfileCard
             onTrainingsGroupSelect={onTrainingsGroupSelect}
             selectedChild={selectedChild}
             selectedGroup={selectedGroup}
             profile={profile}
-            onChildSelect={onChildSelect}
+            onChildSelect={props.onChildSelect}
             onAddChild={onAddChild}
           />
         )}
 
-        {profile.role === Role.trainer && (
+        {profile.role === Role.trainer && isTrainerProps(props) && (
           <TrainerProfileCard
             profile={profile}
             onTrainingsGroupSelect={onTrainingsGroupSelect}
             selectedGroup={selectedGroup}
             selectedChild={selectedChild}
-            onChildSelect={onChildSelect}
+            onChildSelect={props.onChildSelect}
           />
         )}
       </div>

@@ -1,5 +1,9 @@
 import Dropdown from "@/components/basic/dropdown";
+import { useGroup } from "@/hooks/useGroup";
+import { useProfile } from "@/hooks/useProfile";
 import { TrainerProfileCardProps } from "@/types/components/card_props";
+import { ChildProfile, Role, TrainerProfile } from "@/types/dto/UserProfile";
+import { useEffect, useState } from "react";
 
 export const TrainerProfileCard = ({
   profile,
@@ -8,23 +12,30 @@ export const TrainerProfileCard = ({
   onChildSelect,
   selectedGroup,
 }: TrainerProfileCardProps) => {
-  const groupOptions = profile.groups
-    ? profile.groups.map((group) => `${group.name}`)
-    : ["Keine Optionen verfügbar"];
+  const { getGroup } = useGroup();
+  const [localGroup, setGroup] = useState(
+    profile.groups.length > 0 ? profile.groups : [],
+  );
+
+  const groupOptions =
+    localGroup.length > 0
+      ? localGroup.map((group) => `${group.name}`)
+      : ["Keine Optionen verfügbar"];
 
   const memberOptions = selectedGroup?.members
     ? [
         "-- Gruppenmitglied auswählen --",
-        ...selectedGroup.members.map((child) => child.displayName),
+        ...selectedGroup.members.map((child) => child.display_name),
       ]
     : ["Keine Optionen verfügbar"];
 
-  const handleGroupChange = (index: number) => {
-    const group = profile.groups[index];
+  const handleGroupChange = async (index: number) => {
+    const group = localGroup[index];
     if (selectedChild && onChildSelect) {
       onChildSelect(null);
     }
     onTrainingsGroupSelect(group);
+    await getGroup(group.group_id);
   };
 
   const handleChildChange = (index: number) => {
@@ -32,11 +43,29 @@ export const TrainerProfileCard = ({
       if (onChildSelect) onChildSelect(null);
       return;
     }
-    const child = selectedGroup?.members
-      ? selectedGroup?.members[index - 1]
-      : null;
-    if (child && onChildSelect) onChildSelect(child);
+    const member = selectedGroup?.members?.[index - 1];
+    if (member && onChildSelect) {
+      onChildSelect({
+        userId: member.user_id,
+        displayName: member.display_name,
+        loginName: member.display_name,
+        role: Role.child,
+        groups: [],
+        trainingData: [],
+        competitionData: [],
+        trainingGoals: [],
+      } as ChildProfile);
+    }
   };
+
+  useEffect(() => {
+    const unsubscribe = useProfile.subscribe((state) => {
+      if (state.profile) {
+        setGroup((state.profile as TrainerProfile).groups);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   return (
     <div>

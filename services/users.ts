@@ -55,7 +55,7 @@ export async function update(
       display_name: data.displayName,
       image_path: data.profileImg ?? data.imagePath,
       role: data.role,
-      club_id: data.club?.id,
+      club_id: data.club?.club_id,
       hasAccepted: true,
       ...(data.password ? { password: data.password } : {}),
     }),
@@ -81,29 +81,26 @@ export async function getChildren(id: number): Promise<ChildProfile[]> {
   });
 }
 
-export async function createChild(
-  parentId: number,
-  data: { loginName: string; displayName: string; password: string },
-): Promise<ChildProfile> {
-  await apiFetch(`/users/${parentId}/children`, {
+export async function createChild(data: {
+  loginName: string;
+  displayName: string;
+  password: string;
+  clubId?: number;
+  groupId?: number;
+}): Promise<boolean> {
+  const res = await apiFetch(`/users/children`, {
     method: "POST",
     headers: await authHeader(),
     body: JSON.stringify({
       login_name: data.loginName,
       display_name: data.displayName,
       password: data.password,
+      ...(data.clubId ? { club_id: data.clubId } : {}),
+      ...(data.groupId ? { group_id: data.groupId } : {}),
     }),
   });
-  const children = await apiFetch<ChildProfile[]>(
-    `/users/${parentId}/children`,
-    {
-      method: "GET",
-      headers: await authHeader(),
-    },
-  );
-  const created = children.find((c) => c.loginName === data.loginName);
-  if (!created) throw new Error("Child created but could not be retrieved");
-  return created;
+  if (!res) throw new Error("Child created but could not be retrieved");
+  return true;
 }
 
 export async function getPerformances(id: number): Promise<PerformanceData[]> {

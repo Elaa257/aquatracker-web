@@ -1,56 +1,39 @@
 "use client";
 
-import { useState } from "react";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
-import { PencilIcon } from "@heroicons/react/16/solid";
-import { EditTrainingTimesModal } from "@/components/EditTrainingTimesModal";
-import Button from "@/components/basic/button";
 
 export const TrainingHours = ({
   group,
-  isTrainer,
-  onGroupUpdate,
 }: {
   group: TrainingGroup;
   isTrainer?: boolean;
   onGroupUpdate?: (group: TrainingGroup) => void;
 }) => {
-  const [modalOpen, setModalOpen] = useState(false);
-
-  const handleSave = (updatedGroup: TrainingGroup) => {
-    // TODO: connect to backend
-    onGroupUpdate?.(updatedGroup);
-  };
-
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h2 className="text-md font-semibold text-on-surface">
-          Trainingszeiten
+          Trainingsinfos
         </h2>
-        {isTrainer && (
-          <Button
-            onClick={() => setModalOpen(true)}
-            className="bg-transparent"
-            title="Bearbeiten"
-            isIconButton={true}
-          >
-            <PencilIcon className="h-5 w-5 text-on-surface" />
-          </Button>
-        )}
       </div>
 
-      <p className="rounded-lg bg-info text-on-info px-3 py-2  text-sm sm:text-base">
-        {group.times}
-      </p>
-
-      <EditTrainingTimesModal
-        key={group.times}
-        group={group}
-        open={modalOpen}
-        setOpen={setModalOpen}
-        onSave={handleSave}
-      />
+      {group.group_times === undefined ? null : group.group_times.length > 0 ? (
+        <ul className="flex flex-col gap-2">
+          {group.group_times.map((t) => (
+            <li
+              key={t.group_time_id}
+              className="rounded-lg bg-info text-on-info px-3 py-2 text-sm sm:text-base"
+            >
+              {t.weekday}, {t.start_time.slice(0, 5)} – {t.end_time.slice(0, 5)}
+              {t.location ? ` · ${t.location}` : ""}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="rounded-lg bg-info text-on-info px-3 py-2 text-sm sm:text-base">
+          Keine Trainingszeiten
+        </p>
+      )}
     </div>
   );
 };

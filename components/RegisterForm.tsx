@@ -1,6 +1,6 @@
 "use client";
 import { useAuth } from "@/hooks/useAuth";
-import { redirect } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import { SubmitEvent, useState } from "react";
 import TextInput from "./basic/text_input";
@@ -17,6 +17,8 @@ export default function RegisterForm({ role }: { role: string }) {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [formError, setFormError] = useState("");
   const [hasAccepted, setHasAccepted] = useState(false);
+  const searchParams = useSearchParams();
+  const callback = searchParams.get("callback") || "/profile";
 
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -40,15 +42,14 @@ export default function RegisterForm({ role }: { role: string }) {
     };
 
     await signUp(
-      data.login_name,
-      data.display_name,
-      data.password,
-      role,
-      hasAccepted,
+      {
+        ...data,
+        role,
+        hasAccepted,
+      },
+      callback,
     );
-    if (!error) {
-      redirect("/profile");
-    } else {
+    if (error) {
       setFormError("Registrierung konnte nicht abgeschlossen werden.");
     }
   };
@@ -128,7 +129,10 @@ export default function RegisterForm({ role }: { role: string }) {
       <div className="mt-6 text-center text-on-surface-alt text-sm">
         <span>
           Du hast schon ein Konto?{" "}
-          <a href="/login" className="text-primary hover:underline">
+          <a
+            href={`/login?callback=${encodeURIComponent(callback)}`}
+            className="text-primary hover:underline"
+          >
             Anmelden
           </a>
         </span>

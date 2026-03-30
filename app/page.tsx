@@ -13,10 +13,10 @@ export default function Home() {
     <div className="relative min-h-screen">
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/background.jpg')" }}
+        style={{ backgroundImage: "url('/background.png')" }}
       />
 
-      <div className="absolute inset-0 bg-black/30" />
+      <div className="absolute inset-0 bg-black/20" />
 
       <div className="relative z-10 flex flex-col mx-2 md:mx-0">
         <div className="flex flex-col items-center justify-start gap-3 mt-16 mb-10">

@@ -19,8 +19,9 @@ const createRouteMatcher = (paths: string[]) => {
 
 const isPublicRoute = createRouteMatcher([
   "/login",
-  "/register",
+  "/register/*",
   "/",
+  "/join",
   "/impressum",
   "/privacy",
 ]);

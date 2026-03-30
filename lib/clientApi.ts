@@ -3,6 +3,7 @@
 import { ProfileType } from "@/types/dto/UserProfile";
 import { TrainingGroup } from "@/types/dto/TrainingGroup";
 import { PerformanceData } from "@/types/dto/PerformanceData";
+import { Club } from "@/types/dto/Club";
 
 async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -28,6 +29,54 @@ export function getGroups() {
   return apiFetch<TrainingGroup[]>("/api/groups");
 }
 
+export function getGroup(id: number) {
+  return apiFetch<TrainingGroup>(`/api/groups/${id}`);
+}
+
+export function updateGroup(
+  groupId: number,
+  data: { name: string; times?: string; trainer_id: number },
+) {
+  return apiFetch<void>(`/api/groups/${groupId}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+}
+
+export function createGroup(data: { name: string; trainer_id: number }) {
+  return apiFetch<{ group_id: number }>(`/api/groups`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export function createGroupTime(
+  groupId: number,
+  data: {
+    weekday: string;
+    start_time: string;
+    end_time: string;
+    location: string;
+  },
+) {
+  return apiFetch<{ groupTimeId: number }>(`/api/groups/${groupId}/times`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export function deleteGroupTime(groupId: number, timeId: number) {
+  return apiFetch<void>(`/api/groups/${groupId}/times/${timeId}`, {
+    method: "DELETE",
+  });
+}
+
+export function removeGroupMember(groupId: number, userId: number) {
+  return apiFetch<void>(`/api/groups/${groupId}/members/${userId}`, {
+    method: "DELETE",
+  });
+}
+
 export function deleteUser(userId: number) {
   return apiFetch<void>(`/api/users/${userId}`, { method: "DELETE" });
 }
@@ -39,11 +88,14 @@ export function updateUser(userId: number, data: object) {
   });
 }
 
-export function createChild(
-  parentId: number,
-  data: { loginName: string; displayName: string; password: string },
-) {
-  return apiFetch(`/api/users/${parentId}/children`, {
+export function createChild(data: {
+  loginName: string;
+  displayName: string;
+  password: string;
+  clubId?: number;
+  groupId?: number;
+}) {
+  return apiFetch(`/api/users/children`, {
     method: "POST",
     body: JSON.stringify(data),
   });
@@ -62,6 +114,21 @@ export function leaveGroup(groupId: number, userId: number) {
   });
 }
 
+export function createPerformance(data: {
+  groupId: number;
+  childId: number;
+  swimStyle: string;
+  distanceM: number;
+  date: string;
+  timeMS: number;
+  feedback?: string;
+}) {
+  return apiFetch<PerformanceData>("/api/performances", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
 export function createTrainingWithPerformance(data: {
   groupId: number;
   childId: number;
@@ -74,5 +141,82 @@ export function createTrainingWithPerformance(data: {
   return apiFetch<PerformanceData>("/api/trainings/with-performance", {
     method: "POST",
     body: JSON.stringify(data),
+  });
+}
+
+export async function getAllClubs(): Promise<Club[]> {
+  return apiFetch("/api/clubs", { method: "GET" });
+}
+
+export async function createClub(data: {
+  name: string;
+  email: string;
+  phone?: string;
+}): Promise<{ clubId: number }> {
+  return await apiFetch("/api/clubs", {
+    method: "POST",
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+    }),
+  });
+}
+
+export async function getClub(id: number): Promise<Club> {
+  return apiFetch(`/api/clubs/${id}`, {
+    method: "GET",
+  });
+}
+
+export async function updateClub(
+  id: number,
+  data: { name: string; email: string; phone?: string },
+): Promise<{ status: string }> {
+  const res = await apiFetch<{ status: string }>(`/api/clubs/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? null,
+    }),
+  });
+  return res;
+}
+
+export async function deletClub(id: number): Promise<void> {
+  return apiFetch(`/api/clubs/${id}`, {
+    method: "DELETE",
+  });
+}
+
+export async function joinClub(clubId: number): Promise<{ status: string }> {
+  return apiFetch(`api/clubs/join`, {
+    method: "POST",
+    body: JSON.stringify({ clubId }),
+  });
+}
+
+export async function createInvitation(
+  clubId: number,
+): Promise<{ inviteToken: string }> {
+  return apiFetch(`/api/invites`, {
+    method: "POST",
+    body: JSON.stringify({ club_id: clubId }),
+  });
+}
+
+export async function getInvitation(
+  code: string,
+): Promise<{ inviteToken: string }> {
+  return apiFetch(`/api/invites/${code}`, {
+    method: "GET",
+  });
+}
+
+export async function joinByInvite(code: string) {
+  return apiFetch(`/api/invites/join`, {
+    method: "POST",
+    body: JSON.stringify({ inviteToken: code }),
   });
 }
