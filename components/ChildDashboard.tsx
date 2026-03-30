@@ -34,7 +34,7 @@ export const ChildDashboard = ({
               ) : (
                 <Placeholder
                   heading={"Noch keine Trainingsdaten vorhanden"}
-                  text={`Hier siehst du Trainingsergebnisse und Fortschritte, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer` : "dein Trainer"} sie eingetragen hat.`}
+                  text={`Hier siehst du Trainingsergebnisse und Fortschritte, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer oder Trainerin` : "dein Trainer oder deine Trainerin"} sie eingetragen hat.`}
                 />
               ),
           },
@@ -46,7 +46,7 @@ export const ChildDashboard = ({
               ) : (
                 <Placeholder
                   heading={"Noch keine Wettkampfdaten vorhanden"}
-                  text={`Hier siehst du Wettkampfergebnisse, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer` : "dein Trainer"} sie eingetragen hat.`}
+                  text={`Hier siehst du Wettkampfergebnisse, sobald ${isParent ? `${formatGenitive(profile.displayName)} Trainer oder Trainerin` : "dein Trainer oder deine Trainerin"} sie eingetragen hat.`}
                 />
               ),
           },

@@ -84,7 +84,7 @@ export const ParentProfileCard = ({
           {selectedGroup && (
             <TextInput
               type={TextInputType.TEXT}
-              title="Trainer"
+              title="Trainerin oder Trainer"
               value={selectedGroup.trainer?.display_name}
               readOnly
               disabled

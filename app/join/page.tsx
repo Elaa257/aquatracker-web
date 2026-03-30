@@ -38,7 +38,7 @@ export default async function JoinClubPage({
         <div className="max-w-md mx-auto mt-10">
           <p className="text-center text-lg">
             Dieser Einladungslink ist abgelaufen. Bitte kontaktiere deinen
-            Trainer für einen neuen Link.
+            Trainer oder deine Trainerin für einen neuen Link.
           </p>
         </div>
       </SubPageWrapper>
