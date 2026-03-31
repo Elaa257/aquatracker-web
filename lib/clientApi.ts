@@ -224,6 +224,26 @@ export function createTrainingWithPerformance(data: {
   });
 }
 
+export function createChecklistElement(checklistId: number, text: string) {
+  return apiFetch<void>(`/api/checklists/${checklistId}/elements`, {
+    method: "POST",
+    body: JSON.stringify({ text }),
+  });
+}
+
+export function updateChecklistElement(elementId: number, text: string) {
+  return apiFetch<void>(`/api/checklists/elements/${elementId}`, {
+    method: "PUT",
+    body: JSON.stringify({ text }),
+  });
+}
+
+export function deleteChecklistElement(elementId: number) {
+  return apiFetch<void>(`/api/checklists/elements/${elementId}`, {
+    method: "DELETE",
+  });
+}
+
 export async function getAllClubs(): Promise<Club[]> {
   return apiFetch("/api/clubs", { method: "GET" });
 }
